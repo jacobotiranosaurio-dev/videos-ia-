@@ -52,9 +52,10 @@
 | 25 nov 15:50 | GTA VI 6 estrellas | ✅ [publicado](https://www.youtube.com/shorts/4xFZkXoN3hw) | pendiente | categoría Gaming |
 | 26 nov 15:50 | Congreso vs Senado | ✅ [publicado](https://www.youtube.com/shorts/01MMVsezGlg) | pendiente | |
 | 27 nov 15:50 | Google Maps y los atascos (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/dbtfXUorRG0) | pendiente | categoría Ciencia y tecnología |
-| 28 nov 15:50 | Ley D'Hondt (creado fuera de esta sesión) | programado | — | |
-| 29 nov 15:50 | Sueldo diputado (versión creada fuera de esta sesión) | programado | — | día de elecciones; la versión de esta sesión está en borrador por decisión del usuario |
+| 28 nov 15:50 | Sueldo diputado (versión creada fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/JU4F20MZf0s) | pendiente | la versión de esta sesión sigue en borrador |
+| 29 nov 15:50 | Ley D'Hondt (creado fuera de esta sesión) | programado | — | día de elecciones |
 | 30 nov 15:50 | Curva del olvido (creado fuera de esta sesión) | programado | — | movido desde el 27 nov |
+| 1 dic 15:50 | ¿Tu perro ve en blanco y negro? (creado fuera de esta sesión) | programado | — | categoría Mascotas |
 
 ### Revisiones diarias
 - **20 nov:** 3/3 publicaciones correctas. **2 suscriptores** (los primeros del canal). Las visualizaciones por vídeo todavía no han llegado a Metricool. Mejor hora para el sábado 21: 16:00 (y 10:00 como segunda opción).
@@ -65,3 +66,4 @@
 - **25 nov:** **18 suscriptores**. Visualizaciones diarias: 1.214 (19) · 1.853 (20) · 2.788 (21) · **2.585 (22 nov)** → **8.440 en los 4 primeros días**. Roma y GTA VI publicados sin errores. Mejor hora jueves 26: 16:00 (ahí va Congreso vs Senado a las 15:50).
 - **26 nov:** **23 suscriptores** (+5 hoy, el mejor día hasta ahora). Visualizaciones: 1.214 (19) · 1.853 (20) · 2.788 (21) · 2.585 (22) · **1.875 (23 nov)** → **10.315 en 5 días**. Congreso vs Senado publicado sin errores. Mejor hora viernes 27: 16:00 (ahí va la curva del olvido a las 15:50).
 - **27 nov:** **23 suscriptores**. Visualizaciones: 1.214 · 1.853 · 2.788 · 2.585 · 1.875 · **2.314 (24 nov)** → **12.629 en 6 días** (media ~2.100/día). Google Maps (27 nov) publicado sin errores. Mejor hora sábado 28: 16:00 (ahí va la ley D'Hondt a las 15:50).
+- **28 nov:** **23 suscriptores** (sin cambios desde el 26). Metricool sigue sin datos de visualizaciones posteriores al 24 nov. Sueldo de un diputado publicado sin errores. Programado: D'Hondt (dom 29), curva del olvido (lun 30), perros (mar 1). Mejor hora domingo 29: 16:00.
