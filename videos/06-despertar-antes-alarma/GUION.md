@@ -1,6 +1,6 @@
 # 06 · Te despiertas a las 6:59 y la alarma estaba a las 7:00 — "Ojo al Dato"
 
-**Estado:** vídeo montado SIN VOZ (tiempos estimados al ritmo de Dan). Al recibir la voz se sincroniza todo automáticamente (las escenas están ancladas a palabras). **Duración estimada:** ~68 s.
+**Estado:** FINAL con la voz de Dan (generada por el usuario con este guion). Tiempos por palabra con la transcripción de ElevenLabs Scribe (0 créditos). **Duración:** 70,1 s.
 
 ## Texto para ElevenLabs (todo seguido)
 ```

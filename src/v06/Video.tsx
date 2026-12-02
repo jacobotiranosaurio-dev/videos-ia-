@@ -7,9 +7,8 @@ import { Stamp } from "../lib/politics";
 import { AlarmClock, DigitalClock, LabPerson, Sleeper, Sun } from "../lib/life";
 import wordsJson from "./words.json";
 
-// SIN VOZ por ahora: words.json son tiempos ESTIMADOS (tools/estimate_timing.py).
-// Cuando llegue la voz, se sustituye words.json por los tiempos reales y todo se resincroniza (las escenas se anclan a palabras).
-export const HAS_VOICE = false;
+// Voz: Dan (ElevenLabs, generada por el usuario). words.json = tiempos reales por palabra (transcripción ElevenLabs Scribe).
+export const HAS_VOICE = true;
 const words = wordsJson as Word[];
 const W = makeWordClock(words);
 const B = (tok: string, n = 1, pre = 0.2) => W(tok, n) - pre;
