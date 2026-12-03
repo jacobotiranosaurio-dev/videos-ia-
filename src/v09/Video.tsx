@@ -346,13 +346,13 @@ const CTA: React.FC = () => {
 };
 
 const SFX = (): [number, string, number][] => [
-  [0, "flush", 0.55], [W("nube"), "whoosh", 0.35], [W("cara"), "eww", 0.45],
+  [0, "flush", 0.3], [W("nube"), "whoosh", 0.35], [W("cara"), "eww", 0.45],
   [SCENES.laser[0], "whoosh", 0.4], [W("2022"), "pop", 0.45], [W("láseres") - 0.2, "laser", 0.4], [W("asqueroso"), "boom", 0.5],
-  [SCENES.nube[0], "whoosh", 0.35], [W("tiraban"), "flush", 0.45], [W("2 m/s"), "pop", 0.45], [W("8 seg"), "tick", 0.45], [W("1,5 m"), "ding", 0.45], [W("cara", 2), "eww", 0.45],
+  [SCENES.nube[0], "whoosh", 0.35], [W("tiraban"), "flush", 0.25], [W("2 m/s"), "pop", 0.45], [W("8 seg"), "tick", 0.45], [W("1,5 m"), "ding", 0.45], [W("cara", 2), "eww", 0.45],
   [SCENES.germs[0], "whoosh", 0.4], [W("bacterias"), "pop", 0.45], [W("virus"), "pop", 0.45], [W("flotando"), "whoosh", 0.35],
   [SCENES.bano[0], "whoosh", 0.4], [W("lavabo"), "pop", 0.4], [W("toallas"), "pop", 0.4], [W("grifo"), "pop", 0.4], [W("cepillo"), "boom", 0.45],
   [SCENES.sol[0], "whoosh", 0.4], [W("tapa", 2) + 0.15, "lid", 0.65], [W("tapa", 2) + 0.2, "ding", 0.4], [W("1 seg"), "tick", 0.45],
-  [SCENES.orden[0], "whoosh", 0.4], [W("primero"), "pop", 0.45], [W("luego"), "flush", 0.4],
+  [SCENES.orden[0], "whoosh", 0.4], [W("primero"), "pop", 0.45], [W("luego"), "flush", 0.22],
   [SCENES.cta[0], "whoosh", 0.4], [W("mándale"), "pop", 0.4], [W("sígueme"), "whoosh", 0.4], [W("sígueme") + 0.3, "ding", 0.5],
 ];
 
@@ -372,7 +372,7 @@ export const Video09: React.FC = () => {
       <Captions words={words} keywords={KEYWORDS} top={300} />
 
       <Audio src={staticFile("v09/voz.mp3")} />
-      <Audio src={staticFile("v09/musica.mp3")} volume={(f) => interpolate(f / fps, [0, 0.8, END - 1.2, END - 0.6, END], [0, 0.12, 0.12, 0.22, 0], clamp)} />
+      <Audio src={staticFile("v09/musica.mp3")} volume={(f) => interpolate(f / fps, [0, 0.8, END - 1.2, END - 0.6, END], [0, 0.1, 0.1, 0.19, 0], clamp)} />
       {SFX().map(([at, name, vol], i) => (
         <Sequence key={i} from={Math.max(0, Math.round(at * fps))} durationInFrames={Math.round(2.2 * fps)} name={`sfx-${name}`}>
           <Audio src={staticFile(`v09/${name}.wav`)} volume={vol} />
