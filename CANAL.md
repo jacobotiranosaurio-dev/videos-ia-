@@ -57,7 +57,8 @@
 | 30 nov 15:50 | Curva del olvido (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/1jI4-jFbRrY) | — | |
 | 1 dic 15:50 | ¿Tu perro ve en blanco y negro? (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/ZLMpu0lk2xU) | — | categoría Mascotas |
 | 2 dic 15:50 | Despertarse antes de la alarma (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/Qzn2a8oUHGA) | — | |
-| 3 dic 15:50 | Mover la pierna (creado fuera de esta sesión) | programado | — | |
+| 3 dic 15:50 | Mover la pierna (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/ySbdkO-RSnM) | — | |
+| 4 dic 15:50 | Tapa del váter levantada (creado fuera de esta sesión) | programado | — | |
 
 ### Revisiones diarias
 - **20 nov:** 3/3 publicaciones correctas. **2 suscriptores** (los primeros del canal). Las visualizaciones por vídeo todavía no han llegado a Metricool. Mejor hora para el sábado 21: 16:00 (y 10:00 como segunda opción).
@@ -70,3 +71,4 @@
 - **27 nov:** **23 suscriptores**. Visualizaciones: 1.214 · 1.853 · 2.788 · 2.585 · 1.875 · **2.314 (24 nov)** → **12.629 en 6 días** (media ~2.100/día). Google Maps (27 nov) publicado sin errores. Mejor hora sábado 28: 16:00 (ahí va la ley D'Hondt a las 15:50).
 - **28 nov:** **23 suscriptores** (sin cambios desde el 26). Metricool sigue sin datos de visualizaciones posteriores al 24 nov. Sueldo de un diputado publicado sin errores. Programado: D'Hondt (dom 29), curva del olvido (lun 30), perros (mar 1). Mejor hora domingo 29: 16:00.
 - **2 dic:** **31 suscriptores** (+8 desde el 28 nov). Visualizaciones diarias: 19 nov 1.214 · 20 nov 1.853 · 21 nov 2.788 · 22 nov 2.585 · 23 nov 1.875 · 24 nov 2.314 · 25 nov 1.124 · **26 nov 334** · 27 nov 1.078 · 28 nov 1.075 · 29 nov 1.090 → **17.330 en 11 días**. Tendencia: la primera semana (19-24 nov, media ~2.100/día) fue mejor que la segunda (25-29 nov, media ~940/día). El día más flojo fue el 26 nov (Congreso vs Senado). Hipótesis: el impulso inicial de un canal nuevo se ha estabilizado y los temas electorales muy concretos atraen menos que las curiosidades generales (planetas, prohibidos, envidia, sin humanos). Recomendación: priorizar curiosidades universales y de ciencia cotidiana, y dejar la actualidad para temas muy virales.
+- **3 dic:** **32 suscriptores**. Visualizaciones 30 nov: 1.109 (estable en ~1.100/día desde el 27 nov) → **18.439 en 12 días**. Mover la pierna publicado sin errores. Mañana: tapa del váter (15:50).
