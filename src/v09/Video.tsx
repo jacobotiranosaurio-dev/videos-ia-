@@ -4,7 +4,7 @@ import { Backdrop, Big, C, Camera, FONT, SceneIn, Tag, clamp, lin, makeWordClock
 import { EyeMascot } from "../lib/chars";
 import { Captions, Word } from "../lib/Captions";
 import { Stamp } from "../lib/politics";
-import { BT, BathItem, Germ, HeadSide, Plume, TileWall, Toilet } from "../lib/bath";
+import { BT, BathItem, Germ, Plume, StandingPerson, TileWall, Toilet } from "../lib/bath";
 import { Phone } from "../lib/gta";
 import wordsJson from "./words.json";
 
@@ -75,13 +75,13 @@ const Hook: React.FC = () => {
       <Camera dur={8} zoom={[1.08, 1.16]} punchAt={[0, r("nube"), r("cara")]}>
         <ToiletAt cx={460} cy={1300} size={560} swirl />
         <Plume progress={0.55 + lin(t, 0, r("cara")) * 0.45} ox={460} oy={1290} height={700} spread={360} />
-        <div style={{ position: "absolute", left: 820, top: 700, transform: `translate(-50%,-50%) scale(${pop(t, 0.05)}) scaleX(-1)` }}>
-          <HeadSide size={240} disgusted={disgust} />
+        <div style={{ position: "absolute", left: 850, top: 1490, transform: "translate(-50%,-100%) scaleX(-1)", transformOrigin: "50% 100%" }}>
+          <StandingPerson size={820} disgusted={disgust} />
         </div>
         {t > r("levantada") - 0.3 && t < r("invisible") && <Tag at={r("levantada") - 0.3} x={360} y={760} bg="#fff" size={44} rotate={-4}>TAPA ⬆ LEVANTADA</Tag>}
         {t > r("invisible") && t < r("cara") && <Tag at={r("invisible")} x={360} y={760} bg={BT.plume} size={46} rotate={3}>👻 NUBE INVISIBLE</Tag>}
         {disgust && (
-          <div style={{ position: "absolute", left: 560, top: 760, transform: `translate(-50%,-50%) scale(${pop(t, r("cara") - 0.3)})` }}>
+          <div style={{ position: "absolute", left: 640, top: 820, transform: `translate(-50%,-50%) scale(${pop(t, r("cara") - 0.3)})` }}>
             <Big size={120} color={C.coral} stroke={12}>➜</Big>
           </div>
         )}
@@ -141,21 +141,21 @@ const Nube: React.FC = () => {
         <Plume progress={prog} ox={380} oy={OY - 30} height={H} spread={320} n={110} />
         {/* regla de altura */}
         <svg width={1080} height={1920} style={{ position: "absolute" }}>
-          <rect x={760} y={OY - H - 20} width={40} height={H + 20} rx={10} fill="#FFD23F" stroke={C.ink} strokeWidth={6} />
+          <rect x={690} y={OY - H - 20} width={40} height={H + 20} rx={10} fill="#FFD23F" stroke={C.ink} strokeWidth={6} />
           {[0, 0.5, 1, 1.5].map((m) => {
             const y = OY - (m / 1.5) * H;
             return (
               <g key={m}>
-                <path d={`M760 ${y} L800 ${y}`} stroke={C.ink} strokeWidth={6} />
-                <text x={815} y={y + 12} fontFamily={FONT} fontWeight={900} fontSize={36} fill={m === 1.5 && t > r("1,5 m") ? C.coral : C.ink}>{String(m).replace(".", ",")} m</text>
+                <path d={`M690 ${y} L730 ${y}`} stroke={C.ink} strokeWidth={6} />
+                <text x={742} y={y + 12} fontFamily={FONT} fontWeight={900} fontSize={36} fill={m === 1.5 && t > r("1,5 m") ? C.coral : C.ink}>{String(m).replace(".", ",")} m</text>
               </g>
             );
           })}
-          <rect x={760} y={OY - prog * H} width={40} height={prog * H} rx={10} fill={BT.plume} opacity={0.7} />
+          <rect x={690} y={OY - prog * H} width={40} height={prog * H} rx={10} fill={BT.plume} opacity={0.7} />
         </svg>
         {face && (
-          <div style={{ position: "absolute", left: 960, top: OY - H - 10, transform: `translate(-50%,-50%) scale(${pop(t, r("cara", 2) - 0.6) * 0.7}) scaleX(-1)` }}>
-            <HeadSide size={220} disgusted />
+          <div style={{ position: "absolute", left: 935, top: OY + 40, transform: `translate(-50%,-100%) scale(${pop(t, r("cara", 2) - 0.6)}) scaleX(-1)`, transformOrigin: "50% 100%" }}>
+            <StandingPerson size={H + 160} disgusted />
           </div>
         )}
         {t > r("2 m/s") && (
@@ -168,7 +168,7 @@ const Nube: React.FC = () => {
             <Big size={80} color={C.yellow} stroke={10}>⏱ {Math.floor(secs)} s</Big>
           </div>
         )}
-        {face && <Tag at={r("cara", 2)} x={540} y={1700} bg={C.coral} color="#fff" size={52} rotate={-2}>👃 A LA ALTURA DE TU CARA</Tag>}
+        {face && <Tag at={r("cara", 2)} x={540} y={1700} bg={C.coral} color="#fff" size={44} rotate={-2}>👃 A LA ALTURA DE TU CARA</Tag>}
       </Camera>
     </AbsoluteFill>
   );
@@ -346,13 +346,13 @@ const CTA: React.FC = () => {
 };
 
 const SFX = (): [number, string, number][] => [
-  [0, "flush", 0.3], [W("nube"), "whoosh", 0.35], [W("cara"), "eww", 0.45],
+  [0, "flush", 0.14], [W("nube"), "whoosh", 0.35], [W("cara"), "eww", 0.45],
   [SCENES.laser[0], "whoosh", 0.4], [W("2022"), "pop", 0.45], [W("láseres") - 0.2, "laser", 0.4], [W("asqueroso"), "boom", 0.5],
-  [SCENES.nube[0], "whoosh", 0.35], [W("tiraban"), "flush", 0.25], [W("2 m/s"), "pop", 0.45], [W("8 seg"), "tick", 0.45], [W("1,5 m"), "ding", 0.45], [W("cara", 2), "eww", 0.45],
+  [SCENES.nube[0], "whoosh", 0.35], [W("tiraban"), "flush", 0.12], [W("2 m/s"), "pop", 0.45], [W("8 seg"), "tick", 0.45], [W("1,5 m"), "ding", 0.45], [W("cara", 2), "eww", 0.45],
   [SCENES.germs[0], "whoosh", 0.4], [W("bacterias"), "pop", 0.45], [W("virus"), "pop", 0.45], [W("flotando"), "whoosh", 0.35],
   [SCENES.bano[0], "whoosh", 0.4], [W("lavabo"), "pop", 0.4], [W("toallas"), "pop", 0.4], [W("grifo"), "pop", 0.4], [W("cepillo"), "boom", 0.45],
   [SCENES.sol[0], "whoosh", 0.4], [W("tapa", 2) + 0.15, "lid", 0.65], [W("tapa", 2) + 0.2, "ding", 0.4], [W("1 seg"), "tick", 0.45],
-  [SCENES.orden[0], "whoosh", 0.4], [W("primero"), "pop", 0.45], [W("luego"), "flush", 0.22],
+  [SCENES.orden[0], "whoosh", 0.4], [W("primero"), "pop", 0.45], [W("luego"), "flush", 0.1],
   [SCENES.cta[0], "whoosh", 0.4], [W("mándale"), "pop", 0.4], [W("sígueme"), "whoosh", 0.4], [W("sígueme") + 0.3, "ding", 0.5],
 ];
 

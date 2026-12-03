@@ -179,3 +179,51 @@ export const BathItem: React.FC<{ kind: "sink" | "towel" | "tap" | "brush"; dirt
     {label && <div style={{ fontWeight: 900, fontSize: 38, color: "#fff", WebkitTextStroke: `6px ${INK}`, paintOrder: "stroke fill", marginTop: 6 }}>{label}</div>}
   </div>
 );
+
+// ---------- Persona de pie, cuerpo entero (de perfil, mirando a la derecha) ----------
+export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; shirt?: string }> = ({ size = 700, disgusted = false, shirt = "#4C6FFF" }) => {
+  const t = useSec();
+  const sway = Math.sin(t * 2) * 1.5;
+  return (
+    <svg width={size * 0.42} height={size} viewBox="0 0 210 500" style={{ overflow: "visible" }}>
+      <g transform={`rotate(${sway} 105 480)`}>
+        {/* piernas */}
+        <path d="M88 300 L82 470" stroke="#26305E" strokeWidth={34} strokeLinecap="round" />
+        <path d="M118 300 L126 470" stroke="#33407A" strokeWidth={34} strokeLinecap="round" />
+        <path d="M70 478 L108 478 M114 478 L152 478" stroke={INK} strokeWidth={18} strokeLinecap="round" />
+        {/* torso */}
+        <path d="M60 310 C55 230 60 170 105 165 C150 170 155 230 150 310Z" fill={shirt} stroke={INK} strokeWidth={8} />
+        {/* brazo trasero */}
+        <path d="M80 190 Q60 250 72 300" stroke={shirt} strokeWidth={28} fill="none" strokeLinecap="round" />
+        {/* brazo delantero: a la nariz si da asco */}
+        {disgusted ? (
+          <>
+            <path d="M130 190 Q170 160 158 112" stroke={shirt} strokeWidth={28} fill="none" strokeLinecap="round" />
+            <circle cx={158} cy={108} r={15} fill="#F2C29B" stroke={INK} strokeWidth={5} />
+          </>
+        ) : (
+          <>
+            <path d="M130 190 Q150 250 138 300" stroke={shirt} strokeWidth={28} fill="none" strokeLinecap="round" />
+            <circle cx={138} cy={304} r={14} fill="#F2C29B" stroke={INK} strokeWidth={5} />
+          </>
+        )}
+        {/* cuello y cabeza */}
+        <rect x={95} y={135} width={22} height={34} fill="#F2C29B" stroke={INK} strokeWidth={5} />
+        <circle cx={108} cy={90} r={56} fill="#F2C29B" stroke={INK} strokeWidth={8} />
+        <path d="M54 82 Q56 30 108 30 Q158 32 164 76 Q134 58 102 62 Q72 66 54 82Z" fill="#3B2A20" stroke={INK} strokeWidth={6} />
+        {disgusted ? (
+          <>
+            <path d="M120 84 L140 90 M124 92 L140 86" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+            <path d="M112 124 Q128 112 146 126" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+            <path d="M118 70 L142 76" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+          </>
+        ) : (
+          <>
+            <circle cx={132} cy={88} r={8} fill={INK} />
+            <path d="M116 118 Q132 128 148 116" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+          </>
+        )}
+      </g>
+    </svg>
+  );
+};

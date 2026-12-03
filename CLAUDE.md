@@ -1,0 +1,33 @@
+# Ojo al Dato — preferencias del canal (leer SIEMPRE antes de hacer un vídeo)
+
+Canal de YouTube Shorts "Ojo al Dato" (Metricool, marca 8232328, zona Europe/Madrid). Vídeos de ~1 min, 1080×1920, Remotion.
+
+## Flujo de trabajo
+1. Investigar y **verificar los datos** (con fuentes); no afirmar nada que no se pueda respaldar. Matizar lo dudoso.
+2. Pasar el **guion en el chat como texto normal** (no en bloque de código), números escritos en letra para la voz.
+3. El usuario genera la voz de **Dan (eleven_v4)** en la web de ElevenLabs y pasa el MP3 (a veces con cambios en el texto).
+4. Transcribir con ElevenLabs Scribe (`/v1/speech-to-text`, 0 créditos) → `src/vXX/words.json`; las escenas se anclan a palabras con `makeWordClock`.
+5. Montar, revisar fotogramas, renderizar, normalizar a -14 LUFS, commit + push, y programar en Metricool cuando lo pida.
+- **No gastar créditos de ElevenLabs** salvo que lo pida (TTS solo si lo pide explícitamente).
+
+## Estilo visual (referencias: vídeos de curiosidades 2D animados)
+- 2D cuidado, colores llamativos, todo siempre en movimiento, una escena por dato, números resaltados.
+- **Personajes SIEMPRE de cuerpo entero** (nada de cabezas sueltas o personajes cortados).
+- Nada se puede salir de la pantalla ni quedar cortado (carteles, personajes, textos) → revisar fotogramas.
+- El primer fotograma debe mostrar ya el gancho visual (sin fundido de entrada en la escena 1).
+- Subtítulos grandes arriba (y≈300), palabra clave en amarillo, fuera de las zonas de botones.
+- Sin logos ni arte de marcas reales; personajes genéricos; partidos ficticios y colores neutros en temas políticos.
+
+## Audio
+- Música de fondo suave: ~0,10 con voz.
+- **Efectos realistas de ambiente (cisterna, alarmas…) a volumen bajo** (~0,10–0,15); que nunca tapen la voz.
+- Voz de Dan tal cual la pasa el usuario (sin recortar silencios). Si se genera aquí con Liam: velocidad 1,05 y recorte suave de silencios (0,15 s gancho / 0,25 s resto).
+
+## Guiones
+- Gancho fuerte en la 1ª frase; si el usuario da una frase de inicio, usarla literal.
+- Giro a mitad de vídeo, consejo accionable, CTA conectado al tema (compartir con un amigo / pregunta fácil de responder).
+- Terminar en "sígueme" (o como lo grabe el usuario).
+
+## Publicación
+- Hora: la mejor de Metricool para ese día (normalmente pico 16:00 → programar 15:50). Un vídeo al día, sin solapar.
+- Subir el MP4 por URL raw de GitHub fijada al commit.
