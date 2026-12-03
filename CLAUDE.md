@@ -12,7 +12,7 @@ Canal de YouTube Shorts "Ojo al Dato" (Metricool, marca 8232328, zona Europe/Mad
 
 ## Estilo visual (referencias: vídeos de curiosidades 2D animados)
 - 2D cuidado, colores llamativos, todo siempre en movimiento, una escena por dato, números resaltados.
-- **Personajes SIEMPRE de cuerpo entero** (nada de cabezas sueltas o personajes cortados).
+- **Personajes SIEMPRE de cuerpo entero** (nada de cabezas sueltas o personajes cortados) y **bien dibujados**: cada pieza con contorno propio (brazo = manga + antebrazo + mano), nada que asome por debajo de la ropa; revisar personajes con zoom antes de entregar. Reutilizar `StandingPerson` (src/lib/bath.tsx).
 - Nada se puede salir de la pantalla ni quedar cortado (carteles, personajes, textos) → revisar fotogramas.
 - El primer fotograma debe mostrar ya el gancho visual (sin fundido de entrada en la escena 1).
 - Subtítulos grandes arriba (y≈300), palabra clave en amarillo, fuera de las zonas de botones.

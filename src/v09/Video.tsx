@@ -108,7 +108,7 @@ const Laser: React.FC = () => {
           </svg>
         )}
         {on && <Plume progress={lin(t, r("láseres"), r("asqueroso"))} ox={540} oy={1300} height={650} spread={380} n={120} />}
-        <div style={{ position: "absolute", left: 220, top: 720, transform: `translate(-50%,-50%) scale(${pop(t, r("2022")) * 0.6}) rotate(-6deg)` }}>
+        <div style={{ position: "absolute", left: 220 - lin(t, r("asqueroso") - 0.2, r("asqueroso") + 0.1) * 500, top: 720, transform: `translate(-50%,-50%) scale(${pop(t, r("2022")) * 0.7}) rotate(-6deg)` }}>
           <div style={{ width: 300, background: "#fff", border: `8px solid ${C.ink}`, borderRadius: 26, overflow: "hidden", textAlign: "center", fontFamily: FONT, boxShadow: `0 12px 0 ${C.ink}` }}>
             <div style={{ background: C.coral, color: "#fff", fontWeight: 900, fontSize: 40, padding: "8px 0" }}>AÑO</div>
             <div style={{ fontWeight: 900, fontSize: 96, color: C.ink }}>2022</div>
@@ -137,34 +137,34 @@ const Nube: React.FC = () => {
     <AbsoluteFill>
       <TileWall />
       <Camera dur={13} zoom={[1, 1.05]} punchAt={[r("disparada"), r("2 m/s"), r("1,5 m"), r("cara", 2)]}>
-        <ToiletAt cx={380} cy={1440} size={480} swirl={t > r("tiraban")} />
-        <Plume progress={prog} ox={380} oy={OY - 30} height={H} spread={320} n={110} />
+        <ToiletAt cx={340} cy={1440} size={480} swirl={t > r("tiraban")} />
+        <Plume progress={prog} ox={340} oy={OY - 30} height={H} spread={320} n={110} />
         {/* regla de altura */}
         <svg width={1080} height={1920} style={{ position: "absolute" }}>
-          <rect x={690} y={OY - H - 20} width={40} height={H + 20} rx={10} fill="#FFD23F" stroke={C.ink} strokeWidth={6} />
+          <rect x={650} y={OY - H - 20} width={40} height={H + 20} rx={10} fill="#FFD23F" stroke={C.ink} strokeWidth={6} />
           {[0, 0.5, 1, 1.5].map((m) => {
             const y = OY - (m / 1.5) * H;
             return (
               <g key={m}>
-                <path d={`M690 ${y} L730 ${y}`} stroke={C.ink} strokeWidth={6} />
-                <text x={742} y={y + 12} fontFamily={FONT} fontWeight={900} fontSize={36} fill={m === 1.5 && t > r("1,5 m") ? C.coral : C.ink}>{String(m).replace(".", ",")} m</text>
+                <path d={`M650 ${y} L690 ${y}`} stroke={C.ink} strokeWidth={6} />
+                <text x={700} y={y + 12} fontFamily={FONT} fontWeight={900} fontSize={36} fill={m === 1.5 && t > r("1,5 m") ? C.coral : C.ink}>{String(m).replace(".", ",")} m</text>
               </g>
             );
           })}
-          <rect x={690} y={OY - prog * H} width={40} height={prog * H} rx={10} fill={BT.plume} opacity={0.7} />
+          <rect x={650} y={OY - prog * H} width={40} height={prog * H} rx={10} fill={BT.plume} opacity={0.7} />
         </svg>
         {face && (
-          <div style={{ position: "absolute", left: 935, top: OY + 40, transform: `translate(-50%,-100%) scale(${pop(t, r("cara", 2) - 0.6)}) scaleX(-1)`, transformOrigin: "50% 100%" }}>
+          <div style={{ position: "absolute", left: 880, top: OY + 40, transform: `translate(-50%,-100%) scale(${pop(t, r("cara", 2) - 0.6)}) scaleX(-1)`, transformOrigin: "50% 100%" }}>
             <StandingPerson size={H + 160} disgusted />
           </div>
         )}
         {t > r("2 m/s") && (
-          <div style={{ position: "absolute", left: 300, top: 690, transform: `translate(-50%,-50%) scale(${pop(t, r("2 m/s"))}) rotate(-4deg)` }}>
+          <div style={{ position: "absolute", left: 270, top: 690, transform: `translate(-50%,-50%) scale(${pop(t, r("2 m/s"))}) rotate(-4deg)` }}>
             <Big size={88} color={BT.plume} stroke={11}>💨 2 m/s</Big>
           </div>
         )}
         {t > r("8 seg") - 0.3 && (
-          <div style={{ position: "absolute", left: 300, top: 820, transform: `translate(-50%,-50%) scale(${pop(t, r("8 seg") - 0.3)}) rotate(3deg)` }}>
+          <div style={{ position: "absolute", left: 270, top: 820, transform: `translate(-50%,-50%) scale(${pop(t, r("8 seg") - 0.3)}) rotate(3deg)` }}>
             <Big size={80} color={C.yellow} stroke={10}>⏱ {Math.floor(secs)} s</Big>
           </div>
         )}
@@ -204,7 +204,7 @@ const Germs: React.FC = () => {
         ))}
         {t > r("bacterias") && t < r("virus") && <Tag at={r("bacterias")} x={540} y={680} bg="#8BE04E" size={56} rotate={-3}>🦠 BACTERIAS</Tag>}
         {t > r("virus") && t < r("flotando") - 0.3 && <Tag at={r("virus")} x={540} y={680} bg="#B57BFF" color="#fff" size={56} rotate={3}>🧬 Y VIRUS</Tag>}
-        {t > r("flotando") - 0.3 && <Tag at={r("flotando") - 0.3} x={540} y={680} bg="#fff" size={52} rotate={-2}>⬇ Y NO SE QUEDAN FLOTANDO</Tag>}
+        {t > r("flotando") - 0.3 && <Tag at={r("flotando") - 0.3} x={540} y={680} bg="#fff" size={42} rotate={-2}>⬇ Y NO SE QUEDAN FLOTANDO</Tag>}
       </Camera>
     </AbsoluteFill>
   );
@@ -311,10 +311,10 @@ const CTA: React.FC = () => {
       <Camera dur={5} zoom={[1, 1.08]} punchAt={[r("nunca"), r("mándale"), r("sígueme")]}>
         {!follow && (
           <>
-            <div style={{ position: "absolute", left: 540, top: 1080, transform: `translate(-50%,-50%) scale(${pop(t, 0.05) * 0.85}) rotate(${Math.sin(t * 2) * 3}deg)` }}>
+            <div style={{ position: "absolute", left: 330, top: 1080, transform: `translate(-50%,-50%) scale(${pop(t, 0.05) * 0.8}) rotate(${-4 + Math.sin(t * 2) * 3}deg)` }}>
               <Phone size={360}>
                 <div style={{ padding: "80px 22px 0", fontFamily: FONT }}>
-                  <div style={{ background: "#2A1A55", color: "#fff", fontWeight: 800, fontSize: 28, padding: "12px 16px", borderRadius: 18, opacity: pop(t, r("nunca")) }}>compi de piso 🙄</div>
+                  <div style={{ background: "#2A1A55", color: "#fff", fontWeight: 800, fontSize: 28, padding: "12px 16px", borderRadius: 18 }}>compi de piso 🙄</div>
                   <div style={{ background: C.coral, color: "#fff", fontWeight: 900, fontSize: 30, padding: "12px 16px", borderRadius: 18, marginTop: 14, marginLeft: 30, opacity: pop(t, r("mándale")) }}>¡BAJA LA TAPA! 😤🚽</div>
                   <div style={{ marginTop: 26, display: "flex", justifyContent: "center", transform: `scale(${pop(t, r("vídeo"))})` }}>
                     <div style={{ background: C.yellow, color: C.ink, fontWeight: 900, fontSize: 32, padding: "10px 24px", borderRadius: 999, border: `5px solid ${C.ink}` }}>➤ ENVIAR</div>
@@ -322,7 +322,11 @@ const CTA: React.FC = () => {
                 </div>
               </Phone>
             </div>
-            {t > r("nunca") && <Tag at={r("nunca")} x={540} y={680} bg="#fff" size={34} rotate={-3}>¿VIVES CON ALGUIEN QUE NUNCA LA BAJA?</Tag>}
+            <div style={{ position: "absolute", left: 790, top: 1480, transform: `translate(-50%,-100%) scale(${pop(t, 0.15)}) scaleX(-1)`, transformOrigin: "50% 100%" }}>
+              <StandingPerson size={760} shirt="#FF8A3D" hair="#C98B3A" />
+            </div>
+            {t > r("nunca") && <Tag at={r("nunca")} x={740} y={720} bg="#fff" size={36} rotate={4}>😇 ¿YO? ¿LA TAPA?</Tag>}
+            <Tag at={0.1} x={540} y={600} bg={C.yellow} size={34} rotate={-3}>¿VIVES CON ALGUIEN QUE NUNCA LA BAJA?</Tag>
           </>
         )}
         {follow && (

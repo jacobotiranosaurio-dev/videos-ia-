@@ -181,48 +181,81 @@ export const BathItem: React.FC<{ kind: "sink" | "towel" | "tap" | "brush"; dirt
 );
 
 // ---------- Persona de pie, cuerpo entero (de perfil, mirando a la derecha) ----------
-export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; shirt?: string }> = ({ size = 700, disgusted = false, shirt = "#4C6FFF" }) => {
-  const t = useSec();
-  const sway = Math.sin(t * 2) * 1.5;
+// Todas las piezas llevan contorno propio (trazo de tinta + relleno) para que nada se "funda" ni asome.
+const Limb: React.FC<{ pts: [number, number][]; w: number; color: string }> = ({ pts, w, color }) => {
+  const d = "M" + pts.map((p) => p.join(" ")).join(" L");
   return (
-    <svg width={size * 0.42} height={size} viewBox="0 0 210 500" style={{ overflow: "visible" }}>
-      <g transform={`rotate(${sway} 105 480)`}>
+    <>
+      <path d={d} stroke={INK} strokeWidth={w + 10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <path d={d} stroke={color} strokeWidth={w} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+    </>
+  );
+};
+export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; shirt?: string; pants?: string; hair?: string; skin?: string }> = ({
+  size = 700,
+  disgusted = false,
+  shirt = "#4C6FFF",
+  pants = "#2E3A6E",
+  hair = "#3B2A20",
+  skin = "#F2C29B",
+}) => {
+  const t = useSec();
+  const sway = Math.sin(t * 2) * 1.2;
+  const blink = !disgusted && t % 3.3 > 3.18;
+  const shirtDark = "#3A57D6";
+  // brazo delantero: hombro -> codo -> mano
+  const front: [number, number][] = disgusted ? [[126, 196], [172, 214], [168, 122]] : [[126, 196], [134, 256], [138, 312]];
+  return (
+    <svg width={size * 0.44} height={size} viewBox="0 0 230 520" style={{ overflow: "visible" }}>
+      <g transform={`rotate(${sway} 115 505)`}>
+        {/* brazo trasero (oculto tras el torso: solo asoma un poco la mano) */}
+        <Limb pts={[[96, 200], [90, 258]]} w={26} color={shirtDark} />
+        <Limb pts={[[90, 258], [92, 300]]} w={18} color={skin} />
         {/* piernas */}
-        <path d="M88 300 L82 470" stroke="#26305E" strokeWidth={34} strokeLinecap="round" />
-        <path d="M118 300 L126 470" stroke="#33407A" strokeWidth={34} strokeLinecap="round" />
-        <path d="M70 478 L108 478 M114 478 L152 478" stroke={INK} strokeWidth={18} strokeLinecap="round" />
-        {/* torso */}
-        <path d="M60 310 C55 230 60 170 105 165 C150 170 155 230 150 310Z" fill={shirt} stroke={INK} strokeWidth={8} />
-        {/* brazo trasero */}
-        <path d="M80 190 Q60 250 72 300" stroke={shirt} strokeWidth={28} fill="none" strokeLinecap="round" />
-        {/* brazo delantero: a la nariz si da asco */}
-        {disgusted ? (
-          <>
-            <path d="M130 190 Q170 160 158 112" stroke={shirt} strokeWidth={28} fill="none" strokeLinecap="round" />
-            <circle cx={158} cy={108} r={15} fill="#F2C29B" stroke={INK} strokeWidth={5} />
-          </>
-        ) : (
-          <>
-            <path d="M130 190 Q150 250 138 300" stroke={shirt} strokeWidth={28} fill="none" strokeLinecap="round" />
-            <circle cx={138} cy={304} r={14} fill="#F2C29B" stroke={INK} strokeWidth={5} />
-          </>
-        )}
-        {/* cuello y cabeza */}
-        <rect x={95} y={135} width={22} height={34} fill="#F2C29B" stroke={INK} strokeWidth={5} />
-        <circle cx={108} cy={90} r={56} fill="#F2C29B" stroke={INK} strokeWidth={8} />
-        <path d="M54 82 Q56 30 108 30 Q158 32 164 76 Q134 58 102 62 Q72 66 54 82Z" fill="#3B2A20" stroke={INK} strokeWidth={6} />
-        {disgusted ? (
-          <>
-            <path d="M120 84 L140 90 M124 92 L140 86" stroke={INK} strokeWidth={5} strokeLinecap="round" />
-            <path d="M112 124 Q128 112 146 126" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
-            <path d="M118 70 L142 76" stroke={INK} strokeWidth={5} strokeLinecap="round" />
-          </>
-        ) : (
-          <>
-            <circle cx={132} cy={88} r={8} fill={INK} />
-            <path d="M116 118 Q132 128 148 116" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
-          </>
-        )}
+        <Limb pts={[[96, 330], [92, 478]]} w={34} color="#26305E" />
+        <Limb pts={[[128, 330], [134, 478]]} w={34} color={pants} />
+        {/* zapatos */}
+        <path d="M70 476 Q70 462 92 462 L112 462 Q126 464 126 478 L126 492 L70 492Z" fill="#1B1033" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d="M118 476 Q118 462 140 462 L160 462 Q178 466 180 480 L180 492 L118 492Z" fill="#2A2245" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        {/* cadera / pantalón */}
+        <path d="M72 300 L156 300 L158 342 Q115 352 70 342Z" fill={pants} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <rect x={70} y={298} width={88} height={14} rx={6} fill="#6B4A2E" stroke={INK} strokeWidth={5} />
+        {/* torso (camiseta) */}
+        <path d="M74 304 C70 250 70 205 84 186 Q114 166 146 186 C158 205 160 250 156 304 Q115 314 74 304Z" fill={shirt} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        <path d="M100 178 Q114 192 130 178" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
+        {/* cuello */}
+        <rect x={104} y={140} width={22} height={42} rx={6} fill={skin} stroke={INK} strokeWidth={6} />
+        {/* brazo delantero: manga + antebrazo + mano */}
+        <Limb pts={[front[0], front[1]]} w={28} color={shirt} />
+        <Limb pts={[front[1], front[2]]} w={19} color={skin} />
+        <circle cx={front[2][0]} cy={front[2][1]} r={13} fill={skin} stroke={INK} strokeWidth={5} />
+        {/* cabeza */}
+        <g transform={`rotate(${disgusted ? -6 : 0} 115 140)`}>
+          <circle cx={114} cy={92} r={54} fill={skin} stroke={INK} strokeWidth={8} />
+          {/* nariz */}
+          <path d="M164 92 Q178 100 166 110" fill={skin} stroke={INK} strokeWidth={6} strokeLinecap="round" />
+          {/* oreja */}
+          <ellipse cx={92} cy={98} rx={11} ry={15} fill={skin} stroke={INK} strokeWidth={5} />
+          <path d="M92 92 Q97 98 92 104" stroke={INK} strokeWidth={3} fill="none" />
+          {/* pelo */}
+          <path d="M60 100 Q52 52 98 38 Q142 28 166 62 Q170 74 160 72 Q134 60 112 66 Q100 70 98 86 Q86 82 78 96 Q70 104 60 100Z" fill={hair} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          {/* ojo, ceja y boca */}
+          {disgusted ? (
+            <>
+              <path d="M132 82 L146 88 L132 94" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M128 70 L150 76" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+              <path d="M128 128 Q136 120 144 128 Q150 134 156 126" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+              <ellipse cx={130} cy={110} rx={10} ry={6} fill="#9BE06B" opacity={0.6} />
+            </>
+          ) : (
+            <>
+              {blink ? <path d="M134 88 L148 88" stroke={INK} strokeWidth={6} strokeLinecap="round" /> : <ellipse cx={141} cy={88} rx={6} ry={8} fill={INK} />}
+              <path d="M130 72 L152 70" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+              <path d="M134 122 Q146 132 158 120" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+              <ellipse cx={128} cy={108} rx={9} ry={5} fill="#F49A8A" opacity={0.6} />
+            </>
+          )}
+        </g>
       </g>
     </svg>
   );
