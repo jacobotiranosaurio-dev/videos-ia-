@@ -14,6 +14,8 @@ Canal de YouTube Shorts "Ojo al Dato" (Metricool, marca 8232328, zona Europe/Mad
 - 2D cuidado, colores llamativos, todo siempre en movimiento, una escena por dato, números resaltados.
 - **Personajes SIEMPRE de cuerpo entero** (nada de cabezas sueltas o personajes cortados) y **bien dibujados**: cada pieza con contorno propio (brazo = manga + antebrazo + mano), nada que asome por debajo de la ropa; revisar personajes con zoom antes de entregar. Reutilizar `StandingPerson` (src/lib/bath.tsx).
 - Nada se puede salir de la pantalla ni quedar cortado (carteles, personajes, textos) → revisar fotogramas.
+- **Los subtítulos no pueden tapar a los personajes** (zona de subtítulos ≈ y 280–560: personajes y carteles por debajo).
+- **Nada de carteles fugaces**: un cartel debe verse al menos ~2 s; si dura menos, quitarlo o fusionarlo con el siguiente (cambiar el texto del mismo cartel).
 - El primer fotograma debe mostrar ya el gancho visual (sin fundido de entrada en la escena 1).
 - Subtítulos grandes arriba (y≈300), palabra clave en amarillo, fuera de las zonas de botones.
 - Sin logos ni arte de marcas reales; personajes genéricos; partidos ficticios y colores neutros en temas políticos.

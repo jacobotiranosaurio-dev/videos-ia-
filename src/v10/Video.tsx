@@ -96,25 +96,24 @@ const SpeedLines: React.FC<{ color?: string; n?: number }> = ({ color = "rgba(25
 const Hook: React.FC = () => {
   const r = useR("hook");
   const t = useSec();
-  const fallY = interpolate(t, [0, r("gas") + 0.5], [560, 700], clamp);
+  const fallY = interpolate(t, [0, r("gas") + 0.5], [800, 900], clamp);
   return (
     <AbsoluteFill>
       <Starfield speed={2} />
       <Camera dur={9} zoom={[1.04, 1.16]} punchAt={[0, r("suelo", 2), r("gas")]}>
-        <div style={{ position: "absolute", left: 540, top: 1540, transform: `translate(-50%,-50%) scale(${1 + t * 0.025}) rotate(${t * 2}deg)` }}>
-          <Jupiter size={980} />
+        <div style={{ position: "absolute", left: 540, top: 1640, transform: `translate(-50%,-50%) scale(${1 + t * 0.02}) rotate(${t * 2}deg)` }}>
+          <Jupiter size={960} />
         </div>
         <SpeedLines />
         <div style={{ position: "absolute", left: 540 + Math.sin(t * 1.5) * 40, top: fallY, transform: `translate(-50%,-50%) rotate(${Math.sin(t * 2) * 14}deg)` }}>
-          <Astronaut size={250} mood={t > r("suelo", 2) ? "scared" : "wow"} />
+          <Astronaut size={230} mood={t > r("suelo", 2) ? "scared" : "wow"} />
         </div>
-        {t > r("suelo") && t < r("suelo", 2) && <Tag at={r("suelo")} x={540} y={1020} bg="#fff" size={56} rotate={-3}>¿SUELO? 🤔</Tag>}
-        {t > r("suelo", 2) && t < r("gas") && (
-          <div style={{ position: "absolute", left: 540, top: 1020, transform: "translate(-50%,-50%)" }}>
-            <Stamp text="NO HAY SUELO" color={C.coral} k={lin(t, r("suelo", 2), r("suelo", 2) + 0.25)} rotate={-6} size={76} />
+        {t > r("suelo") && t < r("suelo", 2) && <Tag at={r("suelo")} x={540} y={600} bg="#fff" size={52} rotate={-3}>¿SUELO? 🤔</Tag>}
+        {t > r("suelo", 2) && (
+          <div style={{ position: "absolute", left: 540, top: 600, transform: "translate(-50%,-50%)" }}>
+            <Stamp text="NO HAY SUELO" color={C.coral} k={lin(t, r("suelo", 2), r("suelo", 2) + 0.25)} rotate={-6} size={60} />
           </div>
         )}
-        {t > r("gas") && <Tag at={r("gas")} x={540} y={1020} bg={C.yellow} size={52} rotate={3}>💨 UNA BOLA DE GAS GIGANTE</Tag>}
       </Camera>
     </AbsoluteFill>
   );
@@ -200,8 +199,7 @@ const Presion: React.FC = () => {
               <Big size={150} color="#fff" stroke={13}>➜</Big>
             </div>
           ))}
-        {t > r("presión") && t < r("calor") && <Tag at={r("presión")} x={540} y={680} bg="#fff" size={58} rotate={-3}>🗜 + PRESIÓN</Tag>}
-        {t > r("calor") && <Tag at={r("calor")} x={540} y={680} bg="#FF6A1A" color="#fff" size={58} rotate={3}>🔥 + CALOR</Tag>}
+        {t > r("presión") && <Tag at={r("presión")} x={540} y={680} bg={t > r("calor") ? "#FF6A1A" : "#fff"} color={t > r("calor") ? "#fff" : C.ink} size={50} rotate={-3}>🗜 + PRESIÓN · 🔥 + CALOR</Tag>}
         <div style={{ position: "absolute", left: 540, top: 1560, transform: "translate(-50%,-50%)", whiteSpace: "nowrap", fontFamily: FONT, fontWeight: 900, fontSize: 52, color: "#fff", WebkitTextStroke: `6px ${C.ink}`, paintOrder: "stroke fill" }}>
           ⬇ MÁS PROFUNDO
         </div>
@@ -235,7 +233,7 @@ const Sonda: React.FC = () => {
             <div style={{ position: "absolute", left: 540, top: 1480, transform: "translate(-50%,-50%)" }}>
               <Jupiter size={760} />
             </div>
-            {t > r("galileo") && <Tag at={r("galileo")} x={540} y={900} bg={C.yellow} size={60} rotate={-2}>SONDA "GALILEO"</Tag>}
+            {t > r("sonda") && <Tag at={r("sonda")} x={540} y={900} bg={C.yellow} size={60} rotate={-2}>SONDA "GALILEO"</Tag>}
           </>
         )}
         {(t > r("sonda") - 0.4) && (
@@ -287,8 +285,7 @@ const Interior: React.FC = () => {
           </div>
         </div>
         {t > r("superficie") - 0.3 && t < r("hidrógeno") && <Tag at={r("superficie") - 0.3} x={540} y={680} bg="#fff" size={46} rotate={-3}>📍 HASTA AQUÍ LLEGÓ LA SONDA</Tag>}
-        {t > r("hidrógeno") && t < r("metal") && <Tag at={r("hidrógeno")} x={540} y={680} bg="#7FA8D6" size={50} rotate={3}>💧 HIDRÓGENO LÍQUIDO</Tag>}
-        {t > r("metal") && t < r("centro") && <Tag at={r("metal")} x={540} y={680} bg="#B8C2CC" size={50} rotate={-3}>🔩 …Y LUEGO, METAL</Tag>}
+        {t > r("hidrógeno") && t < r("centro") && <Tag at={r("hidrógeno")} x={540} y={680} bg={t > r("metal") ? "#B8C2CC" : "#7FA8D6"} size={38} rotate={3}>{t > r("metal") ? "💧 HIDRÓGENO: LÍQUIDO → 🔩 METAL" : "💧 HIDRÓGENO LÍQUIDO"}</Tag>}
         {t > r("centro") && t < r("20.000 °C") - 0.6 && <Tag at={r("centro")} x={540} y={680} bg="#FF6A1A" color="#fff" size={56} rotate={-3}>🎯 EL CENTRO</Tag>}
         {t >= r("20.000 °C") - 0.6 && !sun && (
           <div style={{ position: "absolute", left: 540, top: 690, transform: `translate(-50%,-50%) scale(${pop(t, r("20.000 °C") - 0.6)})`, whiteSpace: "nowrap" }}>
