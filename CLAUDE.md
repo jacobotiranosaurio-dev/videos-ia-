@@ -33,3 +33,13 @@ Canal de YouTube Shorts "Ojo al Dato" (Metricool, marca 8232328, zona Europe/Mad
 ## Publicación
 - Hora: la mejor de Metricool para ese día (normalmente pico 16:00 → programar 15:50). Un vídeo al día, sin solapar.
 - Subir el MP4 por URL raw de GitHub fijada al commit.
+
+## Correcciones que ya me ha pedido el usuario (no repetirlas)
+- Vídeo 01: Liam dejaba pausas largas → recortar silencios de forma SUTIL (sin acelerar la voz).
+- Vídeo 04: usar LITERAL la frase de inicio que da el usuario; si el título promete "en X segundos", cumplirlo (cronómetro real).
+- Vídeo 05: si el vídeo pasa de ~60 s, recortar bloques secundarios (sin gastar créditos) y terminar en "sígueme".
+- Vídeo 07: quitar partes que aburren (p. ej. historia de un libro/mito); ir al grano con frases cortas.
+- Vídeo 09: efectos realistas (cisterna) MUY bajos (~0,10–0,14); música un pelín más baja; personajes de cuerpo entero y bien dibujados (nada que asome bajo la ropa).
+- Vídeo 10: los subtítulos no pueden tapar personajes (bajar personajes/planetas); quitar carteles que duran muy poco (ej. "una bola gigante de gas"); si una palabra suena rara (ej. "spoiler"), el usuario genera SOLO esa palabra en ElevenLabs (~8 créditos) y yo la empalmo: igualar volumen, fundidos de 12 ms y re-transcribir con Scribe.
+- Al escribir guiones, poner palabras extranjeras como se pronuncian en español (ej. "espóiler") para que Dan no las diga raro.
+- Si el audio del usuario no trae CTA, añadir una tarjeta final corta sin voz con la pregunta + suscribirse (y avisarle).
