@@ -9,6 +9,7 @@ import { Video06, V06_DURATION } from "./v06/Video";
 import { Video07, V07_DURATION } from "./v07/Video";
 import { Video08, V08_DURATION } from "./v08/Video";
 import { Video09, V09_DURATION } from "./v09/Video";
+import { Video10, V10_DURATION } from "./v10/Video";
 
 const FPS = 30;
 export const RemotionRoot: React.FC = () => (
@@ -22,5 +23,6 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="V07-PerrosColores" component={Video07} durationInFrames={Math.round(V07_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="V08-MoverLaPierna" component={Video08} durationInFrames={Math.round(V08_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
     <Composition id="V09-TapaVater" component={Video09} durationInFrames={Math.round(V09_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
+    <Composition id="V10-CaerEnJupiter" component={Video10} durationInFrames={Math.round(V10_DURATION * FPS)} fps={FPS} width={1080} height={1920} />
   </>
 );
