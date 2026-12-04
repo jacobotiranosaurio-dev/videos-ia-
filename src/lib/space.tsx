@@ -59,12 +59,12 @@ const Limb: React.FC<{ pts: [number, number][]; w: number; color: string }> = ({
     </>
   );
 };
-export const Astronaut: React.FC<{ size?: number; squash?: number; mood?: "wow" | "scared" | "ok"; flail?: boolean; heat?: number }> = ({ size = 420, squash = 0, mood = "wow", flail = true, heat = 0 }) => {
+export const Astronaut: React.FC<{ size?: number; squash?: number; mood?: "wow" | "scared" | "ok" | "exhale" | "bubbles" | "faint" | "puff"; flail?: boolean; heat?: number; helmet?: boolean; puff?: number; holdHelmet?: number }> = ({ size = 420, squash = 0, mood = "wow", flail = true, heat = 0, helmet = true, puff = 0, holdHelmet = 0 }) => {
   const t = useSec();
   const f = flail ? Math.sin(t * 7) * 10 : 0;
   const suit = heat > 0 ? `rgb(${240}, ${Math.round(240 - heat * 120)}, ${Math.round(245 - heat * 190)})` : "#F2F4F8";
   return (
-    <svg width={size} height={size * 1.25} viewBox="0 0 320 400" style={{ overflow: "visible", transform: `scale(${1 + squash * 0.25}, ${1 - squash * 0.35})`, transformOrigin: "50% 100%" }}>
+    <svg width={size} height={size * 1.25} viewBox="0 0 320 400" style={{ overflow: "visible", transform: `scale(${1 + squash * 0.25 + puff * 0.18}, ${1 - squash * 0.35 + puff * 0.04})`, transformOrigin: "50% 100%" }}>
       {/* mochila */}
       <rect x={100} y={130} width={120} height={120} rx={22} fill="#B8C2CC" stroke={INK} strokeWidth={8} />
       {/* piernas */}
@@ -83,32 +83,104 @@ export const Astronaut: React.FC<{ size?: number; squash?: number; mood?: "wow" 
       <circle cx={145} cy={210} r={6} fill={C.coral} />
       <circle cx={175} cy={210} r={6} fill={C.mint} />
       <rect x={105} y={265} width={110} height={16} rx={6} fill="#B8C2CC" stroke={INK} strokeWidth={5} />
-      {/* casco */}
-      <circle cx={160} cy={100} r={66} fill={suit} stroke={INK} strokeWidth={8} />
-      <ellipse cx={160} cy={104} rx={48} ry={40} fill="#20294F" stroke={INK} strokeWidth={6} />
-      {/* cara tras el visor */}
-      <circle cx={160} cy={108} r={30} fill="#F2C29B" />
-      {mood === "scared" ? (
+      {helmet ? (
         <>
-          <circle cx={150} cy={102} r={6} fill="#fff" stroke={INK} strokeWidth={3} />
-          <circle cx={170} cy={102} r={6} fill="#fff" stroke={INK} strokeWidth={3} />
-          <ellipse cx={160} cy={122} rx={7} ry={9} fill={INK} />
-        </>
-      ) : mood === "ok" ? (
-        <>
-          <circle cx={150} cy={104} r={4} fill={INK} />
-          <circle cx={170} cy={104} r={4} fill={INK} />
-          <path d="M150 118 Q160 126 170 118" stroke={INK} strokeWidth={4} fill="none" strokeLinecap="round" />
+          {/* casco */}
+          <circle cx={160} cy={100} r={66} fill={suit} stroke={INK} strokeWidth={8} />
+          <ellipse cx={160} cy={104} rx={48} ry={40} fill="#20294F" stroke={INK} strokeWidth={6} />
+          <circle cx={160} cy={108} r={30} fill="#F2C29B" />
+          <Face mood={mood} cx={160} cy={108} k={0.6} />
+          <path d="M126 82 Q140 66 160 64" stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.7} />
         </>
       ) : (
         <>
-          <circle cx={150} cy={104} r={5} fill={INK} />
-          <circle cx={170} cy={104} r={5} fill={INK} />
-          <ellipse cx={160} cy={121} rx={6} ry={7} fill={INK} />
+          {/* anillo del cuello del traje */}
+          <ellipse cx={160} cy={152} rx={52} ry={14} fill="#B8C2CC" stroke={INK} strokeWidth={7} />
+          {/* cabeza al aire */}
+          <circle cx={160} cy={100 + (mood === "faint" ? 6 : 0)} r={52 + puff * 8} fill="#F2C29B" stroke={INK} strokeWidth={8} />
+          <path d={`M${108 - puff * 8} 96 Q110 44 160 42 Q212 44 ${212 + puff * 8} 96 Q190 70 160 72 Q130 70 ${108 - puff * 8} 96Z`} fill="#3B2A20" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          <ellipse cx={104 - puff * 8} cy={106} rx={9} ry={13} fill="#F2C29B" stroke={INK} strokeWidth={5} />
+          <ellipse cx={216 + puff * 8} cy={106} rx={9} ry={13} fill="#F2C29B" stroke={INK} strokeWidth={5} />
+          <Face mood={mood} cx={160} cy={108 + (mood === "faint" ? 6 : 0)} k={1} puff={puff} />
         </>
       )}
-      <path d="M126 82 Q140 66 160 64" stroke="#fff" strokeWidth={8} fill="none" strokeLinecap="round" opacity={0.7} />
+      {/* casco en la mano (cuando se lo quita) */}
+      {holdHelmet > 0 && (
+        <g transform={`translate(${268 + holdHelmet * 10} ${40 - holdHelmet * 30}) rotate(${holdHelmet * 25})`}>
+          <circle r={50} fill={suit} stroke={INK} strokeWidth={7} />
+          <ellipse cx={4} cy={4} rx={36} ry={30} fill="#20294F" stroke={INK} strokeWidth={5} />
+          <path d="M-22 -18 Q-10 -32 6 -34" stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.7} />
+        </g>
+      )}
     </svg>
+  );
+};
+
+
+// ---------- Caras (reutilizable dentro y fuera del casco) ----------
+const Face: React.FC<{ mood: string; cx: number; cy: number; k: number; puff?: number }> = ({ mood, cx, cy, k, puff = 0 }) => {
+  const t = useSec();
+  const ex = 16 * k + puff * 4;
+  if (mood === "faint")
+    return (
+      <g>
+        {[-1, 1].map((d) => (
+          <path key={d} d={`M${cx + d * ex - 7 * k} ${cy - 10 * k} l${14 * k} ${14 * k} M${cx + d * ex + 7 * k} ${cy - 10 * k} l${-14 * k} ${14 * k}`} stroke={INK} strokeWidth={5 * k + 1} strokeLinecap="round" />
+        ))}
+        <path d={`M${cx - 10 * k} ${cy + 22 * k} Q${cx} ${cy + 16 * k} ${cx + 10 * k} ${cy + 22 * k}`} stroke={INK} strokeWidth={5 * k + 1} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  const eyes = (
+    <>
+      <circle cx={cx - ex} cy={cy - 4 * k} r={mood === "scared" || mood === "bubbles" ? 8 * k : 6 * k} fill="#fff" stroke={INK} strokeWidth={3} />
+      <circle cx={cx + ex} cy={cy - 4 * k} r={mood === "scared" || mood === "bubbles" ? 8 * k : 6 * k} fill="#fff" stroke={INK} strokeWidth={3} />
+      <circle cx={cx - ex} cy={cy - 4 * k} r={3.5 * k} fill={INK} />
+      <circle cx={cx + ex} cy={cy - 4 * k} r={3.5 * k} fill={INK} />
+    </>
+  );
+  if (mood === "exhale")
+    return (
+      <g>
+        {eyes}
+        <ellipse cx={cx} cy={cy + 20 * k} rx={7 * k} ry={6 * k} fill={INK} />
+        {[0, 1, 2].map((i) => {
+          const p = ((t * 1.2 + i / 3) % 1);
+          return <circle key={i} cx={cx + 20 * k + p * 70} cy={cy + 20 * k - p * 30} r={(6 + p * 14) * k} fill="#DDEBFF" opacity={1 - p} stroke={INK} strokeWidth={2} />;
+        })}
+      </g>
+    );
+  if (mood === "bubbles")
+    return (
+      <g>
+        {eyes}
+        <ellipse cx={cx} cy={cy + 20 * k} rx={11 * k} ry={9 * k} fill={INK} />
+        {[0, 1, 2, 3].map((i) => {
+          const p = ((t * 1.6 + i / 4) % 1);
+          return <circle key={i} cx={cx + 6 * k + i * 4 * k + p * 44 * k} cy={cy + 20 * k - p * 14 * k + Math.sin(p * 9 + i) * 3 * k} r={(4 + (i % 2) * 3) * k + 1} fill="#BFE8FF" stroke={INK} strokeWidth={2} opacity={1 - p * 0.7} />;
+        })}
+      </g>
+    );
+  if (mood === "puff")
+    return (
+      <g>
+        {eyes}
+        <ellipse cx={cx - 26 * k - puff * 6} cy={cy + 12 * k} rx={10 * k} ry={7 * k} fill="#F49A8A" opacity={0.7} />
+        <ellipse cx={cx + 26 * k + puff * 6} cy={cy + 12 * k} rx={10 * k} ry={7 * k} fill="#F49A8A" opacity={0.7} />
+        <path d={`M${cx - 6 * k} ${cy + 20 * k} L${cx + 6 * k} ${cy + 20 * k}`} stroke={INK} strokeWidth={5 * k + 1} strokeLinecap="round" />
+      </g>
+    );
+  if (mood === "ok")
+    return (
+      <g>
+        {eyes}
+        <path d={`M${cx - 12 * k} ${cy + 14 * k} Q${cx} ${cy + 26 * k} ${cx + 12 * k} ${cy + 14 * k}`} stroke={INK} strokeWidth={5 * k + 1} fill="none" strokeLinecap="round" />
+      </g>
+    );
+  return (
+    <g>
+      {eyes}
+      <ellipse cx={cx} cy={cy + 18 * k} rx={7 * k} ry={9 * k} fill={INK} />
+    </g>
   );
 };
 
