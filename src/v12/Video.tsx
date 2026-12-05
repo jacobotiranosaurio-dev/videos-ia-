@@ -1,7 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useVideoConfig } from "remotion";
-import { Backdrop, Big, C, Camera, FONT, SceneIn, Tag, clamp, lin, makeWordClock, useSec } from "../lib/core";
-import { EyeMascot } from "../lib/chars";
+import { Backdrop, C, Camera, FONT, SceneIn, Tag, clamp, lin, makeWordClock, useSec } from "../lib/core";
 import { Captions, Word } from "../lib/Captions";
 import { Stamp } from "../lib/politics";
 import { TileWall, Toilet } from "../lib/bath";
@@ -9,13 +8,12 @@ import { Bidet, BlindPerson, PaperSheet, Wipes } from "../lib/blind";
 import wordsJson from "./words.json";
 
 // Voz: generada por el usuario en ElevenLabs. words.json = tiempos reales por palabra (ElevenLabs Scribe).
-// El audio termina en "…y buen papel" (sin CTA): se añade una tarjeta final SIN voz con la pregunta + suscribirse.
+// El vídeo termina en la última escena ("…y buen papel"), sin tarjeta CTA (pedido por el usuario para este vídeo).
 const words = wordsJson as Word[];
 const W = makeWordClock(words);
 const B = (tok: string, n = 1, pre = 0.2) => W(tok, n) - pre;
 const VOICE_END = W("papel", 5, true) + 0.25;
-const CTA_DUR = 3.2;
-const END = VOICE_END + CTA_DUR;
+const END = VOICE_END + 0.6;
 export const V12_DURATION = Math.round(END * 30) / 30;
 
 const KEYWORDS = [
@@ -32,7 +30,6 @@ const SCENES = (() => {
     costumbre: B("truco", 3, 0.3),
     definitivo: B("truco", 4, 0.35),
     cierre: B("así", 1, 0.3),
-    cta: VOICE_END,
   };
   const keys = Object.keys(b) as (keyof typeof b)[];
   return Object.fromEntries(keys.map((k, i) => [k, [b[k], i + 1 < keys.length ? b[keys[i + 1]] : END]])) as Record<keyof typeof b, [number, number]>;
@@ -107,8 +104,6 @@ const Hook: React.FC = () => {
 };
 
 // ================= 2. TRUCO 1: EL TACTO =================
-const Hand: React.FC<{ x: number; y: number; rot?: number }> = ({ x, y, rot = 0 }) =>
-  at(x, y, <div style={{ fontSize: 130, filter: "drop-shadow(0 8px 0 rgba(27,16,51,0.5))" }}>✋</div>, `rotate(${rot}deg)`);
 const List: React.FC<{ x: number; items: { at: number; text: string; ok: boolean }[] }> = ({ x, items }) => {
   const t = useSec();
   return (
@@ -129,10 +124,6 @@ const Tacto: React.FC = () => {
   const t = useSec();
   const left = r("todavía", 2) - 0.2;
   const right = r("cuando", 2) - 0.2;
-  // mano izquierda: avanza a tirones (se arrastra); derecha: desliza suave
-  const jerk = (t * 1.4) % 1;
-  const lx = 290 + (Math.floor(t * 3) % 3 === 2 ? 0 : 1) * Math.sin(t * 2.2) * 70 + Math.sin(t * 40) * 6;
-  const rx = 750 + Math.sin(t * 3.2) * 80;
   const saying = t > r("sea") - 0.2;
   return (
     <AbsoluteFill>
@@ -152,7 +143,6 @@ const Tacto: React.FC = () => {
             </>,
             `scale(${pop(t, left)}) rotate(-3deg)`,
           )}
-        {t > left && <Hand x={lx} y={1060 + jerk * 10} rot={Math.sin(t * 30) * 4} />}
         {t > right &&
           at(
             750,
@@ -165,7 +155,6 @@ const Tacto: React.FC = () => {
             </>,
             `scale(${pop(t, right)}) rotate(3deg)`,
           )}
-        {t > right && <Hand x={rx} y={1060} rot={8} />}
         <List
           x={290}
           items={[
@@ -329,40 +318,6 @@ const Cierre: React.FC = () => {
   );
 };
 
-// ================= 7. CTA (sin voz) =================
-const CTA: React.FC = () => {
-  const t = useSec();
-  const pressed = t > 2.0;
-  return (
-    <AbsoluteFill>
-      <Backdrop from="#B48CFF" to="#4B1FB0" seed={11} />
-      <Camera dur={CTA_DUR} zoom={[1, 1.06]} punchAt={[0.05, 2.0]}>
-        {at(
-          540,
-          640,
-          <div style={{ textAlign: "center", fontFamily: FONT, fontWeight: 900, fontSize: 70, lineHeight: 1.1, color: C.ink, background: C.yellow, border: `9px solid ${C.ink}`, borderRadius: 34, padding: "16px 40px", boxShadow: `0 12px 0 ${C.ink}`, whiteSpace: "nowrap" }}>
-            ¿Y TÚ TAMBIÉN
-            <br />
-            MIRAS EL PAPEL? 👀
-          </div>,
-          `scale(${pop(t, 0.05)}) rotate(-3deg)`,
-        )}
-        {at(540, 860, <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 52, color: "#fff", WebkitTextStroke: `8px ${C.ink}`, paintOrder: "stroke fill", whiteSpace: "nowrap" }}>SÉ SINCERO 👇</div>, `scale(${pop(t, 0.35)})`)}
-        {at(540, 1130, <EyeMascot size={320} />, `scale(${pop(t, 0.5) * 0.85})`)}
-        {at(540, 1360, <Big size={96} color={C.yellow} stroke={12}>OJO AL DATO</Big>, `scale(${pop(t, 0.7)}) rotate(-3deg)`)}
-        {at(
-          540,
-          1520,
-          <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 58, color: "#fff", background: pressed ? "#3A3A3A" : "#FF0033", border: `8px solid ${C.ink}`, borderRadius: 999, padding: "14px 56px", boxShadow: `0 10px 0 ${C.ink}`, whiteSpace: "nowrap" }}>
-            {pressed ? "✓ SUSCRITO" : "SUSCRIBIRME"}
-          </div>,
-          `scale(${pop(t, 0.9)})`,
-        )}
-      </Camera>
-    </AbsoluteFill>
-  );
-};
-
 const SFX = (): [number, string, number][] => [
   [0, "whoosh", 0.35], [W("culo"), "pop", 0.4], [W("papel"), "boom", 0.4], [W("pregunta"), "tick", 0.4], [W("respuesta"), "ding", 0.4],
   [SCENES.tacto[0], "whoosh", 0.4], [W("truco", 1), "beat", 0.45], [W("todavía", 2), "pop", 0.4], [W("arrastra"), "tick", 0.35], [W("húmedo"), "bubble", 0.3],
@@ -372,7 +327,6 @@ const SFX = (): [number, string, number][] => [
   [W("2", 2), "ding", 0.35], [W("secas"), "ding", 0.4], [W("suaves"), "boom", 0.4],
   [SCENES.definitivo[0], "whoosh", 0.4], [W("definitivo"), "rise", 0.3], [W("bidé"), "pop", 0.4], [W("toallitas"), "pop", 0.4], [W("agua") - 0.2, "flush", 0.1], [W("adiós"), "ding", 0.4],
   [SCENES.cierre[0], "whoosh", 0.4], [W("impecable"), "ding", 0.45], [W("ingenio"), "pop", 0.4],
-  [SCENES.cta[0], "pop", 0.45], [SCENES.cta[0] + 2.0, "ding", 0.5],
 ];
 
 export const Video12: React.FC = () => {
@@ -385,12 +339,11 @@ export const Video12: React.FC = () => {
       <Scene k="costumbre"><SceneIn type="up"><Costumbre /></SceneIn></Scene>
       <Scene k="definitivo"><SceneIn type="zoom"><Definitivo /></SceneIn></Scene>
       <Scene k="cierre"><SceneIn type="left"><Cierre /></SceneIn></Scene>
-      <Scene k="cta"><SceneIn type="zoom"><CTA /></SceneIn></Scene>
 
       <Captions words={words} keywords={KEYWORDS} top={300} />
 
       <Audio src={staticFile("v12/voz.mp3")} />
-      <Audio src={staticFile("v12/musica.mp3")} volume={(f) => interpolate(f / fps, [0, 0.8, VOICE_END - 0.2, VOICE_END + 0.4, END - 0.4, END], [0, 0.1, 0.1, 0.18, 0.18, 0], clamp)} />
+      <Audio src={staticFile("v12/musica.mp3")} volume={(f) => interpolate(f / fps, [0, 0.8, END - 1.0, END], [0, 0.1, 0.1, 0], clamp)} />
       {SFX().map(([t0, name, vol], i) => (
         <Sequence key={i} from={Math.max(0, Math.round(t0 * fps))} durationInFrames={Math.round(2.2 * fps)} name={`sfx-${name}`}>
           <Audio src={staticFile(`v12/${name}.wav`)} volume={vol} />
