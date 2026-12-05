@@ -182,7 +182,7 @@ export const BathItem: React.FC<{ kind: "sink" | "towel" | "tap" | "brush"; dirt
 
 // ---------- Persona de pie, cuerpo entero (de perfil, mirando a la derecha) ----------
 // Todas las piezas llevan contorno propio (trazo de tinta + relleno) para que nada se "funda" ni asome.
-const Limb: React.FC<{ pts: [number, number][]; w: number; color: string }> = ({ pts, w, color }) => {
+export const Limb: React.FC<{ pts: [number, number][]; w: number; color: string }> = ({ pts, w, color }) => {
   const d = "M" + pts.map((p) => p.join(" ")).join(" L");
   return (
     <>
