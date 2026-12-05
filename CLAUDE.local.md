@@ -15,3 +15,17 @@
 - No toques herramientas/, instalar/, Guiones/ ni CLAUDE.md (las protege la plantilla). El atajo ./curiosidades (Linux)
   pasa por mis-herramientas/propias.py.
 - Publicación: Metricool, marca «ojo al dato» (blogId 8232328, YouTube, Europe/Madrid). Short público, no para niños.
+
+## Dinámica fija (el usuario NO quiere repetirla: aplícala siempre salvo que pida cambios)
+
+Cuando el usuario manda un tema (una captura con Idea / Gancho / Giro final):
+1. Escribe el guion (~70 palabras, gancho → datos → giro final, cifras comprobadas) y dáselo en un bloque para copiar,
+   recordando usar la misma voz de ElevenLabs. Mientras espera el audio, prepara la idea N siguiente (fondos, planos,
+   fotogramas de prueba con tiempos inventados en public/voces/N y BÓRRALOS después), commit y push.
+2. Cuando llega el MP3 (en /root/.claude/uploads/…): cópialo a «Pon aquí tu voz», «./curiosidades voz N»,
+   «./curiosidades montar N», revisa fotogramas del vídeo final, envíale el .mp4 y el .txt, commit y push.
+3. Si pide programarlo: Metricool, marca ojo al dato (blogId 8232328), YouTube Short público, no para niños, a las
+   15:50 Europe/Madrid (su hora habitual). Media = URL raw de GitHub del .mp4 (rama claude/adoring-johnson-v4drov).
+   Formato del canal: título con gancho + emoji + «#shorts»; descripción = gancho en 1-2 frases con emojis, una pregunta
+   al público con 👇, «#shorts #ojoaldato #curiosidades #historia #datoscuriosos» y el crédito de la música del .txt.
+   Mira antes getScheduledPosts para no pisar otro vídeo el mismo día.
