@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Atajo para Linux (entorno en la nube de Claude Code). Equivale al que crea instalar/instalar.sh en el Mac.
+cd "$(dirname "$0")"
+export PATH="$PWD/node/bin:$PATH"
+export HF_HUB_DISABLE_XET=1
+if [ -z "$REMOTION_BROWSER" ]; then
+  for b in /opt/pw-browsers/chromium_headless_shell-*/chrome-*/chrome-headless-shell /opt/pw-browsers/chromium_headless_shell-*/chrome-*/headless_shell; do
+    [ -x "$b" ] && export REMOTION_BROWSER="$b" && break
+  done
+fi
+exec .venv/bin/python herramientas/curiosidades.py "$@"
