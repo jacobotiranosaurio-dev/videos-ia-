@@ -15,6 +15,7 @@ spec.loader.exec_module(cur)
 MIS_GUIONES = RAIZ / "Mis guiones"
 PROPIAS = {
     6: {"titulo": "La guerra del cerdo", "subir": "Casi estalla una guerra por un cerdo 🐷", "descripcion": "La Guerra del Cerdo (isla de San Juan, 1859).", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
+    7: {"titulo": "Niños enviados por correo", "subir": "En 1913 mandaron a un bebé por correo… con sellos 📦👶", "descripcion": "Cuando en Estados Unidos se podía enviar a un niño por paquete postal (1913-1914).", "tags": "#curiosidades #historia #shorts", "musica": "mischief-maker.mp3"},
 }
 cur.IDEAS.update(PROPIAS)
 _guion_original = cur.guion
