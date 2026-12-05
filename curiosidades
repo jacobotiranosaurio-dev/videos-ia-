@@ -8,4 +8,4 @@ if [ -z "$REMOTION_BROWSER" ]; then
     [ -x "$b" ] && export REMOTION_BROWSER="$b" && break
   done
 fi
-exec .venv/bin/python herramientas/curiosidades.py "$@"
+exec .venv/bin/python mis-herramientas/propias.py "$@"
