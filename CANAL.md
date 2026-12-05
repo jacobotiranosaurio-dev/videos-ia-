@@ -59,7 +59,7 @@
 | 2 dic 15:50 | Despertarse antes de la alarma (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/Qzn2a8oUHGA) | — | |
 | 3 dic 15:50 | Mover la pierna (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/ySbdkO-RSnM) | — | |
 | 4 dic 15:50 | Tapa del váter levantada (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/xovE2QX7jgM) | — | |
-| 5 dic 15:50 | Quitarse el casco en el espacio (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología |
+| 5 dic 15:50 | Quitarse el casco en el espacio (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/FtTUSThESv0) | — | categoría Ciencia y tecnología |
 | 6 dic 15:50 | Caer en Júpiter (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología |
 
 ### Revisiones diarias
@@ -75,3 +75,4 @@
 - **2 dic:** **31 suscriptores** (+8 desde el 28 nov). Visualizaciones diarias: 19 nov 1.214 · 20 nov 1.853 · 21 nov 2.788 · 22 nov 2.585 · 23 nov 1.875 · 24 nov 2.314 · 25 nov 1.124 · **26 nov 334** · 27 nov 1.078 · 28 nov 1.075 · 29 nov 1.090 → **17.330 en 11 días**. Tendencia: la primera semana (19-24 nov, media ~2.100/día) fue mejor que la segunda (25-29 nov, media ~940/día). El día más flojo fue el 26 nov (Congreso vs Senado). Hipótesis: el impulso inicial de un canal nuevo se ha estabilizado y los temas electorales muy concretos atraen menos que las curiosidades generales (planetas, prohibidos, envidia, sin humanos). Recomendación: priorizar curiosidades universales y de ciencia cotidiana, y dejar la actualidad para temas muy virales.
 - **3 dic:** **32 suscriptores**. Visualizaciones 30 nov: 1.109 (estable en ~1.100/día desde el 27 nov) → **18.439 en 12 días**. Mover la pierna publicado sin errores. Mañana: tapa del váter (15:50).
 - **4 dic:** **32 suscriptores**. Visualizaciones 1 dic: **1.562** (+40 % sobre la media de ~1.100 de los días anteriores; ese día salió el vídeo de los perros) → **20.001 visualizaciones en 13 días**. Tapa del váter publicado sin errores. Próximos: espacio (5 y 6 dic), en la línea de Planetas, uno de los temas que mejor funcionaron.
+- **5 dic:** **33 suscriptores**. Visualizaciones 2 dic: 1.135 (+3 / -2 suscriptores) → **21.136 en 14 días**. Casco en el espacio publicado sin errores. Mañana: Júpiter (15:50).
