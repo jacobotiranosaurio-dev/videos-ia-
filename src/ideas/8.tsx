@@ -165,8 +165,8 @@ const Corte: React.FC<{ dur: number }> = ({ dur }) => {
     return { x: 0.5, y: 0.64, zoom: 1.3 + t * 0.25 };
   };
   const pro = useProyeccion(encuadre, 0.7);
-  const titulo = pro(0.5, 0.2, 0);
-  const sub = pro(0.5, 0.27, 0);
+  const titulo = pro(0.5, 0.33, 0);
+  const sub = pro(0.5, 0.39, 0);
   const granjero = pro(0.32, 0.86, 0.75);
   const pollo = pro(0.62, 0.86, 0.74);
   const corta = E("cortó") + 2;
