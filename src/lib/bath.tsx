@@ -191,20 +191,22 @@ export const Limb: React.FC<{ pts: [number, number][]; w: number; color: string 
     </>
   );
 };
-export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; shirt?: string; pants?: string; hair?: string; skin?: string }> = ({
+export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; pain?: boolean; shirt?: string; shirtDark?: string; pants?: string; hair?: string; skin?: string }> = ({
   size = 700,
   disgusted = false,
+  pain = false,
   shirt = "#4C6FFF",
   pants = "#2E3A6E",
   hair = "#3B2A20",
   skin = "#F2C29B",
+  shirtDark: shirtDarkProp,
 }) => {
   const t = useSec();
   const sway = Math.sin(t * 2) * 1.2;
-  const blink = !disgusted && t % 3.3 > 3.18;
-  const shirtDark = "#3A57D6";
+  const blink = !disgusted && !pain && t % 3.3 > 3.18;
+  const shirtDark = shirtDarkProp ?? "#3A57D6";
   // brazo delantero: hombro -> codo -> mano
-  const front: [number, number][] = disgusted ? [[126, 196], [172, 214], [168, 122]] : [[126, 196], [134, 256], [138, 312]];
+  const front: [number, number][] = disgusted ? [[126, 196], [172, 214], [168, 122]] : pain ? [[126, 196], [106, 250], [82, 282]] : [[126, 196], [134, 256], [138, 312]];
   return (
     <svg width={size * 0.44} height={size} viewBox="0 0 230 520" style={{ overflow: "visible" }}>
       <g transform={`rotate(${sway} 115 505)`}>
@@ -246,6 +248,13 @@ export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; shir
               <path d="M128 70 L150 76" stroke={INK} strokeWidth={6} strokeLinecap="round" />
               <path d="M128 128 Q136 120 144 128 Q150 134 156 126" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
               <ellipse cx={130} cy={110} rx={10} ry={6} fill="#9BE06B" opacity={0.6} />
+            </>
+          ) : pain ? (
+            <>
+              <path d="M134 82 L148 88 L134 94" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M130 68 L152 74" stroke={INK} strokeWidth={6} strokeLinecap="round" />
+              <path d="M130 124 Q136 118 142 124 Q148 130 156 122" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+              <path d="M156 48 Q164 62 156 68 Q148 62 156 48Z" fill="#7FD3FF" stroke={INK} strokeWidth={3} />
             </>
           ) : (
             <>
