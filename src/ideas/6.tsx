@@ -32,7 +32,7 @@ const Capa: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
 // ---------------------------------------------------------------- el cerdo (de lado, mirando a la derecha; pies en 0,0; ~240 de alto)
 type EstadoCerdo = "normal" | "come" | "muerto" | "angel";
-const Cerdo: React.FC<{ x: number; y: number; escala: number; estado?: EstadoCerdo; caida?: number; anda?: number; luz: Luz; id: string; voltear?: boolean }> = ({ x, y, escala, estado = "normal", caida = 0, anda, luz, id, voltear }) => {
+export const Cerdo: React.FC<{ x: number; y: number; escala: number; estado?: EstadoCerdo; caida?: number; anda?: number; luz: Luz; id: string; voltear?: boolean }> = ({ x, y, escala, estado = "normal", caida = 0, anda, luz, id, voltear }) => {
   const f = useCurrentFrame();
   const come = estado === "come" ? Math.max(0, Math.sin(f * 0.7)) * 16 : 0;
   const muerto = estado === "muerto";
