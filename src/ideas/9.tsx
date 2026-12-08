@@ -62,7 +62,7 @@ const CajaSidra: React.FC = () => (
 );
 
 // ---------------------------------------------------------------- planos
-// 1. El despacho: «En 1955 murió Albert Einstein.» Einstein escribe su fórmula y se desvanece hacia arriba.
+// 1. El despacho: «En 1955, el médico que le hizo la autopsia a Albert Einstein,…» Einstein escribe su fórmula y se desvanece hacia arriba.
 const Einstein: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const { E } = useVoz();
@@ -101,7 +101,7 @@ const Einstein: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-// 2. El despacho: «Y el médico que le hizo la autopsia, Thomas Harvey, hizo algo increíble…»
+// 2. El despacho: «Thomas Harvey, hizo algo increíble…»
 const Medico: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const { E } = useVoz();
@@ -366,7 +366,7 @@ export const IDEA_9: IdeaDef = {
   musica: "marty-gots-a-plan.mp3",
   planos: [
     { C: Einstein, empieza: null, entrada: "nada" },
-    { C: Medico, empieza: "Y el médico", entrada: "barrido" },
+    { C: Medico, empieza: "Thomas Harvey", entrada: "barrido" },
     { C: ACasa, empieza: "se llevó", entrada: "barrido" },
     { C: SinPermiso, empieza: "Sin pedir", entrada: "barrido" },
     { C: Tarros, empieza: "Lo cortó", entrada: "barrido" },
