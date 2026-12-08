@@ -288,12 +288,12 @@ const Record: React.FC<{ dur: number }> = ({ dur }) => {
         </TextoEscena>
       )}
       {f >= ini && (
-        <TextoEscena x={cuenta.x} y={cuenta.y} tam={cuenta.px * 0.035} color="#ffffff">
+        <TextoEscena x={cuenta.x} y={cuenta.y} tam={cuenta.px * 0.029} color="#ffffff">
           {n.toLocaleString("es-ES")} ¡HIP!
         </TextoEscena>
       )}
       <Muneco id="h6" x={pies.x} y={pies.y} escala={esc} personaje={VIEJO} luz={LUZ_INTERIOR} pose={{ cara: f >= libro ? "feliz" : "chulo", mira: 1, salto: k, manoB: f >= libro ? { x: 120, y: -330 } : null, parpadeo: 4 }} />
-      <Hip x={pies.x} y={pies.y - esc * 330} tam={esc * 70} k={k} lado={-1} />
+      <Hip x={pies.x} y={pies.y - esc * 330} tam={esc * 70} k={k} lado={1} />
       {kl > 0 && (
         <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
           <g transform={`translate(${centroLibro.x} ${centroLibro.y}) scale(${escalaDe(centroLibro, 0.16, 300) * kl}) rotate(${-8 + Math.sin(f * 0.1) * 3})`}>
