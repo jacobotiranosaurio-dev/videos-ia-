@@ -8,6 +8,7 @@ import { IDEA_5 } from "./5";
 import { IDEA_6 } from "./6";
 import { IDEA_7 } from "./7";
 import { IDEA_8 } from "./8";
+import { IDEA_9 } from "./9";
 
 export const IDEAS: { n: number; titulo: string; idea: IdeaDef }[] = [
   { n: 1, titulo: "El despertador humano", idea: IDEA_1 },
@@ -19,4 +20,5 @@ export const IDEAS: { n: number; titulo: string; idea: IdeaDef }[] = [
   { n: 6, titulo: "La guerra del cerdo", idea: IDEA_6 },
   { n: 7, titulo: "Niños enviados por correo", idea: IDEA_7 },
   { n: 8, titulo: "El pollo sin cabeza", idea: IDEA_8 },
+  { n: 9, titulo: "El cerebro de Einstein", idea: IDEA_9 },
 ];

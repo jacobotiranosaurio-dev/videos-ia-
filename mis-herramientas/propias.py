@@ -17,6 +17,7 @@ PROPIAS = {
     6: {"titulo": "La guerra del cerdo", "subir": "Casi estalla una guerra por un cerdo 🐷", "descripcion": "La Guerra del Cerdo (isla de San Juan, 1859).", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
     7: {"titulo": "Niños enviados por correo", "subir": "En 1913 mandaron a un bebé por correo… con sellos 📦👶", "descripcion": "Cuando en Estados Unidos se podía enviar a un niño por paquete postal (1913-1914).", "tags": "#curiosidades #historia #shorts", "musica": "mischief-maker.mp3"},
     8: {"titulo": "El pollo sin cabeza", "subir": "Le cortaron la cabeza… y siguió vivo 18 meses 🐔", "descripcion": "Mike, el pollo sin cabeza (Fruita, Colorado, 1945-1947).", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
+    9: {"titulo": "El cerebro de Einstein", "subir": "El médico que se llevó a casa el cerebro de Einstein 🧠", "descripcion": "Thomas Harvey guardó el cerebro de Einstein en tarros de 1955 a 1998.", "tags": "#curiosidades #historia #shorts", "musica": "marty-gots-a-plan.mp3"},
 }
 cur.IDEAS.update(PROPIAS)
 _guion_original = cur.guion
