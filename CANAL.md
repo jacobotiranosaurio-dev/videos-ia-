@@ -62,9 +62,11 @@
 | 5 dic 15:50 | Quitarse el casco en el espacio (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/FtTUSThESv0) | — | categoría Ciencia y tecnología |
 | 6 dic 15:50 | Mike, el pollo sin cabeza (creado fuera de esta sesión; sustituye a Júpiter, que ya no está programado) | ✅ [publicado](https://www.youtube.com/shorts/g2Lzmg9vfrw) | — | |
 | 7 dic 15:50 → 17:15 | ¿Cómo sabe un ciego que ya está limpio? (creado fuera de esta sesión) | ✅ publicado tras atascarse en «PUBLISHING»; salieron dos copias (Y5FnxRx3mDg y NP0nVOX8u5E) y el usuario borró una | — | primeros comentarios muy positivos (humor) |
-| 8 dic 15:50 | Bebé enviado por correo en 1913 (creado fuera de esta sesión) | programado | — | |
+| 8 dic 15:50 | Bebé enviado por correo en 1913 (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/l93s0yHSwyw) | — | |
 | 9 dic 15:50 | La Guerra del Cerdo (creado fuera de esta sesión) | programado | — | descripción muy corta, sin hook ni CTA |
 | 10 dic 15:50 | Astronauta más alto que su gemelo (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología |
+| 11 dic 15:50 | ¿Qué pasaría si cayeras en Júpiter? (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología |
+| 12 dic 15:50 | El cerebro de Einstein en una caja de sidra (creado fuera de esta sesión) | programado | — | |
 
 ### Revisiones diarias
 - **20 nov:** 3/3 publicaciones correctas. **2 suscriptores** (los primeros del canal). Las visualizaciones por vídeo todavía no han llegado a Metricool. Mejor hora para el sábado 21: 16:00 (y 10:00 como segunda opción).
@@ -82,3 +84,4 @@
 - **5 dic:** **33 suscriptores**. Visualizaciones 2 dic: 1.135 (+3 / -2 suscriptores) → **21.136 en 14 días**. Casco en el espacio publicado sin errores. Mañana: Júpiter (15:50).
 - **6 dic:** **34 suscriptores**. Visualizaciones: 2 dic 1.135 · **3 dic 285** (día flojo, igual que el 26 nov) → **21.421 en 15 días**. Pollo sin cabeza publicado sin errores. El vídeo de Júpiter ya no aparece programado. Recomendación: la publicación del 9 dic (Guerra del Cerdo) tiene la descripción muy corta; conviene añadir hook, pregunta y más hashtags como en el resto.
 - **7 dic:** **41 suscriptores** (+7 desde el 6 dic, el mayor salto en días). Visualizaciones 4 dic: 1.167 (+3 / -2) → **22.588 en 16 días**. El vídeo del ciego se atascó dos veces en «PUBLISHING» y al final se publicó dos veces (el usuario borró el duplicado); tiene comentarios muy buenos. Conclusión: las **preguntas incómodas del día a día con humor** (tapa del váter, ciego y el papel) y la **historia absurda** (pollo sin cabeza, bebé por correo) son la línea que más suscriptores trae. Si mañana el bebé por correo vuelve a atascarse, reconectar YouTube en Metricool. Mejor hora el martes 8: **16:00** (15:50 ya programado).
+- **8 dic:** **46 suscriptores** (+5 hoy, +12 en dos días). Visualizaciones 5 dic: **2.503**, el mejor día desde el 22 nov (ese día salió *quitarse el casco en el espacio*) → **25.091 en 17 días**. El bebé por correo se publicó sin atascos (la conexión YouTube–Metricool funciona). Lo que funciona: **espacio + cuerpo humano** (casco en el espacio, planetas) e **historia absurda/preguntas incómodas**. Programado: Guerra del Cerdo (9), astronauta gemelo (10), Júpiter (11), cerebro de Einstein (12). Mejor hora el miércoles 9: **16:00** (15:50 ya programado).
