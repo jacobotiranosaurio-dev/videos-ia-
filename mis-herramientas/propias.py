@@ -21,6 +21,7 @@ PROPIAS = {
     10: {"titulo": "El hipo de 68 años", "subir": "Tuvo hipo durante 68 años seguidos 😮", "descripcion": "Charles Osborne (Iowa, 1922-1990), récord Guinness del hipo más largo.", "tags": "#curiosidades #historia #shorts", "musica": "mischief-maker.mp3"},
     11: {"titulo": "El robo de la Mona Lisa", "subir": "La robaron… y por eso es el cuadro más famoso del mundo 🖼️", "descripcion": "El robo de la Mona Lisa (Louvre, 1911-1913).", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
     12: {"titulo": "La chica que cayó en la selva", "subir": "Cayó 3 km atada a su asiento… y sobrevivió 😱", "descripcion": "Juliane Koepcke, única superviviente del vuelo LANSA 508 (Perú, 24 de diciembre de 1971).", "tags": "#curiosidades #historia #shorts", "musica": "marty-gots-a-plan.mp3"},
+    13: {"titulo": "La barra de hierro de Phineas Gage", "subir": "Una barra de hierro le atravesó la cabeza… y siguió hablando 😳", "descripcion": "Phineas Gage (Vermont, 1848): sobrevivió a una barra de hierro que le cruzó el cráneo.", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
 }
 cur.IDEAS.update(PROPIAS)
 _guion_original = cur.guion
