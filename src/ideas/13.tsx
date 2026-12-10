@@ -193,7 +193,27 @@ const Atraviesa: React.FC<{ dur: number }> = ({ dur }) => {
   );
 };
 
-// 3. Se levanta: «Y Gage, sin perder el conocimiento, se levantó y le dijo al médico: «aquí tiene usted trabajo».»
+/** Carro de madera con dos ruedas, visto de lado; base en (0,0), 300 de ancho. */
+const Carro: React.FC<{ rueda: number }> = ({ rueda }) => (
+  <g strokeLinejoin="round">
+    <rect x={-150} y={-150} width={300} height={70} rx={6} fill="#9a6a3a" stroke={TINTA} strokeWidth={5} />
+    {[-110, -50, 10, 70].map((x) => (
+      <path key={x} d={`M ${x} -150 L ${x} -80`} stroke="#6b4a2a" strokeWidth={4} />
+    ))}
+    <path d="M 150 -110 L 230 -95" stroke="#6b4a2a" strokeWidth={10} strokeLinecap="round" />
+    {[-90, 90].map((x) => (
+      <g key={x} transform={`translate(${x} -60) rotate(${rueda})`}>
+        <circle r={58} fill="none" stroke="#5a3a22" strokeWidth={12} />
+        <circle r={58} fill="none" stroke={TINTA} strokeWidth={3} />
+        {[0, 45, 90, 135].map((a) => (
+          <path key={a} transform={`rotate(${a})`} d="M -55 0 L 55 0" stroke="#5a3a22" strokeWidth={6} />
+        ))}
+      </g>
+    ))}
+  </g>
+);
+
+// 3. Se levanta y se va en carro: «Y Gage, consciente, se subió a un carro hasta el pueblo,»
 const Levanta: React.FC<{ dur: number }> = ({ dur }) => {
   const f = useCurrentFrame();
   const { E } = useVoz();
@@ -202,36 +222,85 @@ const Levanta: React.FC<{ dur: number }> = ({ dur }) => {
     return { x: 0.5, y: 0.62, zoom: 1.35 + t * 0.2 };
   };
   const pro = useProyeccion(encuadre, 0.7);
-  const pies = pro(0.38, 0.88, 0.78);
-  const esc = escalaMuneco(pies, 0.26);
-  const arriba = suave(f, E("levantó") - 4, E("levantó") + 8, Easing.out(Easing.back(1.5)));
+  const kv = rebote(f, E("consciente") - 2, 10);
+  const arriba = suave(f, E("consciente") - 4, E("consciente") + 8, Easing.out(Easing.back(1.5)));
   const giro = interpolate(arriba, [0, 1], [80, 0]);
-  const medico = pro(0.68, 0.88, 0.78);
-  const km = rebote(f, E("médico") - 4, 8);
-  const frase = E("aquí") - 2;
-  const kf = rebote(f, frase, 10);
+  const llega = E("carro") - 4;
+  const kc = rebote(f, llega, 10);
+  const sube = suave(f, llega + 6, llega + 14, Easing.out(Easing.cubic));
+  const marcha = suave(f, E("pueblo") - 6, dur + 10, Easing.in(Easing.quad));
+  const base = pro(0.5, 0.88, 0.78);
+  const escC = escalaDe(base, 0.22, 300);
+  const carroX = base.x + marcha * base.px * 0.6;
+  const suelo = pro(0.38, 0.88, 0.78);
+  const esc = escalaMuneco(suelo, 0.24);
+  const enCarro = { x: carroX - escC * 20, y: base.y - escC * 95 };
+  const piesX = interpolate(sube, [0, 1], [suelo.x, enCarro.x]);
+  const piesY = interpolate(sube, [0, 1], [suelo.y, enCarro.y]) - Math.sin(sube * Math.PI) * esc * 120;
   const rotulo = pro(0.5, 0.48, 0.3);
-  const kv = rebote(f, E("conocimiento") - 2, 10);
+  const kp = rebote(f, E("pueblo") - 2, 10);
   return (
     <>
       <Fondo nombre="camino" encuadre={encuadre} />
       <Vias pro={pro} />
-      {kv > 0 && f < frase && (
+      {kv > 0 && kp <= 0 && (
         <TextoEscena x={rotulo.x} y={rotulo.y} tam={rotulo.px * 0.03 * kv} color="#ffd36a" giro={-4}>
           ¡CONSCIENTE!
         </TextoEscena>
       )}
-      {km > 0 && <Muneco id="g3m" x={medico.x} y={medico.y} escala={escalaMuneco(medico, 0.26) * km} personaje={MEDICO} luz={LUZ_DIA} voltear pose={{ cara: f >= frase + 6 ? "susto" : "normal", mira: 1, salto: f >= frase + 6 ? Math.max(0, 1 - (f - frase - 6) / 10) : 0, parpadeo: 10 }} />}
-      <div style={{ position: "absolute", left: 0, top: 0, transform: `rotate(${giro}deg)`, transformOrigin: `${pies.x}px ${pies.y}px` }}>
-        <Muneco id="g3" x={pies.x} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: f >= frase ? "chulo" : arriba > 0.5 ? "normal" : "dormido", mira: 1, manoB: f >= frase ? { x: 140, y: -330 } : null, parpadeo: 7 }} />
+      {kp > 0 && (
+        <TextoEscena x={rotulo.x} y={rotulo.y} tam={rotulo.px * 0.024 * kp} color="#ffffff" giro={-4}>
+          RUMBO AL PUEBLO →
+        </TextoEscena>
+      )}
+      <div style={{ position: "absolute", left: 0, top: 0, transform: `rotate(${giro}deg)`, transformOrigin: `${piesX}px ${piesY}px` }}>
+        <Muneco id="g3" x={piesX} y={piesY} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: arriba > 0.5 ? (sube > 0.5 ? "chulo" : "normal") : "dormido", mira: 1, parpadeo: 7 }} />
         <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
-          <g transform={`translate(${pies.x} ${pies.y}) scale(${esc})`}>
+          <g transform={`translate(${piesX} ${piesY}) scale(${esc})`}>
             <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={16} ry={12} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
           </g>
         </svg>
       </div>
+      {kc > 0 && (
+        <Svg>
+          <g transform={`translate(${carroX} ${base.y}) scale(${escC * kc})`}>
+            <Carro rueda={marcha * 720} />
+          </g>
+        </Svg>
+      )}
+    </>
+  );
+};
+
+// 3b. El pueblo: «…y cuando llegó el médico le dijo: «aquí tiene usted trabajo».»
+const Medico: React.FC<{ dur: number }> = ({ dur }) => {
+  const f = useCurrentFrame();
+  const { E } = useVoz();
+  const encuadre = (g: number): EncuadreCuadro => {
+    const t = suave(g, 0, dur, lineal);
+    return { x: 0.5, y: 0.62, zoom: 1.3 + t * 0.2 };
+  };
+  const pro = useProyeccion(encuadre, 0.7);
+  const pies = pro(0.36, 0.86, 0.75);
+  const esc = escalaMuneco(pies, 0.25);
+  const camina = suave(f, 0, E("médico") + 4, Easing.out(Easing.cubic));
+  const medico = pro(interpolate(camina, [0, 1], [0.95, 0.62]), 0.86, 0.75);
+  const frase = E("aquí") - 2;
+  const kf = rebote(f, frase, 10);
+  const rotulo = pro(0.47, 0.45, 0.3);
+  const susto = f >= frase + 8;
+  return (
+    <>
+      <Fondo nombre="pueblo" encuadre={encuadre} />
+      <Muneco id="g3m" x={medico.x} y={medico.y} escala={escalaMuneco(medico, 0.25)} personaje={MEDICO} luz={LUZ_DIA} voltear pose={{ cara: susto ? "susto" : "normal", mira: 1, andar: camina < 1 ? f * 0.4 : undefined, salto: susto ? Math.max(0, 1 - (f - frase - 8) / 10) : 0, gota: susto ? 0.8 : 0, parpadeo: 10 }} />
+      <Muneco id="g3b" x={pies.x} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: f >= frase ? "chulo" : "normal", mira: 1, manoB: f >= frase ? { x: 140, y: -330 } : null, parpadeo: 7 }} />
+      <Svg>
+        <g transform={`translate(${pies.x} ${pies.y}) scale(${esc})`}>
+          <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={16} ry={12} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
+        </g>
+      </Svg>
       {kf > 0 && (
-        <TextoEscena x={rotulo.x} y={rotulo.y} tam={rotulo.px * 0.019 * kf} color="#ffffff" giro={-4}>
+        <TextoEscena x={rotulo.x} y={rotulo.y} tam={rotulo.px * 0.017 * kf} color="#ffffff" giro={-4}>
           «AQUÍ TIENE USTED TRABAJO»
         </TextoEscena>
       )}
@@ -342,6 +411,7 @@ export const IDEA_13: IdeaDef = {
     { C: Explosion, empieza: null, entrada: "nada" },
     { C: Atraviesa, empieza: "Le entró", entrada: "barrido" },
     { C: Levanta, empieza: "Y Gage", entrada: "barrido" },
+    { C: Medico, empieza: "y cuando", entrada: "barrido" },
     { C: DoceAnos, empieza: "Vivió", entrada: "barrido" },
     { C: OtroGage, empieza: "pero ya no", entrada: "barrido" },
   ],
@@ -352,7 +422,8 @@ export const IDEA_13: IdeaDef = {
     { archivo: "golpe.wav", en: "cabeza" },
     { archivo: "whoosh2.wav", en: "entró", vol: 0.7 },
     { archivo: "pop.wav", en: "cráneo" },
-    { archivo: "ding.wav", en: "levantó", vol: 0.7 },
+    { archivo: "ding.wav", en: "consciente", vol: 0.7 },
+    { archivo: "tok.wav", en: "carro", vol: 0.6 },
     { archivo: "pop.wav", en: "médico", vol: 0.6 },
     { archivo: "aplausos.wav", en: "trabajo", vol: 0.4 },
     { archivo: "paso_1.wav", en: "Vivió", vol: 0.5 },
