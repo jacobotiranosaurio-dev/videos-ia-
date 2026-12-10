@@ -64,10 +64,10 @@
 | 7 dic 15:50 → 17:15 | ¿Cómo sabe un ciego que ya está limpio? (creado fuera de esta sesión) | ✅ publicado tras atascarse en «PUBLISHING»; salieron dos copias (Y5FnxRx3mDg y NP0nVOX8u5E) y el usuario borró una | — | primeros comentarios muy positivos (humor) |
 | 8 dic 15:50 | Bebé enviado por correo en 1913 (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/l93s0yHSwyw) | — | |
 | 9 dic 15:50 | La Guerra del Cerdo (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/xRR607FETvs) | — | descripción muy corta, sin hook ni CTA |
-| 10 dic 15:50 | Astronauta más alto que su gemelo (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología |
+| 10 dic 15:50 | Hipo durante 68 años (creado fuera de esta sesión) | programado | — | sin categoría de YouTube; adelantado del 13 dic a petición del usuario |
 | 11 dic 15:50 | ¿Qué pasaría si cayeras en Júpiter? (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología |
 | 12 dic 15:50 | El cerebro de Einstein en una caja de sidra (creado fuera de esta sesión) | programado | — | |
-| 13 dic 15:50 | Hipo durante 68 años (creado fuera de esta sesión) | programado | — | sin categoría de YouTube |
+| 13 dic 15:50 | Astronauta más alto que su gemelo (creado fuera de esta sesión) | programado | — | categoría Ciencia y tecnología; movido del 10 dic a petición del usuario |
 
 ### Revisiones diarias
 - **20 nov:** 3/3 publicaciones correctas. **2 suscriptores** (los primeros del canal). Las visualizaciones por vídeo todavía no han llegado a Metricool. Mejor hora para el sábado 21: 16:00 (y 10:00 como segunda opción).
