@@ -19,6 +19,7 @@ PROPIAS = {
     8: {"titulo": "El pollo sin cabeza", "subir": "Le cortaron la cabeza… y siguió vivo 18 meses 🐔", "descripcion": "Mike, el pollo sin cabeza (Fruita, Colorado, 1945-1947).", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
     9: {"titulo": "El cerebro de Einstein", "subir": "El médico que se llevó a casa el cerebro de Einstein 🧠", "descripcion": "Thomas Harvey guardó el cerebro de Einstein en tarros de 1955 a 1998.", "tags": "#curiosidades #historia #shorts", "musica": "marty-gots-a-plan.mp3"},
     10: {"titulo": "El hipo de 68 años", "subir": "Tuvo hipo durante 68 años seguidos 😮", "descripcion": "Charles Osborne (Iowa, 1922-1990), récord Guinness del hipo más largo.", "tags": "#curiosidades #historia #shorts", "musica": "mischief-maker.mp3"},
+    11: {"titulo": "El robo de la Mona Lisa", "subir": "La robaron… y por eso es el cuadro más famoso del mundo 🖼️", "descripcion": "El robo de la Mona Lisa (Louvre, 1911-1913).", "tags": "#curiosidades #historia #shorts", "musica": "sneaky-snitch.mp3"},
 }
 cur.IDEAS.update(PROPIAS)
 _guion_original = cur.guion
