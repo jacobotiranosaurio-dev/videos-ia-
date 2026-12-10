@@ -315,11 +315,6 @@ const Caida: React.FC<{ dur: number }> = ({ dur }) => {
       <Fondo nombre="camino" encuadre={encuadre} />
       <Selva pro={pro} f={f} cerca={false} />
       <LineasVelocidad cx={c.x} cy={c.y - esc * 250} t={f / 12} />
-      {k3 > 0 && (
-        <TextoEscena x={rotulo.x} y={rotulo.y} tam={rotulo.px * 0.04 * k3} color="#ffd36a" giro={-5}>
-          3 KM
-        </TextoEscena>
-      )}
       <Svg>
         <g transform={`translate(${c.x} ${c.y}) rotate(${giro}) scale(${esc})`}>
           <Asiento />
@@ -333,6 +328,11 @@ const Caida: React.FC<{ dur: number }> = ({ dur }) => {
           </g>
         </svg>
       </div>
+      {k3 > 0 && (
+        <TextoEscena x={rotulo.x} y={rotulo.y} tam={rotulo.px * 0.04 * k3} color="#ffd36a" giro={-5}>
+          3 KM
+        </TextoEscena>
+      )}
     </>
   );
 };
