@@ -37,9 +37,22 @@ const Barra: React.FC<{ largo: number }> = ({ largo }) => (
 );
 
 /** La barra cruzando la cabeza del muñeco: va DETRÁS del muñeco (coordenadas locales: pies en 0,0). t: 0 abajo, 1 ya salió. */
-const CAB_IN = { x: -40, y: -250 }; // mejilla
-const CAB_OUT = { x: 30, y: -470 }; // lo alto del cráneo
+const CAB_IN = { x: -125, y: -250 }; // mejilla (borde de la cara)
+const CAB_OUT = { x: 95, y: -520 }; // por encima del sombrero
 const angBarra = (Math.atan2(CAB_OUT.x - CAB_IN.x, -(CAB_OUT.y - CAB_IN.y)) * 180) / Math.PI;
+const LARGO = 620;
+const DIR = { x: Math.sin((angBarra * Math.PI) / 180), y: -Math.cos((angBarra * Math.PI) / 180) };
+/** Base de la barra ya clavada (asoma por la mejilla y por arriba). */
+const BASE_CLAVADA = { x: CAB_IN.x - DIR.x * 110, y: CAB_IN.y - DIR.y * 110 };
+
+/** La barra clavada, DETRÁS del muñeco (pies en x,y): así la cara se ve entera. Ponla antes del <Muneco>. */
+const Clavada: React.FC<{ x: number; y: number; esc: number }> = ({ x, y, esc }) => (
+  <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
+    <g transform={`translate(${x} ${y}) scale(${esc}) translate(${BASE_CLAVADA.x} ${BASE_CLAVADA.y}) rotate(${angBarra})`}>
+      <Barra largo={LARGO} />
+    </g>
+  </svg>
+);
 
 /** Vías del tren por el camino, ancladas al fondo. */
 const Vias: React.FC<{ pro: Proyeccion }> = ({ pro }) => {
@@ -95,8 +108,9 @@ const Explosion: React.FC<{ dur: number }> = ({ dur }) => {
   const golpe = f >= bum;
   const destello = golpe && f < bum + 8 ? 1 - (f - bum) / 8 : 0;
   const temblor = golpe && f < bum + 14 ? Math.sin(f * 3) * 8 : 0;
-  const barraX = interpolate(vuela, [0, 1], [roca.x, pies.x + esc * CAB_IN.x]);
-  const barraY = interpolate(vuela, [0, 1], [roca.y - roca.px * 0.03, pies.y + esc * CAB_IN.y + 80 * esc]);
+  const barraX = interpolate(vuela, [0, 1], [roca.x, pies.x + temblor + esc * BASE_CLAVADA.x]);
+  const barraY = interpolate(vuela, [0, 1], [roca.y - roca.px * 0.03, pies.y + esc * BASE_CLAVADA.y]);
+  const clavada = f >= E("cabeza");
   return (
     <>
       <Fondo nombre="camino" encuadre={encuadre} />
@@ -116,11 +130,19 @@ const Explosion: React.FC<{ dur: number }> = ({ dur }) => {
           </g>
         </Svg>
       )}
-      <Muneco id="g1" x={pies.x + temblor} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: golpe ? "susto" : "chulo", mira: 1, manoB: !golpe ? { x: 150, y: -220 } : null, salto: golpe ? Math.max(0, 1 - (f - bum) / 10) : 0, parpadeo: 6 }} />
-      {golpe && (
+      {golpe && !clavada && (
         <Svg>
           <g transform={`translate(${barraX} ${barraY}) rotate(${angBarra}) scale(${esc})`}>
-            <Barra largo={330} />
+            <Barra largo={LARGO} />
+          </g>
+        </Svg>
+      )}
+      {clavada && <Clavada x={pies.x + temblor} y={pies.y} esc={esc} />}
+      <Muneco id="g1" x={pies.x + temblor} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: golpe ? "susto" : "chulo", mira: 1, manoB: !golpe ? { x: 150, y: -220 } : null, salto: golpe ? Math.max(0, 1 - (f - bum) / 10) : 0, parpadeo: 6 }} />
+      {clavada && (
+        <Svg>
+          <g transform={`translate(${pies.x + temblor} ${pies.y}) scale(${esc})`}>
+            <ellipse cx={CAB_IN.x + 8} cy={CAB_IN.y} rx={12} ry={9} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
           </g>
         </Svg>
       )}
@@ -149,17 +171,17 @@ const Atraviesa: React.FC<{ dur: number }> = ({ dur }) => {
   const esc = escalaMuneco(pies, 0.3);
   const t = suave(f, E("entró") - 2, E("cráneo") + 4, Easing.inOut(Easing.cubic));
   // la barra entra por la mejilla y sale por arriba: su base pasa de bajo la mejilla a encima de la cabeza
-  const largo = 330;
+  const largo = LARGO;
   const rad = (angBarra * Math.PI) / 180;
   const dx = Math.sin(rad);
   const dy = -Math.cos(rad);
-  const recorrido = interpolate(t, [0, 1], [-largo - 40, 360]);
+  const recorrido = interpolate(t, [0, 1], [-largo - 40, -110]);
   const base = { x: CAB_IN.x + dx * recorrido, y: CAB_IN.y + dy * recorrido };
   const km = rebote(f, E("mejilla") - 2, 8);
   const kc = rebote(f, E("cráneo") - 2, 8);
   const mej = pro(0.34, 0.66, 0.6);
   const cra = pro(0.58, 0.46, 0.5);
-  const sale = t > 0.55;
+  const sale = t > 0.6;
   return (
     <>
       <Fondo nombre="camino" encuadre={encuadre} desenfoque={2} />
@@ -174,8 +196,7 @@ const Atraviesa: React.FC<{ dur: number }> = ({ dur }) => {
       <Muneco id="g2" x={pies.x} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: "susto", mira: 0, salto: t > 0 && t < 1 ? 0.6 : 0, parpadeo: 0 }} />
       <Svg>
         <g transform={`translate(${pies.x} ${pies.y}) scale(${esc})`}>
-          {t > 0.05 && <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={16} ry={12} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />}
-          {sale && <ellipse cx={CAB_OUT.x} cy={CAB_OUT.y + 20} rx={14} ry={8} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />}
+          {t > 0.05 && <ellipse cx={CAB_IN.x + 8} cy={CAB_IN.y} rx={12} ry={9} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />}
         </g>
       </Svg>
       {km > 0 && (
@@ -232,7 +253,7 @@ const Levanta: React.FC<{ dur: number }> = ({ dur }) => {
   const base = pro(0.5, 0.88, 0.78);
   const escC = escalaDe(base, 0.22, 300);
   const carroX = base.x + marcha * base.px * 0.6;
-  const suelo = pro(0.38, 0.88, 0.78);
+  const suelo = pro(0.28, 0.88, 0.78);
   const esc = escalaMuneco(suelo, 0.24);
   const enCarro = { x: carroX - escC * 20, y: base.y - escC * 95 };
   const piesX = interpolate(sube, [0, 1], [suelo.x, enCarro.x]);
@@ -254,10 +275,11 @@ const Levanta: React.FC<{ dur: number }> = ({ dur }) => {
         </TextoEscena>
       )}
       <div style={{ position: "absolute", left: 0, top: 0, transform: `rotate(${giro}deg)`, transformOrigin: `${piesX}px ${piesY}px` }}>
+        <Clavada x={piesX} y={piesY} esc={esc} />
         <Muneco id="g3" x={piesX} y={piesY} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: arriba > 0.5 ? (sube > 0.5 ? "chulo" : "normal") : "dormido", mira: 1, parpadeo: 7 }} />
         <svg style={{ position: "absolute", left: 0, top: 0, overflow: "visible" }} width={1} height={1}>
           <g transform={`translate(${piesX} ${piesY}) scale(${esc})`}>
-            <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={16} ry={12} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
+            <ellipse cx={CAB_IN.x + 8} cy={CAB_IN.y} rx={12} ry={9} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
           </g>
         </svg>
       </div>
@@ -293,10 +315,11 @@ const Medico: React.FC<{ dur: number }> = ({ dur }) => {
     <>
       <Fondo nombre="pueblo" encuadre={encuadre} />
       <Muneco id="g3m" x={medico.x} y={medico.y} escala={escalaMuneco(medico, 0.25)} personaje={MEDICO} luz={LUZ_DIA} voltear pose={{ cara: susto ? "susto" : "normal", mira: 1, andar: camina < 1 ? f * 0.4 : undefined, salto: susto ? Math.max(0, 1 - (f - frase - 8) / 10) : 0, gota: susto ? 0.8 : 0, parpadeo: 10 }} />
+      <Clavada x={pies.x} y={pies.y} esc={esc} />
       <Muneco id="g3b" x={pies.x} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_DIA} pose={{ cara: f >= frase ? "chulo" : "normal", mira: 1, manoB: f >= frase ? { x: 140, y: -330 } : null, parpadeo: 7 }} />
       <Svg>
         <g transform={`translate(${pies.x} ${pies.y}) scale(${esc})`}>
-          <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={16} ry={12} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
+          <ellipse cx={CAB_IN.x + 8} cy={CAB_IN.y} rx={12} ry={9} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
         </g>
       </Svg>
       {kf > 0 && (
@@ -322,7 +345,6 @@ const DoceAnos: React.FC<{ dur: number }> = ({ dur }) => {
   const esc = escalaMuneco(pies, 0.27);
   const k12 = rebote(f, E("doce") - 2, 10);
   const rotulo = pro(0.5, 0.42, 0.2);
-  const barra = f >= E("siempre") - 4;
   return (
     <>
       <Fondo nombre="pueblo" encuadre={encuadre} />
@@ -331,6 +353,7 @@ const DoceAnos: React.FC<{ dur: number }> = ({ dur }) => {
           +12 AÑOS
         </TextoEscena>
       )}
+      <Clavada x={pies.x} y={pies.y} esc={esc} />
       <Muneco
         id="g4"
         x={pies.x}
@@ -342,18 +365,12 @@ const DoceAnos: React.FC<{ dur: number }> = ({ dur }) => {
           cara: "feliz",
           mira: 1,
           andar: f * 0.3,
-          manoB: { x: 120, y: -230 },
-          enMano: barra ? (
-            <g transform="translate(0 150) rotate(8)">
-              <Barra largo={330} />
-            </g>
-          ) : null,
           parpadeo: 8,
         }}
       />
       <Svg>
         <g transform={`translate(${pies.x} ${pies.y}) scale(${esc})`}>
-          <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={12} ry={9} fill="#9a4a4a" stroke={TINTA} strokeWidth={3} />
+          <ellipse cx={CAB_IN.x + 8} cy={CAB_IN.y} rx={12} ry={9} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
         </g>
       </Svg>
     </>
@@ -387,10 +404,11 @@ const OtroGage: React.FC<{ dur: number }> = ({ dur }) => {
         const q = pro(i ? 0.72 : 0.28, 0.88, 0.78);
         return <Muneco key={i} id={`g5a${i}`} x={q.x} y={q.y} escala={escalaMuneco(q, 0.2)} personaje={p} luz={LUZ_INTERIOR} voltear={i === 1} pose={{ cara: enf ? "susto" : "feliz", mira: i ? -1 : 1, gota: enf ? 0.8 : 0, salto: enf ? Math.max(0, 1 - (f - cambio) / 10) : 0, parpadeo: 4 + i * 6 }} />;
       })}
+      <Clavada x={pies.x + (enf ? Math.sin(f * 2.5) * 4 : 0)} y={pies.y} esc={esc} />
       <Muneco id="g5" x={pies.x + (enf ? Math.sin(f * 2.5) * 4 : 0)} y={pies.y} escala={esc} personaje={GAGE} luz={LUZ_INTERIOR} pose={{ cara: enf ? "enfadado" : "feliz", mira: 0, manoA: enf ? { x: -140, y: -360 + golpe * 60 } : null, manoB: enf ? { x: 140, y: -360 + golpe * 60 } : null, salto: golpe * 0.4, parpadeo: 9 }} />
       <Svg>
         <g transform={`translate(${pies.x} ${pies.y}) scale(${esc})`}>
-          <ellipse cx={CAB_IN.x} cy={CAB_IN.y} rx={12} ry={9} fill="#9a4a4a" stroke={TINTA} strokeWidth={3} />
+          <ellipse cx={CAB_IN.x + 8} cy={CAB_IN.y} rx={12} ry={9} fill="#5a1e1e" stroke={TINTA} strokeWidth={3} />
         </g>
       </Svg>
       {enf && <Impacto x={pies.x} y={pies.y - esc * 520} t={((f - cambio) % 18) / 10} tam={pies.px * 0.08} color="#ff7a5a" />}
