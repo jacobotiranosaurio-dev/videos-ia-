@@ -37,13 +37,14 @@ const Barra: React.FC<{ largo: number }> = ({ largo }) => (
 );
 
 /** La barra cruzando la cabeza del muñeco: va DETRÁS del muñeco (coordenadas locales: pies en 0,0). t: 0 abajo, 1 ya salió. */
-const CAB_IN = { x: -125, y: -250 }; // mejilla (borde de la cara)
-const CAB_OUT = { x: 95, y: -520 }; // por encima del sombrero
-const angBarra = (Math.atan2(CAB_OUT.x - CAB_IN.x, -(CAB_OUT.y - CAB_IN.y)) * 180) / Math.PI;
-const LARGO = 620;
+const angBarra = 40; // inclinación de la barra (grados desde la vertical)
 const DIR = { x: Math.sin((angBarra * Math.PI) / 180), y: -Math.cos((angBarra * Math.PI) / 180) };
-/** Base de la barra ya clavada (asoma por la mejilla y por arriba). */
-const BASE_CLAVADA = { x: CAB_IN.x - DIR.x * 110, y: CAB_IN.y - DIR.y * 110 };
+const CENTRO = { x: 0, y: -345 }; // centro de la cabeza: la barra la cruza por el medio
+const CAB_IN = { x: CENTRO.x - DIR.x * 125, y: CENTRO.y - DIR.y * 125 }; // entrada (borde de la cara, abajo a la izquierda)
+const CAB_OUT = { x: CENTRO.x + DIR.x * 140, y: CENTRO.y + DIR.y * 140 }; // salida (arriba a la derecha)
+const LARGO = 640;
+/** Base de la barra ya clavada: asoma lo mismo por los dos lados. */
+const BASE_CLAVADA = { x: CENTRO.x - DIR.x * 320, y: CENTRO.y - DIR.y * 320 };
 
 /** La barra clavada, DETRÁS del muñeco (pies en x,y): así la cara se ve entera. Ponla antes del <Muneco>. */
 const Clavada: React.FC<{ x: number; y: number; esc: number }> = ({ x, y, esc }) => (
@@ -175,7 +176,7 @@ const Atraviesa: React.FC<{ dur: number }> = ({ dur }) => {
   const rad = (angBarra * Math.PI) / 180;
   const dx = Math.sin(rad);
   const dy = -Math.cos(rad);
-  const recorrido = interpolate(t, [0, 1], [-largo - 40, -110]);
+  const recorrido = interpolate(t, [0, 1], [-largo - 40, -195]);
   const base = { x: CAB_IN.x + dx * recorrido, y: CAB_IN.y + dy * recorrido };
   const km = rebote(f, E("mejilla") - 2, 8);
   const kc = rebote(f, E("cráneo") - 2, 8);
