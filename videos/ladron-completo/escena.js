@@ -29,11 +29,43 @@ const notas = { paraguas: [-3.84, 1.55, -2.05], reloj: [-3.84, 1.25, -1.45], buf
 const fotos = { tacho: [-3.85, 1.0, -2.2], mina: [-3.85, 0.97, -0.82] };
 const VIAJE = 0.38;   // segundos que tarda un viaje rápido
 
+// ─── SONIDO: cada efecto en su palabra. Música CC BY (Kevin MacLeod), efectos CC0 (Kenney) y propios.
+function sonido() {
+  const ef = [], pon = (t, archivo, vol = 1) => ef.push({ t, archivo, vol });
+  const aparece = 'kenney/drop_002.ogg', salto = 'kenney/maximize_006.ogg', golpeSorpresa = 'propios/sorpresa.wav';
+  // cosas que aparecen
+  pon(T('dejar') - 0.05, aparece, 0.9); pon(T('reloj') - 0.05, aparece, 0.9);
+  for (const [w, d] of [['paraguas', 12], ['reloj', 13], ['bufanda', 0]]) pon(T(w, d) - 0.05, 'kenney/card-slide-1.ogg', 0.8);
+  pon(T('Tacho', 17), 'kenney/card-place-1.ogg', 0.8); pon(T('Mina', 20), 'kenney/card-place-1.ogg', 0.8);
+  pon(T('linterna') - 0.05, 'kenney/metalClick.ogg', 0.8); pon(T('bocadillo') - 0.05, aparece, 0.8);
+  // saltitos
+  for (const t of [T('paraguas'), T('reloj') + 0.05, T('común'), T('Devolvía'), T('pillarlo'), despertar + 0.05, T('ti', 49)]) pon(t, salto, 0.45);
+  // la bombilla se enciende
+  pon(T('apuntarlo') - 0.12, 'kenney/switch_002.ogg', 0.9);
+  // tic-tac: el reloj de Mina y las horas que pasan
+  for (let i = 0; i < 4; i++) pon(T('reloj') + 0.15 + i * 0.5, i % 2 ? 'kenney/tick_002.ogg' : 'kenney/tick_001.ogg', 0.7);
+  for (let t = T('Una', 38), i = 0; t < T('durmió'); t += 0.5, i++) pon(t, i % 2 ? 'kenney/tick_002.ogg' : 'kenney/tick_001.ogg', 0.75);
+  pon(T('noche', 33) + 0.4, 'kenney/creak1.ogg', 0.5);                     // cruje el suelo del desván
+  pon(T('durmió') + 0.2, 'propios/ronquido.wav', 0.5);
+  // golpes de sorpresa
+  pon(T('común'), golpeSorpresa, 0.3); pon(T('Devolvía'), golpeSorpresa, 0.45); pon(T('gafas'), golpeSorpresa, 0.45); pon(T('ti', 49), golpeSorpresa, 0.5);
+  // final: la bolsa y los pasos
+  pon(c4 + 0.05, 'kenney/cloth1.ogg', 0.7);
+  for (let t = c4 + 0.25, i = 0; t < c4 + 3.8; t += 0.36, i++) pon(t, i % 2 ? 'kenney/footstep_concrete_001.ogg' : 'kenney/footstep_concrete_000.ogg', 0.45);
+  return {
+    voz: 'historias/audio/voz.mp3',
+    musica: { archivo: 'musica/sneaky-snitch.mp3', vol: 0.3, desde: 0 },
+    ambientes: [{ archivo: 'propios/grillos.wav', desde: 0, hasta: c1, vol: 0.12 }, { archivo: 'propios/grillos.wav', desde: c2, hasta: c3, vol: 0.14 }, { archivo: 'propios/grillos.wav', desde: c4, vol: 0.12 }],
+    efectos: ef,
+    viajes: { archivo: 'propios/whoosh.wav', largo: 'propios/whoosh-largo.wav', vol: 0.32 },
+  };
+}
+
 export default {
   duracion: 54.8,
   temblor: 1.8,
   letras,
-  extraHTML: '<audio id="voz" class="clip" data-start="0" data-track-index="1" data-volume="1" src="historias/audio/voz.mp3"></audio>',
+  sonido: sonido(),   // voz + música + efectos (se mezclan con motor/mezclar.mjs)
   tramos: [
     // ───────────── 1 · CALLE: el ladrón que deja cosas (0 → 9,8 s) — igual que la escena aprobada, con los tiempos reales
     {

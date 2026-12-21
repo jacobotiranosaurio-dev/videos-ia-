@@ -28,3 +28,8 @@ Ejemplo de escena: `videos/prueba-motor/escena.js`.
 3. Junta el guion bien escrito con los tiempos: `node motor/alinear.mjs historias/<historia>/texto.js historias/<historia>/audio/whisper.json historias/<historia>/audio/tiempos.json`
    → crea `tiempos.js` (`PALABRAS`), que la escena usa como `letras`. Avisa si la voz se salta o cambia palabras.
 4. En la escena: `extraHTML: '<audio id="voz" class="clip" data-start="0" data-track-index="1" data-volume="1" src="historias/audio/voz.mp3"></audio>'`.
+
+## Sonido
+- Biblioteca en `sonidos/` (música, efectos Kenney CC0 y efectos propios). Créditos y texto para la descripción: `sonidos/CREDITOS.md`.
+- En la escena, `sonido: { voz, musica, ambientes, efectos, viajes }` (ver la cabecera de `motor/mezclar.mjs`). Los "fiu" de los viajes de cámara se ponen solos.
+- `node motor/video.mjs videos/X borrador` ya mezcla el sonido al final. Para cambiar solo el sonido: `node motor/mezclar.mjs videos/X borrador` (segundos).

@@ -20,3 +20,5 @@ const salida = join(dir, 'renders', `${modo}.mp4`);
 execFileSync('npx', ['hyperframes', 'render', dir, '-o', salida, '-q', modo === 'final' ? 'delivery' : 'draft', '--quiet'],
   { stdio: 'inherit', cwd: raiz, env: { ...process.env, DO_NOT_TRACK: '1', HYPERFRAMES_NO_TELEMETRY: '1' } });
 console.log('video:', salida);
+// si la escena tiene sonido, se mezcla y se pone en el video (renders/<modo>-con-sonido.mp4)
+if (escena.sonido) execFileSync('node', [join(raiz, 'motor/mezclar.mjs'), carpeta, modo], { stdio: 'inherit', cwd: raiz });
