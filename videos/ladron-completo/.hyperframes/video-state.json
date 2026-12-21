@@ -1,12 +1,12 @@
 {
   "version": 1,
   "historyId": "a09b3bc6-9375-4555-93b2-4d8f612cbcd4",
-  "currentRevision": null,
+  "currentRevision": "e6e272e9-6c2c-4256-ad23-8d29394bc73d",
   "pendingChanges": false,
   "files": {
     "escena.js": {
-      "hash": "b0a7b75d53d6225bf9e047d6d0f611d1680f4c5d046c7391dc9d895e876e2548",
-      "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/b0/b0a7b75d53d6225bf9e047d6d0f611d1680f4c5d046c7391dc9d895e876e2548"
+      "hash": "87fc75d5d90cf318b6a36721fc31e97e193d8d7fd29dd8159c807955c27a376d",
+      "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/87/87fc75d5d90cf318b6a36721fc31e97e193d8d7fd29dd8159c807955c27a376d"
     },
     "historia.txt": {
       "hash": "250de57f97c92240546c2554f432ce0db64dea70e4d121a1660cba152780b634",
@@ -73,8 +73,8 @@
       "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/78/78347b722d8736ab158dc8250139aab1589e0d484e32406f4979b3f18f0794a0"
     },
     "lib/motor/README.md": {
-      "hash": "b7aeb8e368286e571427be359ed601914e7c855afffd855888ea0f8c3c30d6b9",
-      "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/b7/b7aeb8e368286e571427be359ed601914e7c855afffd855888ea0f8c3c30d6b9"
+      "hash": "b74af37058aa72f2f8f4ed54044d248f0d9de062007a2933cd1cc9999530dac0",
+      "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/b7/b74af37058aa72f2f8f4ed54044d248f0d9de062007a2933cd1cc9999530dac0"
     },
     "lib/motor/camara.js": {
       "hash": "1a8a83755c6cc60cf5962d935962e50e77fbb4c9a674036ed7566da3087ce80a",
@@ -357,7 +357,27 @@
       "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/d1/d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
     }
   },
-  "revisions": {},
+  "revisions": {
+    "e6e272e9-6c2c-4256-ad23-8d29394bc73d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797877666561,
+      "endedAt": 1797877666658,
+      "files": {
+        "escena.js": {
+          "before": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/b0/b0a7b75d53d6225bf9e047d6d0f611d1680f4c5d046c7391dc9d895e876e2548",
+          "after": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/87/87fc75d5d90cf318b6a36721fc31e97e193d8d7fd29dd8159c807955c27a376d"
+        },
+        "lib/motor/README.md": {
+          "before": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/b7/b7aeb8e368286e571427be359ed601914e7c855afffd855888ea0f8c3c30d6b9",
+          "after": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/b7/b74af37058aa72f2f8f4ed54044d248f0d9de062007a2933cd1cc9999530dac0"
+        }
+      }
+    }
+  },
   "checks": {
     "latest": null,
     "revisions": {},
@@ -367,5 +387,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "18a839a0-f337-4b60-98f8-1368e463f612",
+      "completedAt": 1797877572156,
+      "output": "/home/user/videos-ia-/videos/ladron-completo/renders/borrador.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }

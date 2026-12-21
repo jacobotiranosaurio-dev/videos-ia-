@@ -351,6 +351,10 @@
     "lib/three/three.module.js": {
       "hash": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
       "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/39/39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d"
+    },
+    "lib/three/three.core.js": {
+      "hash": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+      "content": "/root/.cache/hyperframes/history/a09b3bc6-9375-4555-93b2-4d8f612cbcd4/blobs/d1/d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7"
     }
   },
   "revisions": {},
@@ -363,5 +367,16 @@
     "latest": null,
     "revisions": {},
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "18a839a0-f337-4b60-98f8-1368e463f612",
+      "completedAt": 1797877572156,
+      "output": "/home/user/videos-ia-/videos/ladron-completo/renders/borrador.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }

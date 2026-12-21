@@ -87,8 +87,10 @@ export default {
         { t: T('todos') - 0.1, mira: 'tablero', llena: 2.3, ang: 70, fov: 45, llegar: 0.4, acercar: 0.2 },
         { t: T('común') - 0.1, mira: 'quico', llena: 1.2, ang: 20, fov: 40, llegar: VIAJE, acercar: 0.3 },
         { t: T('Don', 17) - 0.1, mira: fotos.tacho, ang: 90, llena: 0.55, fov: 40, llegar: VIAJE, acercar: 0.2 },      // foto de Tacho joven
+        { t: T('paraguas', 18.5) - 0.05, mira: [-3.85, 1.09, -2.17], ang: 85, llena: 0.3, fov: 40, llegar: 0.35, acercar: 0.2 },   // el paraguas de la foto
         { t: T('cuarenta') - 0.05, mira: fotos.tacho, ang: 85, llena: 0.46, fov: 40, llegar: 0.3, acercar: 0.2 },        // "HACE 40 AÑOS" llena la pantalla
         { t: T('Mina', 20) - 0.1, mira: fotos.mina, ang: 95, llena: 0.55, fov: 40, llegar: VIAJE, acercar: 0.2 },
+        { t: T('reloj', 21.5) - 0.05, mira: [-3.85, 0.94, -0.87], ang: 92, llena: 0.28, fov: 40, llegar: 0.35, acercar: 0.2 },    // el reloj en su mano
         { t: T('niña') - 0.05, mira: fotos.mina, ang: 92, llena: 0.46, fov: 40, llegar: 0.3, acercar: 0.2 },
         { t: T('El', 23) - 0.1, mira: 'quico', llena: 1.8, ang: -25, fov: 42, llegar: 0.45, acercar: 0.2 },
         { t: T('Devolvía') - 0.1, mira: 'quico', llena: 1.1, ang: 10, fov: 40, llegar: 0.3, acercar: 0.3 },
@@ -106,6 +108,7 @@ export default {
       desde: c2, lugar: calle,
       camara: [
         { t: c2, mira: 'calle', dist: 12, ang: 180, alto: 6, fov: 50, acercar: 0.2 },                                    // desde arriba, el pueblo dormido
+        { t: T('visto') - 0.08, mira: 'quiosco', dist: 4.5, ang: -40, alto: 0.6, fov: 45, llegar: 0.45, acercar: 0.25 },            // el quiosco cerrado
         { t: T('Ni', 28) - 0.08, mira: 'paraguas', ang: 25, alto: 0.15, llena: 1.1, fov: 40, llegar: 0.4, acercar: 0.25 },   // el suelo: ni una huella
         { t: T('Ni', 29.5) - 0.08, mira: 'ventana', llena: 1.7, ang: 70, fov: 42, llegar: VIAJE, acercar: 0.25 },      // la ventana de Mina: ni un ruido
       ],
@@ -129,6 +132,7 @@ export default {
         { t: c3, mira: 'quico', llena: 1.3, ang: 15, fov: 40, acercar: 0.25 },
         { t: T('pillarlo') - 0.08, mira: 'quico', llena: 0.95, ang: -20, fov: 40, llegar: 0.3, acercar: 0.3 },
         { t: T('Esa', 33) - 0.1, mira: 'general', dist: 5.2, ang: 15, alto: 0.6, fov: 50, llegar: 0.45, acercar: 0.2 },  // el desván entero de noche
+        { t: T('despierto') - 0.08, mira: 'quico', llena: 1.9, ang: 30, fov: 42, llegar: 0.4, acercar: 0.3 },                     // Quico vigila
         { t: T('lupa') - 0.08, mira: 'lupa', llena: 0.42, ang: 10, alto: 0.25, fov: 40, llegar: VIAJE, acercar: 0.2 },
         { t: T('linterna') - 0.08, mira: MESA.linterna, llena: 0.4, ang: 5, alto: 0.2, fov: 40, llegar: 0.3, acercar: 0.2 },
         { t: T('bocadillo') - 0.08, mira: MESA.bocadillo, llena: 0.4, ang: -10, alto: 0.2, fov: 40, llegar: 0.3, acercar: 0.2 },
@@ -137,7 +141,8 @@ export default {
         { t: T('Tres') - 0.08, mira: 'quico', llena: 1.15, ang: 10, fov: 40, llegar: 0.3, acercar: 0.2 },
         { t: T('durmió') - 0.05, mira: 'quico', llena: 0.9, ang: 0, fov: 40, llegar: 0.3, acercar: 0.35 },               // acercamiento lento: se duerme
         { t: despertar, mira: 'quico', llena: 1.35, ang: 0, fov: 40, llegar: 0.2, acercar: 0.2 },                        // se despierta de golpe
-        { t: T('sobre', 43) - 0.1, mira: [1.95, 1.0, -2.8], llena: 1.0, ang: 0, alto: 0.35, fov: 42, llegar: 0.4, acercar: 0.2 },
+        { t: T('sobre', 43) - 0.1, mira: [2.05, 1.0, -2.75], llena: 1.2, ang: 0, alto: 0.35, fov: 42, llegar: 0.4, acercar: 0.2 },
+        { t: T('algo', 44) - 0.08, mira: MESA.gafas, llena: 0.6, ang: 10, alto: 0.25, fov: 40, llegar: 0.35, acercar: 0.25 },
         { t: T('gafas') - 0.08, mira: MESA.gafas, llena: 0.28, ang: 0, alto: 0.12, fov: 40, llegar: VIAJE, acercar: 0.25 }, // las gafas llenan la pantalla
         { t: T('nota') - 0.1, mira: MESA.nota, llena: 0.3, ang: 0, alto: 0.3, fov: 40, llegar: VIAJE, acercar: 0.2 },      // "AHORA TE TOCA A TI"
         { t: T('ti', 49) - 0.1, mira: 'quico', llena: 1.25, ang: 15, fov: 40, llegar: 0.3, acercar: 0.3 },
