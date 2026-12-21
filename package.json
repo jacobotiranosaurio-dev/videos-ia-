@@ -20,5 +20,6 @@
   "dependencies": {
     "hyperframes": "^0.10.58",
     "three": "^0.188.0"
-  }
+  },
+  "type": "module"
 }
