@@ -1,0 +1,441 @@
+{
+ "video": "investigacion/videos/eQR3pgMiUF0.mp4",
+ "duracion": 45.0,
+ "cortes_duros": 12,
+ "segundos_entre_cortes": 3.46,
+ "viajes_rapidos": 9,
+ "segundos_entre_cambios_de_plano": 2.05,
+ "porcentaje_imagen_quieta": 6,
+ "brillo_medio": 0.48,
+ "saturacion_media": 0.51,
+ "viajes": [
+  [
+   2.6,
+   0.3
+  ],
+  [
+   3.0,
+   1.3
+  ],
+  [
+   5.1,
+   2.6
+  ],
+  [
+   8.0,
+   1.8
+  ],
+  [
+   11.6,
+   0.3
+  ],
+  [
+   14.7,
+   1.7
+  ],
+  [
+   16.6,
+   2.2
+  ],
+  [
+   25.2,
+   0.4
+  ],
+  [
+   27.2,
+   0.5
+  ]
+ ],
+ "tomas": [
+  {
+   "inicio": 0.0,
+   "dura": 2.0,
+   "zoom_total": 1.93,
+   "viajes_rapidos": 0,
+   "brillo": 0.39,
+   "saturacion": 0.55,
+   "colores": [
+    {
+     "hex": "#111638",
+     "parte": 0.3
+    },
+    {
+     "hex": "#3a3151",
+     "parte": 0.26
+    },
+    {
+     "hex": "#361d43",
+     "parte": 0.17
+    },
+    {
+     "hex": "#665562",
+     "parte": 0.16
+    },
+    {
+     "hex": "#c9ad9c",
+     "parte": 0.12
+    }
+   ]
+  },
+  {
+   "inicio": 2.0,
+   "dura": 2.6,
+   "zoom_total": 0.42,
+   "viajes_rapidos": 2,
+   "brillo": 0.39,
+   "saturacion": 0.62,
+   "colores": [
+    {
+     "hex": "#081637",
+     "parte": 0.27
+    },
+    {
+     "hex": "#2f3762",
+     "parte": 0.25
+    },
+    {
+     "hex": "#1e1e41",
+     "parte": 0.2
+    },
+    {
+     "hex": "#494e7c",
+     "parte": 0.17
+    },
+    {
+     "hex": "#9f8d99",
+     "parte": 0.12
+    }
+   ]
+  },
+  {
+   "inicio": 4.6,
+   "dura": 0.4,
+   "zoom_total": 1.03,
+   "viajes_rapidos": 0,
+   "brillo": 0.6,
+   "saturacion": 0.43,
+   "colores": [
+    {
+     "hex": "#8a7261",
+     "parte": 0.28
+    },
+    {
+     "hex": "#90462c",
+     "parte": 0.23
+    },
+    {
+     "hex": "#534343",
+     "parte": 0.22
+    },
+    {
+     "hex": "#c49c77",
+     "parte": 0.16
+    },
+    {
+     "hex": "#f3daaf",
+     "parte": 0.11
+    }
+   ]
+  },
+  {
+   "inicio": 5.0,
+   "dura": 5.4,
+   "zoom_total": 6.93,
+   "viajes_rapidos": 2,
+   "brillo": 0.49,
+   "saturacion": 0.5,
+   "colores": [
+    {
+     "hex": "#301a18",
+     "parte": 0.27
+    },
+    {
+     "hex": "#83654b",
+     "parte": 0.27
+    },
+    {
+     "hex": "#6f2318",
+     "parte": 0.21
+    },
+    {
+     "hex": "#aa9379",
+     "parte": 0.14
+    },
+    {
+     "hex": "#eccfac",
+     "parte": 0.11
+    }
+   ]
+  },
+  {
+   "inicio": 10.4,
+   "dura": 3.4,
+   "zoom_total": 1.97,
+   "viajes_rapidos": 1,
+   "brillo": 0.42,
+   "saturacion": 0.56,
+   "colores": [
+    {
+     "hex": "#0d1434",
+     "parte": 0.27
+    },
+    {
+     "hex": "#43202e",
+     "parte": 0.23
+    },
+    {
+     "hex": "#553e59",
+     "parte": 0.22
+    },
+    {
+     "hex": "#776777",
+     "parte": 0.16
+    },
+    {
+     "hex": "#caaf9f",
+     "parte": 0.12
+    }
+   ]
+  },
+  {
+   "inicio": 13.8,
+   "dura": 2.6,
+   "zoom_total": 0.91,
+   "viajes_rapidos": 1,
+   "brillo": 0.41,
+   "saturacion": 0.5,
+   "colores": [
+    {
+     "hex": "#181212",
+     "parte": 0.27
+    },
+    {
+     "hex": "#45150f",
+     "parte": 0.24
+    },
+    {
+     "hex": "#997959",
+     "parte": 0.2
+    },
+    {
+     "hex": "#6d4c3b",
+     "parte": 0.17
+    },
+    {
+     "hex": "#dbc3a0",
+     "parte": 0.12
+    }
+   ]
+  },
+  {
+   "inicio": 16.4,
+   "dura": 7.6,
+   "zoom_total": 2.01,
+   "viajes_rapidos": 1,
+   "brillo": 0.66,
+   "saturacion": 0.46,
+   "colores": [
+    {
+     "hex": "#532d1e",
+     "parte": 0.28
+    },
+    {
+     "hex": "#975639",
+     "parte": 0.21
+    },
+    {
+     "hex": "#b9a48d",
+     "parte": 0.19
+    },
+    {
+     "hex": "#f0ddc1",
+     "parte": 0.18
+    },
+    {
+     "hex": "#e6b889",
+     "parte": 0.14
+    }
+   ]
+  },
+  {
+   "inicio": 24.0,
+   "dura": 1.6,
+   "zoom_total": 1.17,
+   "viajes_rapidos": 1,
+   "brillo": 0.64,
+   "saturacion": 0.45,
+   "colores": [
+    {
+     "hex": "#eed3ba",
+     "parte": 0.26
+    },
+    {
+     "hex": "#cab59f",
+     "parte": 0.24
+    },
+    {
+     "hex": "#4d1510",
+     "parte": 0.23
+    },
+    {
+     "hex": "#623c2b",
+     "parte": 0.15
+    },
+    {
+     "hex": "#a06049",
+     "parte": 0.12
+    }
+   ]
+  },
+  {
+   "inicio": 25.6,
+   "dura": 1.3,
+   "zoom_total": 0.82,
+   "viajes_rapidos": 0,
+   "brillo": 0.64,
+   "saturacion": 0.43,
+   "colores": [
+    {
+     "hex": "#84463b",
+     "parte": 0.29
+    },
+    {
+     "hex": "#342e50",
+     "parte": 0.21
+    },
+    {
+     "hex": "#d3beaa",
+     "parte": 0.18
+    },
+    {
+     "hex": "#bd8e85",
+     "parte": 0.16
+    },
+    {
+     "hex": "#efd7c6",
+     "parte": 0.15
+    }
+   ]
+  },
+  {
+   "inicio": 26.9,
+   "dura": 10.2,
+   "zoom_total": 2.9,
+   "viajes_rapidos": 1,
+   "brillo": 0.4,
+   "saturacion": 0.49,
+   "colores": [
+    {
+     "hex": "#403e62",
+     "parte": 0.28
+    },
+    {
+     "hex": "#20264b",
+     "parte": 0.24
+    },
+    {
+     "hex": "#90808b",
+     "parte": 0.2
+    },
+    {
+     "hex": "#131a3b",
+     "parte": 0.17
+    },
+    {
+     "hex": "#372640",
+     "parte": 0.1
+    }
+   ]
+  },
+  {
+   "inicio": 37.1,
+   "dura": 3.7,
+   "zoom_total": 1.0,
+   "viajes_rapidos": 0,
+   "brillo": 0.38,
+   "saturacion": 0.56,
+   "colores": [
+    {
+     "hex": "#1f1e44",
+     "parte": 0.24
+    },
+    {
+     "hex": "#42304f",
+     "parte": 0.24
+    },
+    {
+     "hex": "#806679",
+     "parte": 0.2
+    },
+    {
+     "hex": "#0d183f",
+     "parte": 0.18
+    },
+    {
+     "hex": "#401f3d",
+     "parte": 0.14
+    }
+   ]
+  },
+  {
+   "inicio": 40.8,
+   "dura": 2.7,
+   "zoom_total": 1.18,
+   "viajes_rapidos": 0,
+   "brillo": 0.42,
+   "saturacion": 0.5,
+   "colores": [
+    {
+     "hex": "#1a264a",
+     "parte": 0.24
+    },
+    {
+     "hex": "#414059",
+     "parte": 0.23
+    },
+    {
+     "hex": "#bda18e",
+     "parte": 0.22
+    },
+    {
+     "hex": "#27274c",
+     "parte": 0.17
+    },
+    {
+     "hex": "#101734",
+     "parte": 0.15
+    }
+   ]
+  },
+  {
+   "inicio": 43.5,
+   "dura": 1.5,
+   "zoom_total": 1.0,
+   "viajes_rapidos": 0,
+   "brillo": 0.39,
+   "saturacion": 0.58,
+   "colores": [
+    {
+     "hex": "#2d2e56",
+     "parte": 0.26
+    },
+    {
+     "hex": "#0f163e",
+     "parte": 0.22
+    },
+    {
+     "hex": "#281e47",
+     "parte": 0.21
+    },
+    {
+     "hex": "#3d3b60",
+     "parte": 0.18
+    },
+    {
+     "hex": "#8880aa",
+     "parte": 0.13
+    }
+   ]
+  }
+ ]
+}
