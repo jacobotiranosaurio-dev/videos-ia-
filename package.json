@@ -1,0 +1,24 @@
+{
+  "name": "videos-ia-",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jacobotiranosaurio-dev/videos-ia-.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/jacobotiranosaurio-dev/videos-ia-/issues"
+  },
+  "homepage": "https://github.com/jacobotiranosaurio-dev/videos-ia-#readme",
+  "dependencies": {
+    "hyperframes": "^0.10.58",
+    "three": "^0.188.0"
+  }
+}
