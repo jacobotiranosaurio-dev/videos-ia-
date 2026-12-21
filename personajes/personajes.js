@@ -21,6 +21,8 @@ function ojos(cx, cy, cara, sep = 28, y = 5) {
       return xs.map(x => `<path d="M${x - 10} ${ey + 3} Q${x} ${ey - 10} ${x + 10} ${ey + 3}" fill="none" ${st(6)}/>`).join('');
     case 'sorpresa':
       return xs.map(x => `<circle cx="${x}" cy="${ey}" r="14" fill="#fff" ${st(5)}/><circle cx="${x}" cy="${ey}" r="5.5" fill="${L}"/>`).join('');
+    case 'parpadeo': // ojos cerrados un instante (para que el personaje parezca vivo)
+      return xs.map(x => `<path d="M${x - 9} ${ey} Q${x} ${ey + 5} ${x + 9} ${ey}" fill="none" ${st(6)}/>`).join('');
     case 'curioso':
       return `<circle cx="${xs[0]}" cy="${ey + 1}" r="6" fill="${L}"/><circle cx="${xs[1]}" cy="${ey - 1}" r="8.5" fill="${L}"/>`;
     case 'picaro':

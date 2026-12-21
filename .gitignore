@@ -1,3 +1,6 @@
 node_modules/
 investigacion/videos/
 investigacion/frames/
+videos/*/lib/
+videos/*/renders/
+videos/*/fotos*.png
