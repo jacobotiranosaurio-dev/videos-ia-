@@ -29,7 +29,7 @@ export function crear(s) {
   const marco = new THREE.Mesh(new THREE.TorusGeometry(0.56, 0.06, 12, 48), mat('#3b2414')); marco.position.set(0, 3.2, -3.95); s.add(marco);
   caja(s, 1.1, 0.05, 0.05, '#3b2414', 0, 3.2, -3.97); caja(s, 0.05, 1.1, 0.05, '#3b2414', 0, 3.2, -3.97);
   plano(s, 1.2, 1.2, new THREE.MeshBasicMaterial({ color: '#3d6bd6' }), 0, 3.2, -4.3);
-  esfera(s, 0.18, new THREE.MeshBasicMaterial({ color: '#fff6d8' }), 0.22, 3.38, -4.25);
+  const lunaBola = esfera(s, 0.18, new THREE.MeshBasicMaterial({ color: '#fff6d8' }), 0.22, 3.38, -4.25);
   const luna = new THREE.DirectionalLight('#7fa8ff', 1.6);
   luna.position.set(0, 5.5, -9); luna.target.position.set(0, 0, 1); luna.castShadow = true;
   luna.shadow.mapSize.set(2048, 2048); Object.assign(luna.shadow.camera, { left: -5, right: 5, top: 6, bottom: -6 }); luna.shadow.bias = -0.001;
@@ -96,6 +96,7 @@ export function crear(s) {
     },
     limites: { min: [-3.75, 0.25, -3.75], max: [3.75, 2.85, 6.5], techo: (x) => techoY(x) },
     solidos,
+    objetos: { lunaBola },   // para que una historia la mueva
     // movimiento propio del lugar: la bombilla se balancea un poco
     animar(t) { bomb.parent.position.x = Math.sin(t * 1.3) * 0.025; },
   };

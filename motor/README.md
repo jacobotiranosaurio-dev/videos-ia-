@@ -18,3 +18,13 @@ Herramientas:
 - `node motor/video.mjs videos/X final` → video 1080x1920.
 
 Ejemplo de escena: `videos/prueba-motor/escena.js`.
+
+## La voz de verdad (sin conectar nada)
+1. Graba o genera el audio de la narración y guárdalo en `historias/<historia>/audio/voz.mp3`.
+2. Saca los tiempos de cada palabra con Whisper, en local (no se sube a ningún sitio):
+   `npx hyperframes transcribe historias/<historia>/audio/voz.mp3 -d /tmp/tr --model small --language es`
+   y copia `/tmp/tr/transcript.json` a `historias/<historia>/audio/whisper.json`.
+   (El modelo `ggml-small.bin` vive en `~/.cache/hyperframes/whisper/models/`; si no se descarga solo, bájalo con curl de huggingface.co.)
+3. Junta el guion bien escrito con los tiempos: `node motor/alinear.mjs historias/<historia>/texto.js historias/<historia>/audio/whisper.json historias/<historia>/audio/tiempos.json`
+   → crea `tiempos.js` (`PALABRAS`), que la escena usa como `letras`. Avisa si la voz se salta o cambia palabras.
+4. En la escena: `extraHTML: '<audio id="voz" class="clip" data-start="0" data-track-index="1" data-volume="1" src="historias/audio/voz.mp3"></audio>'`.
