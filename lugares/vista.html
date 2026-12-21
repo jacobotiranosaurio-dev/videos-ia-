@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}#v{position:fixed;inset:0;pointer-events:none;
+background:radial-gradient(ellipse 75% 60% at 50% 48%,transparent 55%,rgba(0,0,0,.55) 100%)}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="v"></div>
+<script type="module">
+// Vista de prueba: ?lugar=desvan&toma=lejos
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { LUGARES } from './lugares.js';
+import { cartonPersonaje } from './personaje3d.js';
+const q = new URLSearchParams(location.search);
+const W = innerWidth, H = innerHeight;
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.setPixelRatio(1); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.1;
+document.body.prepend(r.domElement);
+const s = new THREE.Scene();
+const L = LUGARES[q.get('lugar')].crear(s);
+s.background = new THREE.Color(L.fondo); s.fog = L.niebla;
+const t = L.tomas[q.get('toma') || 'lejos'];
+const cam = new THREE.PerspectiveCamera(t.fov, W / H, 0.05, 200);
+cam.position.set(...t.cam); cam.lookAt(...t.mira);
+const lupo = await cartonPersonaje('lupo', L.lupo.cara);
+lupo.position.set(...L.lupo.pos); lupo.userData.mirar(cam); s.add(lupo);
+const c = new EffectComposer(r); c.addPass(new RenderPass(s, cam));
+c.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.5, 0.9)); c.addPass(new OutputPass());
+c.render(); window.listo = true;
+</script></body></html>
