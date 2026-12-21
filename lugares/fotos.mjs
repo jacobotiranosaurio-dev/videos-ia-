@@ -1,4 +1,4 @@
-// Saca fotos de los lugares (lejos y cerca) con Lupo dentro.  Uso: node lugares/fotos.mjs
+// Saca fotos de los lugares (lejos y cerca) con Quico dentro.  Uso: node lugares/fotos.mjs
 import { createRequire } from 'module';
 import { spawn } from 'child_process';
 import { mkdirSync } from 'fs';

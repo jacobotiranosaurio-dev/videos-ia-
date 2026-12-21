@@ -2,7 +2,7 @@
 //
 // El plan es una lista de PARADAS, cada una empieza en un segundo del video:
 //   { t: 3.2,                 // cuándo empieza a ir hacia aquí
-//     mira: 'tablero',        // un punto con nombre del lugar, 'lupo' (la cara del personaje) o [x, y, z]
+//     mira: 'tablero',        // un punto con nombre del lugar, 'quico' (la cara del personaje) o [x, y, z]
 //     llena: 0.9,             // cuántos metros de alto caben en la pantalla (0.4 = primerísimo plano)
 //     dist: 1.2,              // o, en vez de "llena", a cuántos metros se pone
 //     ang: 90,                // desde qué lado mira, en grados alrededor del objeto (0 = de frente)
@@ -81,7 +81,7 @@ export class Camara {
     const llega = p.t + llegar;
     const destino = this.pose(p, t);
     let pos, mira, fov;
-    if (t < llega) {
+    if (i > 0 && t < llega) {
       // VIAJE desde donde estaba (ya acercada) hasta la nueva parada, con un pequeño arco hacia arriba
       const desde = this.poseFinal(i - 1, t);
       const k = curvas.viaje((t - p.t) / llegar);

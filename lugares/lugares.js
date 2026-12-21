@@ -1,4 +1,4 @@
-// Los 3 lugares propuestos para Lupo. Cada uno devuelve: niebla, tomas de cámara y dónde va Lupo.
+// Los 3 lugares propuestos para Quico. Cada uno devuelve: niebla, tomas de cámara y dónde va Quico.
 import * as THREE from 'three';
 import { caja, cilindro, esfera, plano, hilo, textura, madera, cartel, bombilla, mat } from './piezas.js';
 
@@ -62,7 +62,7 @@ function desvan(s) {
   s.add(new THREE.HemisphereLight('#ffd9a8', '#1c2340', 0.35));
   return {
     fondo, niebla: new THREE.Fog(fondo, 7, 18),
-    lupo: { pos: [-0.3, 0, -0.9], cara: 'curioso' },
+    quico: { pos: [-0.3, 0, -0.9], cara: 'curioso' },
     tomas: {
       lejos: { cam: [2.6, 2.3, 5.2], mira: [0, 1.4, -1.6], fov: 62 },
       cerca: { cam: [0.4, 1.25, 1.3], mira: [-0.1, 1.15, -1.2], fov: 45 },
@@ -95,7 +95,7 @@ function calle(s) {
       caja(s, 4, alto, 7, m, lado * 8.5, alto / 2, z);
     }
   }
-  // quiosco de Lupo
+  // quiosco de Quico
   const k = new THREE.Group(); k.position.set(4.3, 0.18, -1.2); s.add(k);
   caja(k, 1.8, 1.0, 1.4, '#b83227', 0, 0.5, 0);
   caja(k, 1.8, 0.1, 1.5, '#e8d9b5', 0, 1.05, 0.03);
@@ -104,7 +104,7 @@ function calle(s) {
   [0, 1, 2, 3].forEach(i => caja(k, 0.3, 0.4, 0.05, ['#f1c40f', '#2e86de', '#27ae60', '#f5f0e1'][i], -0.6 + i * 0.4, 1.5, -0.58));
   const rayas = textura(256, 64, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#f5f0e1' : '#e74c3c'; g.fillRect(i * 32, 0, 32, h); } });
   caja(k, 2.1, 0.06, 0.9, mat('#ffffff', { map: rayas }), 0, 2.2, 0.75, [0.35, 0, 0]);
-  const rotulo = cartel('LUPO INVESTIGA', { w: 1024, h: 200, fondo: '#151515', color: '#ffe27a', fuente: 'bold 110px Inter, sans-serif', borde: '#ffe27a' });
+  const rotulo = cartel('QUICO INVESTIGA', { w: 1024, h: 200, fondo: '#151515', color: '#ffe27a', fuente: 'bold 110px Inter, sans-serif', borde: '#ffe27a' });
   caja(k, 2.0, 0.42, 0.08, new THREE.MeshStandardMaterial({ map: rotulo, emissiveMap: rotulo, emissive: '#ffffff', emissiveIntensity: 1.6 }), 0, 2.55, 0.35);
   const luzQ = new THREE.PointLight('#ffd27a', 2.5, 4, 1.5); luzQ.position.set(0, 1.7, 0.3); k.add(luzQ);
   // farola junto al quiosco
@@ -124,7 +124,7 @@ function calle(s) {
   s.add(new THREE.HemisphereLight('#3b4f9a', '#100812', 0.5));
   return {
     fondo, niebla: new THREE.Fog(fondo, 10, 55),
-    lupo: { pos: [2.2, 0, -0.1], cara: 'picaro' },
+    quico: { pos: [2.2, 0, -0.1], cara: 'picaro' },
     tomas: {
       lejos: { cam: [-0.8, 3.4, 8], mira: [2.0, 1.4, -3], fov: 62 },
       cerca: { cam: [0.5, 1.3, 2.9], mira: [2.6, 1.35, -0.7], fov: 45 },
@@ -176,7 +176,7 @@ function archivo(s) {
   s.add(new THREE.HemisphereLight('#ffd9a8', '#0d1f2a', 0.25));
   return {
     fondo, niebla: new THREE.Fog(fondo, 8, 40),
-    lupo: { pos: [0.55, 0, -1.3], cara: 'sorpresa' },
+    quico: { pos: [0.55, 0, -1.3], cara: 'sorpresa' },
     tomas: {
       lejos: { cam: [0.6, 2.9, 6.5], mira: [0, 1.3, -10], fov: 58 },
       cerca: { cam: [-0.5, 1.25, 1.2], mira: [0.6, 1.15, -1.6], fov: 45 },

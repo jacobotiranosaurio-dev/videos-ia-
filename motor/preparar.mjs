@@ -11,4 +11,8 @@ const three = join(raiz, 'node_modules/three');
 cpSync(join(three, 'build/three.module.js'), join(destino, 'three/three.module.js'));
 cpSync(join(three, 'build/three.core.js'), join(destino, 'three/three.core.js'));
 for (const d of ['postprocessing', 'shaders']) cpSync(join(three, 'examples/jsm', d), join(destino, 'three/addons', d), { recursive: true });
+// la historia del video (textos y objetos propios), si la escena dice cuál es: historia.txt
+import { existsSync, readFileSync } from 'fs';
+const fh = join(raiz, process.argv[2], 'historia.txt');
+if (existsSync(fh)) cpSync(join(raiz, readFileSync(fh, 'utf8').trim()), join(raiz, process.argv[2], 'historias'), { recursive: true });
 console.log('motor copiado en', destino);

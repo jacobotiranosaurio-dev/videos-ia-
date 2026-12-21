@@ -1,4 +1,4 @@
-// LUGAR: el desván-laboratorio de Lupo.
+// LUGAR: el desván-laboratorio de Quico.
 // Devuelve todo lo que el motor necesita: luces con nombre, ambientes, puntos para la cámara,
 // límites de la habitación y los objetos sólidos que la cámara no puede atravesar.
 import * as THREE from 'three';

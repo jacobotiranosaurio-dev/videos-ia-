@@ -74,8 +74,8 @@ function cuerpo({ color, detalle = '', ancho = 110, alto = 185, y0 = 225 }) {
 
 // ---------- los 3 personajes ----------
 export const PERSONAJES = {
-  lupo: {
-    nombre: 'Lupo',
+  quico: {
+    nombre: 'Quico',
     idea: 'El curioso que lo investiga todo',
     unico: 'Solo él: gafas gigantes que brillan cuando descubre algo',
     fondo: '#dcefe9',
@@ -113,7 +113,7 @@ export const PERSONAJES = {
         preocupado: `M${cx} ${t} C${cx} ${t - 26} ${cx - 34} ${t - 30} ${cx - 40} ${t - 6}`,
         picaro: `M${cx} ${t} C${cx + 4} ${t - 34} ${cx + 34} ${t - 40} ${cx + 40} ${t - 22} C${cx + 44} ${t - 10} ${cx + 30} ${t - 6} ${cx + 28} ${t - 14}`,
       };
-      const r = rizos[cara];
+      const r = rizos[cara] || rizos.normal;
       const rizo = `<path d="${r}" fill="none" stroke="${L}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
         <path d="${r}" fill="none" stroke="#2b1d3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
         ${cara === 'sorpresa' ? `<circle cx="${cx}" cy="${t - 72}" r="8" fill="#2b1d3a" ${st(5)}/>` : ''}`;
@@ -139,7 +139,7 @@ export const PERSONAJES = {
     fondo: '#e4e3f5',
     cabeza(cara, cx = 150, cy = 150) {
       // puntas del bigote: cuánto suben (negativo) o caen (positivo) izquierda/derecha
-      const p = { normal: [6, 6], feliz: [-22, -22], sorpresa: [-8, -8], curioso: [8, -20], preocupado: [26, 26], picaro: [6, -30] }[cara];
+      const p = { normal: [6, 6], feliz: [-22, -22], sorpresa: [-8, -8], curioso: [8, -20], preocupado: [26, 26], picaro: [6, -30] }[cara] || [6, 6];
       const by = cy + 30;
       const lado = (s, d) => `M${cx} ${by - 6} C${cx - s * 16} ${by - 16} ${cx - s * 44} ${by - 14} ${cx - s * 56} ${by + d}
         C${cx - s * 40} ${by + 18 + d / 3} ${cx - s * 18} ${by + 20} ${cx} ${by + 10} Z`;

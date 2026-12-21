@@ -1,10 +1,12 @@
-// MUNDO: junta lugar + personajes + cámara + luz y dibuja cualquier segundo del video.
+// MUNDO: junta lugares + personajes + cámara + luz + letras, y dibuja cualquier segundo del video.
 //
-//   const mundo = await crearMundo(lienzo, escena, { ancho, alto });
+//   const mundo = await crearMundo(lienzo, escena, { ancho, alto, lienzoLetras });
 //   mundo.dibujar(3.5);   // dibuja el segundo 3,5 (siempre igual, se puede saltar hacia atrás)
 //
-// "escena" es un archivo de datos (ver videos/*/escena.js): qué lugar, qué personajes,
-// el plan de cámara, el plan de luz y cuánto dura.
+// "escena" es un archivo de datos (ver videos/*/escena.js). Puede tener un solo lugar
+// ({ lugar, personajes, camara, luz }) o varios TRAMOS, uno por lugar:
+//   tramos: [{ desde: 0, lugar: calle, personajes: {...}, camara: [...], luz: [...], extras(s, lugar) {...} }, ...]
+// Los tiempos de cámara, luz y personajes son siempre segundos del video completo.
 import * as THREE from 'three';
 import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
@@ -14,6 +16,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { Personaje } from './personaje.js';
 import { Camara } from './camara.js';
 import { Luz } from './luz.js';
+import { Letras } from './letras.js';
 
 // Bordes oscuros + grano de película muy suave
 const Acabado = {
@@ -26,46 +29,72 @@ const Acabado = {
       c.rgb *= 1.0 - v * vineta; c.rgb += (h(vUv * 1000.0) - 0.5) * grano; gl_FragColor = c; }`,
 };
 
-export async function crearMundo(lienzo, escena, { ancho = 1080, alto = 1920 } = {}) {
+async function crearTramo(renderer, def, { ancho, alto, temblor }) {
+  const s = new THREE.Scene();
+  const lugar = def.lugar.crear(s);
+  s.background = new THREE.Color(lugar.fondo); s.fog = lugar.niebla;
+  const animarExtras = def.extras?.(s, lugar);              // objetos propios de esta historia (puede devolver animar(t))
+  const camara = new Camara(lugar, def.camara, { ancho, alto, temblor });
+  const personajes = {};
+  for (const [nombre, p] of Object.entries(def.personajes || {})) {
+    const pj = await Personaje.crear(p.dibujo || nombre, p.guion, p.opciones);
+    personajes[nombre] = pj; s.add(pj.grupo);
+  }
+  camara.personajes = personajes;
+  const luz = new Luz(lugar, def.luz || [{ t: 0, ambiente: Object.keys(lugar.ambientes)[0] }], renderer, s);
+  const paseRender = new RenderPass(s, camara.cam);
+  return { desde: def.desde ?? 0, s, lugar, camara, personajes, luz, paseRender, animarExtras: typeof animarExtras === 'function' ? animarExtras : null };
+}
+
+export async function crearMundo(lienzo, escena, { ancho = 1080, alto = 1920, lienzoLetras = null } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas: lienzo, antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1); renderer.setSize(ancho, alto, false);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
 
-  const s = new THREE.Scene();
-  const lugar = escena.lugar.crear(s);
-  s.background = new THREE.Color(lugar.fondo); s.fog = lugar.niebla;
-
-  const camara = new Camara(lugar, escena.camara, { ancho, alto, temblor: escena.temblor ?? 1 });
-  const personajes = {};
-  for (const [nombre, def] of Object.entries(escena.personajes || {})) {
-    const p = await Personaje.crear(def.dibujo || nombre, def.guion, def.opciones);
-    personajes[nombre] = p; s.add(p.grupo);
-  }
-  camara.personajes = personajes;
-  const luz = new Luz(lugar, escena.luz || [{ t: 0, ambiente: 'calma' }], renderer, s);
+  const defs = escena.tramos || [{ desde: 0, lugar: escena.lugar, personajes: escena.personajes, camara: escena.camara, luz: escena.luz, extras: escena.extras }];
+  const tramos = [];
+  for (const d of defs) tramos.push(await crearTramo(renderer, d, { ancho, alto, temblor: escena.temblor ?? 1 }));
+  tramos.sort((a, b) => a.desde - b.desde);
 
   const composer = new EffectComposer(renderer);
   composer.setPixelRatio(1); composer.setSize(ancho, alto);
-  composer.addPass(new RenderPass(s, camara.cam));
+  composer.addPass(tramos[0].paseRender);
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(ancho, alto), 0.5, 0.5, 0.9));
   composer.addPass(new OutputPass());
   const acabado = new ShaderPass(Acabado); composer.addPass(acabado);
 
+  const tramoEn = t => { let r = tramos[0]; for (const x of tramos) if (x.desde <= t) r = x; return r; };
+  const letras = lienzoLetras && escena.letras ? new Letras(lienzoLetras, escena.letras, { ancho, alto }) : null;
+
   function dibujar(t) {
-    lugar.animar?.(t);
-    camara.actualizar(t);
-    for (const p of Object.values(personajes)) p.actualizar(t, camara.cam);
-    luz.actualizar(t);
+    const tr = tramoEn(t);
+    composer.passes[0] = tr.paseRender;
+    tr.lugar.animar?.(t);
+    tr.animarExtras?.(t);
+    tr.camara.actualizar(t);
+    for (const p of Object.values(tr.personajes)) p.actualizar(t, tr.camara.cam);
+    tr.luz.actualizar(t);
     acabado.uniforms.semilla.value = Math.floor(t * 30) * 1.618;
     composer.render();
+    if (letras) {
+      // las letras evitan las caras que se ven en pantalla
+      const caras = Object.values(tr.personajes).map(p => enPantalla(tr, p.cabeza(t), p.alto)).filter(c => c.delante);
+      letras.dibujar(t, caras);
+    }
   }
 
-  // Dónde cae un punto 3D en la pantalla (0..1). Sirve para que las letras no tapen caras.
-  function enPantalla(punto) {
-    const v = new THREE.Vector3(...punto).project(camara.cam);
-    return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, delante: v.z < 1 };
+  // Dónde cae un punto 3D en la pantalla (0..1) y cuánto mide una cabeza ahí
+  function enPantalla(tr, punto, altoPj = 1.6) {
+    const cam = tr.camara.cam;
+    const v = new THREE.Vector3(...punto).project(cam);
+    const arriba = new THREE.Vector3(punto[0], punto[1] + altoPj * 0.3, punto[2]).project(cam);   // la cabeza mide ~0,55 del alto
+    return { x: (v.x + 1) / 2, y: (1 - v.y) / 2, radio: Math.abs(arriba.y - v.y) / 2, delante: v.z < 1 && v.z > -1 };
   }
 
-  return { dibujar, enPantalla, camara, personajes, lugar, revisar: () => camara.revisar(escena.duracion) };
+  const revisar = () => tramos.flatMap((tr, i) => {
+    const hasta = tramos[i + 1]?.desde ?? escena.duracion;
+    return tr.camara.revisar(hasta).filter(a => { const n = parseFloat(a.split(' ')[1]); return n >= tr.desde - 0.01; });
+  });
+  return { dibujar, tramos, revisar, letras };
 }

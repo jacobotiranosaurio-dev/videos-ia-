@@ -14,10 +14,11 @@ const srv = spawn('python3', ['-m', 'http.server', String(puerto), '--bind', '12
 await new Promise(r => setTimeout(r, 700));
 const b = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-p.on('pageerror', e => console.log('error:', e.message));
+p.on('pageerror', e => console.log('error:', e.message, e.stack));
 p.on('console', m => /aviso|error/i.test(m.text()) && console.log(m.text()));
 await p.goto(`http://127.0.0.1:${puerto}/index.html?prueba=1`);
-await p.waitForFunction('window.__mundoListo === true', null, { timeout: 180000 });
+await p.waitForFunction('window.__mundoListo === true || window.__error', null, { timeout: 180000 });
+const err = await p.evaluate('window.__error'); if (err) { console.log(err); process.exit(1); }
 const fotos = [];
 for (const t of tiempos) {
   fotos.push(await p.evaluate(async ([t, w, h]) => {

@@ -57,11 +57,11 @@ export class Personaje {
   }
 
   // Punto de la cara, para que la cámara pueda mirarla
-  cabeza(t) { const p = this.posicion(t); return [p.x, this.alto * 0.78, p.z]; }
+  cabeza(t) { const p = this.posicion(t); return [p.x, (this.guion.suelo ?? 0) + this.alto * 0.74, p.z]; }
 
   actualizar(t, camara) {
     const g = this.guion, pos = this.posicion(t);
-    this.grupo.position.set(pos.x, 0, pos.z);
+    this.grupo.position.set(pos.x, g.suelo ?? 0, pos.z);   // suelo = altura del piso (p. ej. una acera)
     // siempre mira hacia la cámara (es un dibujo plano)
     this.pivote.rotation.y = Math.atan2(camara.position.x - pos.x, camara.position.z - pos.z);
 
