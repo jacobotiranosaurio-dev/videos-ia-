@@ -390,13 +390,15 @@
   },
   "renders": {
     "latest": {
-      "id": "18a839a0-f337-4b60-98f8-1368e463f612",
-      "completedAt": 1797877572156,
+      "id": "af252f2c-b497-48eb-8d28-8cf15129c212",
+      "completedAt": 1797878137164,
       "output": "/home/user/videos-ia-/videos/ladron-completo/renders/borrador.mp4",
       "status": "completed",
-      "revision": null
+      "revision": "e6e272e9-6c2c-4256-ad23-8d29394bc73d"
     },
-    "retainedRevisions": []
+    "retainedRevisions": [
+      "e6e272e9-6c2c-4256-ad23-8d29394bc73d"
+    ]
   },
   "pendingArtifactCleanup": []
 }
