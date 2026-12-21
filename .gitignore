@@ -6,3 +6,4 @@ videos/*/renders/
 videos/*/fotos*.png
 videos/*/historias/
 videos/*/sonido/
+videos/*/.hyperframes/
