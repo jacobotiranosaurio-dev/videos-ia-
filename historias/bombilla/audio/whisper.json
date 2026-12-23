@@ -1,0 +1,776 @@
+[
+  {
+    "text": "La",
+    "start": 0.06,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "bombilla",
+    "start": 0.14,
+    "end": 0.7,
+    "id": "w1"
+  },
+  {
+    "text": "del",
+    "start": 0.7,
+    "end": 0.91,
+    "id": "w2"
+  },
+  {
+    "text": "desbán",
+    "start": 0.91,
+    "end": 1.26,
+    "id": "w3"
+  },
+  {
+    "text": "de",
+    "start": 1.34,
+    "end": 1.44,
+    "id": "w4"
+  },
+  {
+    "text": "Kiko",
+    "start": 1.51,
+    "end": 1.67,
+    "id": "w5"
+  },
+  {
+    "text": "nunca",
+    "start": 1.81,
+    "end": 2.33,
+    "id": "w6"
+  },
+  {
+    "text": "se",
+    "start": 2.33,
+    "end": 2.52,
+    "id": "w7"
+  },
+  {
+    "text": "apaga",
+    "start": 2.57,
+    "end": 2.87,
+    "id": "w8"
+  },
+  {
+    "text": "y",
+    "start": 2.87,
+    "end": 3.25,
+    "id": "w9"
+  },
+  {
+    "text": "nunca",
+    "start": 3.25,
+    "end": 3.58,
+    "id": "w10"
+  },
+  {
+    "text": "ha",
+    "start": 3.58,
+    "end": 3.72,
+    "id": "w11"
+  },
+  {
+    "text": "estado",
+    "start": 3.72,
+    "end": 4.14,
+    "id": "w12"
+  },
+  {
+    "text": "enchufada.",
+    "start": 4.14,
+    "end": 5.04,
+    "id": "w13"
+  },
+  {
+    "text": "Su",
+    "start": 5.1,
+    "end": 5.21,
+    "id": "w14"
+  },
+  {
+    "text": "cable",
+    "start": 5.21,
+    "end": 5.63,
+    "id": "w15"
+  },
+  {
+    "text": "no",
+    "start": 5.63,
+    "end": 5.8,
+    "id": "w16"
+  },
+  {
+    "text": "llega",
+    "start": 5.8,
+    "end": 6.22,
+    "id": "w17"
+  },
+  {
+    "text": "a",
+    "start": 6.22,
+    "end": 6.29,
+    "id": "w18"
+  },
+  {
+    "text": "ningún",
+    "start": 6.3,
+    "end": 6.71,
+    "id": "w19"
+  },
+  {
+    "text": "sitio,",
+    "start": 6.85,
+    "end": 7.37,
+    "id": "w20"
+  },
+  {
+    "text": "está",
+    "start": 7.37,
+    "end": 7.71,
+    "id": "w21"
+  },
+  {
+    "text": "cortado.",
+    "start": 7.71,
+    "end": 8.6,
+    "id": "w22"
+  },
+  {
+    "text": "Kiko",
+    "start": 8.66,
+    "end": 8.98,
+    "id": "w23"
+  },
+  {
+    "text": "intentó",
+    "start": 8.98,
+    "end": 9.65,
+    "id": "w24"
+  },
+  {
+    "text": "apagarla,",
+    "start": 9.65,
+    "end": 10.6,
+    "id": "w25"
+  },
+  {
+    "text": "la",
+    "start": 10.6,
+    "end": 10.75,
+    "id": "w26"
+  },
+  {
+    "text": "sopló,",
+    "start": 10.82,
+    "end": 11.45,
+    "id": "w27"
+  },
+  {
+    "text": "nada.",
+    "start": 11.45,
+    "end": 12.2,
+    "id": "w28"
+  },
+  {
+    "text": "La",
+    "start": 12.26,
+    "end": 12.38,
+    "id": "w29"
+  },
+  {
+    "text": "tapó",
+    "start": 12.38,
+    "end": 12.7,
+    "id": "w30"
+  },
+  {
+    "text": "con",
+    "start": 12.74,
+    "end": 13.01,
+    "id": "w31"
+  },
+  {
+    "text": "un",
+    "start": 13.01,
+    "end": 13.17,
+    "id": "w32"
+  },
+  {
+    "text": "calcetín,",
+    "start": 13.19,
+    "end": 14.09,
+    "id": "w33"
+  },
+  {
+    "text": "nada.",
+    "start": 14.09,
+    "end": 14.8,
+    "id": "w34"
+  },
+  {
+    "text": "Le",
+    "start": 14.86,
+    "end": 14.99,
+    "id": "w35"
+  },
+  {
+    "text": "puso",
+    "start": 14.99,
+    "end": 15.37,
+    "id": "w36"
+  },
+  {
+    "text": "un",
+    "start": 15.37,
+    "end": 15.56,
+    "id": "w37"
+  },
+  {
+    "text": "cubo",
+    "start": 15.56,
+    "end": 15.94,
+    "id": "w38"
+  },
+  {
+    "text": "encima",
+    "start": 15.94,
+    "end": 16.47,
+    "id": "w39"
+  },
+  {
+    "text": "y",
+    "start": 16.61,
+    "end": 16.62,
+    "id": "w40"
+  },
+  {
+    "text": "la",
+    "start": 16.62,
+    "end": 16.81,
+    "id": "w41"
+  },
+  {
+    "text": "luz",
+    "start": 16.81,
+    "end": 17.1,
+    "id": "w42"
+  },
+  {
+    "text": "salía",
+    "start": 17.1,
+    "end": 17.57,
+    "id": "w43"
+  },
+  {
+    "text": "por",
+    "start": 17.57,
+    "end": 17.69,
+    "id": "w44"
+  },
+  {
+    "text": "debajo.",
+    "start": 18.05,
+    "end": 18.6,
+    "id": "w45"
+  },
+  {
+    "text": "Hasta",
+    "start": 18.66,
+    "end": 19.03,
+    "id": "w46"
+  },
+  {
+    "text": "que",
+    "start": 19.03,
+    "end": 19.29,
+    "id": "w47"
+  },
+  {
+    "text": "una",
+    "start": 19.29,
+    "end": 19.53,
+    "id": "w48"
+  },
+  {
+    "text": "noche",
+    "start": 19.54,
+    "end": 19.98,
+    "id": "w49"
+  },
+  {
+    "text": "bostezó",
+    "start": 19.98,
+    "end": 20.56,
+    "id": "w50"
+  },
+  {
+    "text": "y",
+    "start": 20.56,
+    "end": 20.64,
+    "id": "w51"
+  },
+  {
+    "text": "la",
+    "start": 20.64,
+    "end": 20.76,
+    "id": "w52"
+  },
+  {
+    "text": "bombilla",
+    "start": 20.82,
+    "end": 21.45,
+    "id": "w53"
+  },
+  {
+    "text": "bajó.",
+    "start": 21.48,
+    "end": 22.16,
+    "id": "w54"
+  },
+  {
+    "text": "Se",
+    "start": 22.22,
+    "end": 22.36,
+    "id": "w55"
+  },
+  {
+    "text": "preguntó¿por",
+    "start": 22.36,
+    "end": 23.53,
+    "id": "w56"
+  },
+  {
+    "text": "qué?",
+    "start": 23.53,
+    "end": 24.16,
+    "id": "w57"
+  },
+  {
+    "text": "Yla",
+    "start": 24.22,
+    "end": 24.44,
+    "id": "w58"
+  },
+  {
+    "text": "bombilla",
+    "start": 24.44,
+    "end": 25.2,
+    "id": "w59"
+  },
+  {
+    "text": "subió.",
+    "start": 25.2,
+    "end": 26,
+    "id": "w60"
+  },
+  {
+    "text": "Kiko",
+    "start": 26.06,
+    "end": 26.31,
+    "id": "w61"
+  },
+  {
+    "text": "lo",
+    "start": 26.31,
+    "end": 26.47,
+    "id": "w62"
+  },
+  {
+    "text": "apuntó",
+    "start": 26.47,
+    "end": 26.92,
+    "id": "w63"
+  },
+  {
+    "text": "todo",
+    "start": 26.92,
+    "end": 27.25,
+    "id": "w64"
+  },
+  {
+    "text": "en",
+    "start": 27.25,
+    "end": 27.41,
+    "id": "w65"
+  },
+  {
+    "text": "su",
+    "start": 27.41,
+    "end": 27.57,
+    "id": "w66"
+  },
+  {
+    "text": "tablero.",
+    "start": 27.57,
+    "end": 28.39,
+    "id": "w67"
+  },
+  {
+    "text": "Cada",
+    "start": 28.46,
+    "end": 28.76,
+    "id": "w68"
+  },
+  {
+    "text": "bostezo",
+    "start": 28.76,
+    "end": 29.37,
+    "id": "w69"
+  },
+  {
+    "text": "menos",
+    "start": 29.39,
+    "end": 29.84,
+    "id": "w70"
+  },
+  {
+    "text": "luz.",
+    "start": 29.84,
+    "end": 30.4,
+    "id": "w71"
+  },
+  {
+    "text": "Cada",
+    "start": 30.46,
+    "end": 30.78,
+    "id": "w72"
+  },
+  {
+    "text": "pregunta",
+    "start": 30.78,
+    "end": 31.54,
+    "id": "w73"
+  },
+  {
+    "text": "más",
+    "start": 31.54,
+    "end": 31.82,
+    "id": "w74"
+  },
+  {
+    "text": "luz.",
+    "start": 31.82,
+    "end": 32.4,
+    "id": "w75"
+  },
+  {
+    "text": "La",
+    "start": 32.46,
+    "end": 32.54,
+    "id": "w76"
+  },
+  {
+    "text": "bombilla",
+    "start": 32.54,
+    "end": 33.1,
+    "id": "w77"
+  },
+  {
+    "text": "no",
+    "start": 33.1,
+    "end": 33.23,
+    "id": "w78"
+  },
+  {
+    "text": "funcionaba",
+    "start": 33.23,
+    "end": 33.95,
+    "id": "w79"
+  },
+  {
+    "text": "con",
+    "start": 33.95,
+    "end": 34.07,
+    "id": "w80"
+  },
+  {
+    "text": "electricidad,",
+    "start": 34.21,
+    "end": 35.19,
+    "id": "w81"
+  },
+  {
+    "text": "funcionaba",
+    "start": 35.2,
+    "end": 36.03,
+    "id": "w82"
+  },
+  {
+    "text": "con",
+    "start": 36.08,
+    "end": 36.29,
+    "id": "w83"
+  },
+  {
+    "text": "sus",
+    "start": 36.36,
+    "end": 36.59,
+    "id": "w84"
+  },
+  {
+    "text": "preguntas.",
+    "start": 36.59,
+    "end": 37.4,
+    "id": "w85"
+  },
+  {
+    "text": "Así",
+    "start": 37.46,
+    "end": 37.66,
+    "id": "w86"
+  },
+  {
+    "text": "que",
+    "start": 37.66,
+    "end": 37.9,
+    "id": "w87"
+  },
+  {
+    "text": "Kiko",
+    "start": 37.94,
+    "end": 38.26,
+    "id": "w88"
+  },
+  {
+    "text": "no",
+    "start": 38.26,
+    "end": 38.43,
+    "id": "w89"
+  },
+  {
+    "text": "podía",
+    "start": 38.43,
+    "end": 38.84,
+    "id": "w90"
+  },
+  {
+    "text": "dejar",
+    "start": 38.91,
+    "end": 39.31,
+    "id": "w91"
+  },
+  {
+    "text": "de",
+    "start": 39.31,
+    "end": 39.48,
+    "id": "w92"
+  },
+  {
+    "text": "pensar,",
+    "start": 39.48,
+    "end": 40.18,
+    "id": "w93"
+  },
+  {
+    "text": "ni",
+    "start": 40.18,
+    "end": 40.29,
+    "id": "w94"
+  },
+  {
+    "text": "un",
+    "start": 40.29,
+    "end": 40.65,
+    "id": "w95"
+  },
+  {
+    "text": "minuto.",
+    "start": 40.65,
+    "end": 41.4,
+    "id": "w96"
+  },
+  {
+    "text": "Una",
+    "start": 41.46,
+    "end": 41.65,
+    "id": "w97"
+  },
+  {
+    "text": "noche,",
+    "start": 41.65,
+    "end": 42.25,
+    "id": "w98"
+  },
+  {
+    "text": "agotado,",
+    "start": 42.25,
+    "end": 43.01,
+    "id": "w99"
+  },
+  {
+    "text": "se",
+    "start": 43.01,
+    "end": 43.06,
+    "id": "w100"
+  },
+  {
+    "text": "preguntó¿y",
+    "start": 43.21,
+    "end": 44.02,
+    "id": "w101"
+  },
+  {
+    "text": "si",
+    "start": 44.02,
+    "end": 44.18,
+    "id": "w102"
+  },
+  {
+    "text": "dejo",
+    "start": 44.18,
+    "end": 44.53,
+    "id": "w103"
+  },
+  {
+    "text": "de",
+    "start": 44.65,
+    "end": 44.7,
+    "id": "w104"
+  },
+  {
+    "text": "preguntar?",
+    "start": 44.7,
+    "end": 45.75,
+    "id": "w105"
+  },
+  {
+    "text": "Yla",
+    "start": 45.86,
+    "end": 46.02,
+    "id": "w106"
+  },
+  {
+    "text": "bombilla",
+    "start": 46.04,
+    "end": 46.7,
+    "id": "w107"
+  },
+  {
+    "text": "brilló",
+    "start": 46.7,
+    "end": 47.19,
+    "id": "w108"
+  },
+  {
+    "text": "más",
+    "start": 47.19,
+    "end": 47.44,
+    "id": "w109"
+  },
+  {
+    "text": "que",
+    "start": 47.44,
+    "end": 47.69,
+    "id": "w110"
+  },
+  {
+    "text": "nunca.",
+    "start": 47.69,
+    "end": 48.4,
+    "id": "w111"
+  },
+  {
+    "text": "Desde",
+    "start": 48.46,
+    "end": 48.77,
+    "id": "w112"
+  },
+  {
+    "text": "entonces",
+    "start": 48.77,
+    "end": 49.33,
+    "id": "w113"
+  },
+  {
+    "text": "Kiko",
+    "start": 49.36,
+    "end": 49.65,
+    "id": "w114"
+  },
+  {
+    "text": "no",
+    "start": 49.65,
+    "end": 49.79,
+    "id": "w115"
+  },
+  {
+    "text": "ha",
+    "start": 49.79,
+    "end": 49.93,
+    "id": "w116"
+  },
+  {
+    "text": "vuelto",
+    "start": 49.93,
+    "end": 50.36,
+    "id": "w117"
+  },
+  {
+    "text": "a",
+    "start": 50.36,
+    "end": 50.43,
+    "id": "w118"
+  },
+  {
+    "text": "dormir",
+    "start": 50.43,
+    "end": 50.86,
+    "id": "w119"
+  },
+  {
+    "text": "tranquilo.",
+    "start": 50.86,
+    "end": 51.6,
+    "id": "w120"
+  },
+  {
+    "text": "Pero",
+    "start": 51.66,
+    "end": 51.9,
+    "id": "w121"
+  },
+  {
+    "text": "su",
+    "start": 51.9,
+    "end": 52.05,
+    "id": "w122"
+  },
+  {
+    "text": "desbán",
+    "start": 52.05,
+    "end": 52.48,
+    "id": "w123"
+  },
+  {
+    "text": "nunca",
+    "start": 52.48,
+    "end": 52.84,
+    "id": "w124"
+  },
+  {
+    "text": "ha",
+    "start": 52.84,
+    "end": 53,
+    "id": "w125"
+  },
+  {
+    "text": "estado",
+    "start": 53,
+    "end": 53.44,
+    "id": "w126"
+  },
+  {
+    "text": "tan",
+    "start": 53.44,
+    "end": 53.66,
+    "id": "w127"
+  },
+  {
+    "text": "iluminado.",
+    "start": 53.66,
+    "end": 54.47,
+    "id": "w128"
+  }
+]

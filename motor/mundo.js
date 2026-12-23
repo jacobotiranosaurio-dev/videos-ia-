@@ -73,8 +73,8 @@ export async function crearMundo(lienzo, escena, { ancho = 1080, alto = 1920, li
     tr.lugar.animar?.(t);
     tr.camara.actualizar(t);
     for (const p of Object.values(tr.personajes)) p.actualizar(t, tr.camara.cam);
-    tr.animarExtras?.(t, tr.personajes);   // después de los personajes, por si un objeto los sigue
     tr.luz.actualizar(t);
+    tr.animarExtras?.(t, tr.personajes);   // después de personajes y luz: un objeto puede seguirlos (p. ej. brillar con la luz)
     acabado.uniforms.semilla.value = Math.floor(t * 30) * 1.618;
     composer.render();
     if (letras) {
