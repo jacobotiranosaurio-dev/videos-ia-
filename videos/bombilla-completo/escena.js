@@ -66,8 +66,10 @@ export default {
       },
       camara: [
         { t: 0, mira: B, llena: 0.5, ang: 0, alto: -0.05, fov: 40, acercar: 0.25 },                                // la bombilla llena la pantalla
+        { t: T('Quico', 1) - 0.05, mira: B, llena: 0.85, ang: 35, fov: 40, llegar: 0.35, acercar: 0.2 },                // gira alrededor de la bombilla
         { t: T('Y', 2.5) - 0.05, mira: [B[0], 2.4, B[2]], llena: 0.55, ang: 15, fov: 40, llegar: 0.9, acercar: 0.15 },   // sube por el cable…
         { t: T('cable') - 0.1, mira: PUNTOS.corte, llena: 0.45, ang: 25, fov: 40, llegar: 0.5, acercar: 0.2 },
+        { t: T('sitio') - 0.08, mira: PUNTOS.corte, llena: 0.4, ang: -25, fov: 40, llegar: 0.35, acercar: 0.2 },
         { t: T('cortado') - 0.08, mira: PUNTOS.corte, llena: 0.26, ang: 0, fov: 40, llegar: 0.3, acercar: 0.25 },        // …cortado en el aire
         { t: T('Quico', 8) - 0.1, mira: 'quico', llena: 1.3, ang: 20, fov: 40, llegar: V, acercar: 0.25 },
         { t: T('sopló') - 0.08, mira: PUNTOS.dosAlaVez, llena: 2.2, ang: 0, fov: 42, llegar: V, acercar: 0.2 },        // sopla: Quico y bombilla juntos
@@ -81,7 +83,8 @@ export default {
         { t: T('bajó') - 0.1, mira: [1.0, 1.5, -2.4], llena: 2.4, ang: 30, fov: 45, llegar: 0.4, acercar: 0.15 },         // todo se oscurece
         { t: T('Se', 22) - 0.08, mira: 'quico', llena: 1.1, ang: -10, fov: 40, llegar: V, acercar: 0.3 },
         { t: T('subió') - 0.1, mira: [1.0, 1.5, -2.4], llena: 2.4, ang: -20, fov: 45, llegar: 0.4, acercar: 0.15 },       // ¡vuelve la luz!
-        { t: T('Quico', 25.5) - 0.1, mira: 'tablero', llena: 1.9, fov: 45, llegar: 0.45, acercar: 0.15 },
+        { t: T('Quico', 25.5) - 0.1, mira: 'quico', llena: 1.3, ang: 20, fov: 40, llegar: V, acercar: 0.25 },
+        { t: T('tablero', 27) - 0.1, mira: 'tablero', llena: 1.9, fov: 45, llegar: 0.4, acercar: 0.2 },
         { t: T('bostezo', 28) - 0.08, mira: PUNTOS.notaBostezo, ang: 90, llena: 0.45, fov: 40, llegar: V, acercar: 0.2 },
         { t: T('pregunta', 30) - 0.08, mira: PUNTOS.notaPregunta, ang: 90, llena: 0.45, fov: 40, llegar: V, acercar: 0.2 },
         { t: T('La', 32) - 0.1, mira: B, llena: 0.9, ang: 30, fov: 40, llegar: 0.45, acercar: 0.25 },                    // la bombilla con su cable cortado
@@ -117,6 +120,7 @@ export default {
       extras: s => ventanaFaro(s),
       camara: [
         { t: remate, mira: VENTANA_CALLE, dist: 12, ang: -38, alto: -4.4, fov: 50, acercar: 0.2 },
+        { t: T('dormir', 50) - 0.1, mira: VENTANA_CALLE, dist: 9, ang: -20, alto: -4.2, fov: 48, llegar: 0.5, acercar: 0.2 },
         { t: T('Pero', 51) - 0.1, mira: VENTANA_CALLE, dist: 6.5, ang: -60, alto: -2.8, fov: 45, llegar: 0.5, acercar: 0.2 },
         { t: T('iluminado') - 0.1, mira: VENTANA_CALLE, llena: 3.0, ang: -55, alto: -1.8, fov: 40, llegar: 0.35, acercar: 0.3 },
       ],
