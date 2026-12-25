@@ -13,9 +13,10 @@ const entre = (t, a, b = 1e9) => (t >= a && t < b ? golpe(t, a) : 0.0001);
 
 // un cartel que siempre mira a la cámara (bocadillo con un nombre, un corazón…)
 function bocadillo(s, texto, pos, ancho = 0.62, color = '#151515') {
-  const tex = cartel(texto, { w: 640, h: 170, fondo: '#fffdf2', color, fuente: '900 86px Inter, sans-serif', borde: '#151515' });
+  const w = Math.max(640, texto.length * 80);         // los nombres largos, en un cartel más ancho
+  const tex = cartel(texto, { w, h: 170, fondo: '#fffdf2', color, fuente: '900 86px Inter, sans-serif', borde: '#151515' });
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, color: '#c8c8c8', fog: false }));   // gris: así no deslumbra
-  sp.position.set(...pos); sp.scale.set(ancho, ancho * 170 / 640, 1); s.add(sp);
+  sp.position.set(...pos); sp.scale.set(ancho, ancho * 170 / w, 1); s.add(sp);
   return sp;
 }
 
@@ -109,7 +110,7 @@ export function tejado(s, { ventanas, comidas, nombres }) {
     const luz = new THREE.PointLight('#ffb347', 0, 3.5, 1.6); luz.position.set(-0.6, 0.1, 0); g.add(luz);
     const c = comida(v.plato); c.position.set(...plato(i)); s.add(c);
     const [x, z] = sitioGato(i);
-    const b = bocadillo(s, v.nombre, [x - 0.2, CORNISA + 0.78, z + 0.05], v.nombre.length > 10 ? 0.6 : 0.5);
+    const b = bocadillo(s, v.nombre, [x - 0.2, CORNISA + 0.78, z + 0.07], v.nombre.length > 10 ? 0.66 : 0.5);
     return { cristal, luz, sil, c, b, i, bw: b.scale.x, bh: b.scale.y };
   });
   const animar = t => todo.forEach(o => {

@@ -1,6 +1,7 @@
 // "El gato que vuelve más gordo" · VIDEO COMPLETO (~49 s) con la voz de verdad.
 // Partes: calle (engorda) → tejado (las tres ventanas) → desván (siete nombres) → calle al amanecer (vuelve con Mina)
 //         → calle al amanecer (en sus brazos) → calle de noche (la ventana de Quico: el octavo nombre)
+import * as THREE from 'three';
 import * as calle from './lib/lugares/calle.js';
 import * as desvan from './lib/lugares/desvan.js';
 import { PALABRAS } from './historias/audio/tiempos.js';
@@ -27,7 +28,8 @@ const ventanas = [T('Primera'), T('Segunda'), T('Tercera')];
 const comidas = [T('sardinas'), T('leche'), T('cruasán')];
 const nombres = [T('Bigotes'), T('Pelusa'), T('Comandante')];
 const notas = Array.from({ length: 7 }, (_, i) => T('siete', 30) + i * 0.38);
-const amanecer = { farola: 0.35, farolillo: 0.5, luzVentana: 0.6, luna: 0.5, relleno: 2.6, rosa: 0.4, niebla: '#c98a7a', exposicion: 1.25 };
+const amanecer = { farola: 0.3, farolillo: 0.4, luzVentana: 0.5, luna: 0.4, relleno: 3.2, rosa: 0.3, niebla: '#d98b6a', exposicion: 1.3 };
+const CIELO = '#e59a74';   // cielo rosado del amanecer
 
 // ─── SONIDO
 function sonido() {
@@ -146,13 +148,13 @@ export default {
     // ───────────── 4 · CALLE AL AMANECER: el gato vuelve con Mina
     {
       desde: c3, lugar: calle,
-      extras: (s, lugar) => (lugar.ambientes.amanecer = amanecer, puertaConGatera(s)),
+      extras: (s, lugar) => (s.background = new THREE.Color(CIELO), lugar.ambientes.amanecer = amanecer, puertaConGatera(s)),
       personajes: {
         gato: { dibujo: 'gatoGordisimo', opciones: GATO, guion: { suelo: 0.18, posiciones: [{ t: 0, pos: [-2.2, 1.4] }, { t: c3 + 0.1, pos: [-5.1, -2.9], llegar: 2.4 }], caras: [{ t: 0, cara: 'feliz' }] } },
         mina: { opciones: MINA, guion: { suelo: 0.18, posiciones: [{ t: 0, pos: [-5.55, -3.45] }], caras: [{ t: 0, cara: 'feliz' }] } },
       },
       camara: [
-        { t: c3, mira: [-3.5, 1.2, -2.0], dist: 9, ang: 30, alto: 3.2, fov: 48, acercar: 0.15 },                      // el pueblo despierta
+        { t: c3, mira: [-3.5, 4.5, -8.0], dist: 10, ang: 15, alto: -2.6, fov: 55, acercar: 0.15 },                      // el pueblo despierta
         { t: T('gato', 35) - 0.1, mira: 'gato', llena: 1.2, ang: 40, alto: 0.2, fov: 42, llegar: 0.45, acercar: 0.15 },
       ],
       luz: [{ t: 0, ambiente: 'amanecer' }],
@@ -161,7 +163,7 @@ export default {
     // ───────────── 5 · CALLE AL AMANECER: dormido en sus brazos
     {
       desde: c4, lugar: calle,
-      extras: (s, lugar) => (lugar.ambientes.amanecer = amanecer, juntos(puertaConGatera(s), corazon(s, [-5.42, 1.72, -3.3], T('cariño') - 0.05))),
+      extras: (s, lugar) => (s.background = new THREE.Color(CIELO), lugar.ambientes.amanecer = amanecer, juntos(puertaConGatera(s), corazon(s, [-5.42, 1.72, -3.3], T('cariño') - 0.05))),
       personajes: {
         mina: { opciones: MINA, guion: { suelo: 0.18, posiciones: [{ t: 0, pos: [-5.55, -3.45] }], caras: [{ t: 0, cara: 'feliz' }] } },
         gato: { dibujo: 'gatoGordisimo', opciones: GATO, guion: { suelo: 0.6, posiciones: [{ t: 0, pos: [-5.4, -3.39] }], caras: [{ t: 0, cara: 'parpadeo' }] } },
