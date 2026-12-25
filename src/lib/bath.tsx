@@ -191,7 +191,11 @@ export const Limb: React.FC<{ pts: [number, number][]; w: number; color: string 
     </>
   );
 };
-export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; pain?: boolean; shirt?: string; shirtDark?: string; pants?: string; hair?: string; skin?: string }> = ({
+export const StandingPerson: React.FC<{
+  size?: number; disgusted?: boolean; pain?: boolean; shirt?: string; shirtDark?: string; pants?: string; hair?: string; skin?: string;
+  /** alzacuellos blanco (cura) */ collar?: boolean; /** melena */ longHair?: boolean; /** falda/vestido (color) */ skirt?: string;
+  /** barba (color) */ beard?: string; /** túnica/sotana larga (color) */ robe?: string; /** solideo (color) */ cap?: string;
+}> = ({
   size = 700,
   disgusted = false,
   pain = false,
@@ -200,6 +204,12 @@ export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; pain
   hair = "#3B2A20",
   skin = "#F2C29B",
   shirtDark: shirtDarkProp,
+  collar = false,
+  longHair = false,
+  skirt,
+  beard,
+  robe,
+  cap,
 }) => {
   const t = useSec();
   const sway = Math.sin(t * 2) * 1.2;
@@ -214,25 +224,40 @@ export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; pain
         <Limb pts={[[96, 200], [90, 258]]} w={26} color={shirtDark} />
         <Limb pts={[[90, 258], [92, 300]]} w={18} color={skin} />
         {/* piernas */}
-        <Limb pts={[[96, 330], [92, 478]]} w={34} color="#26305E" />
-        <Limb pts={[[128, 330], [134, 478]]} w={34} color={pants} />
+        <Limb pts={[[96, 330], [92, 478]]} w={34} color={skirt ? "#D9A47E" : "#26305E"} />
+        <Limb pts={[[128, 330], [134, 478]]} w={34} color={skirt ? skin : pants} />
         {/* zapatos */}
         <path d="M70 476 Q70 462 92 462 L112 462 Q126 464 126 478 L126 492 L70 492Z" fill="#1B1033" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
         <path d="M118 476 Q118 462 140 462 L160 462 Q178 466 180 480 L180 492 L118 492Z" fill="#2A2245" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
-        {/* cadera / pantalón */}
-        <path d="M72 300 L156 300 L158 342 Q115 352 70 342Z" fill={pants} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-        <rect x={70} y={298} width={88} height={14} rx={6} fill="#6B4A2E" stroke={INK} strokeWidth={5} />
+        {/* cadera / pantalón (o falda / túnica) */}
+        {robe ? (
+          <path d="M72 296 L158 296 L176 470 Q115 482 54 470Z" fill={robe} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        ) : skirt ? (
+          <path d="M74 296 L156 296 L178 404 Q115 418 52 404Z" fill={skirt} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        ) : (
+          <>
+            <path d="M72 300 L156 300 L158 342 Q115 352 70 342Z" fill={pants} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+            <rect x={70} y={298} width={88} height={14} rx={6} fill="#6B4A2E" stroke={INK} strokeWidth={5} />
+          </>
+        )}
         {/* torso (camiseta) */}
         <path d="M74 304 C70 250 70 205 84 186 Q114 166 146 186 C158 205 160 250 156 304 Q115 314 74 304Z" fill={shirt} stroke={INK} strokeWidth={8} strokeLinejoin="round" />
         <path d="M100 178 Q114 192 130 178" stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" />
         {/* cuello */}
         <rect x={104} y={140} width={22} height={42} rx={6} fill={skin} stroke={INK} strokeWidth={6} />
+        {collar && (
+          <>
+            <path d="M96 172 Q115 184 136 172 L136 186 Q115 198 96 186Z" fill={shirt} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+            <rect x={120} y={172} width={20} height={18} rx={4} fill="#fff" stroke={INK} strokeWidth={4} />
+          </>
+        )}
         {/* brazo delantero: manga + antebrazo + mano */}
         <Limb pts={[front[0], front[1]]} w={28} color={shirt} />
         <Limb pts={[front[1], front[2]]} w={19} color={skin} />
         <circle cx={front[2][0]} cy={front[2][1]} r={13} fill={skin} stroke={INK} strokeWidth={5} />
         {/* cabeza */}
         <g transform={`rotate(${disgusted ? -6 : 0} 115 140)`}>
+          {longHair && <path d="M66 66 Q34 150 62 196 Q92 206 106 170 L104 96Z" fill={hair} stroke={INK} strokeWidth={6} strokeLinejoin="round" />}
           <circle cx={114} cy={92} r={54} fill={skin} stroke={INK} strokeWidth={8} />
           {/* nariz */}
           <path d="M164 92 Q178 100 166 110" fill={skin} stroke={INK} strokeWidth={6} strokeLinecap="round" />
@@ -241,6 +266,8 @@ export const StandingPerson: React.FC<{ size?: number; disgusted?: boolean; pain
           <path d="M92 92 Q97 98 92 104" stroke={INK} strokeWidth={3} fill="none" />
           {/* pelo */}
           <path d="M60 100 Q52 52 98 38 Q142 28 166 62 Q170 74 160 72 Q134 60 112 66 Q100 70 98 86 Q86 82 78 96 Q70 104 60 100Z" fill={hair} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          {cap && <path d="M80 50 Q112 18 150 46 Q114 34 80 50Z" fill={cap} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
+          {beard && <path d="M96 106 Q100 152 134 156 Q166 150 168 112 Q150 132 128 122 Q110 116 96 106Z" fill={beard} stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
           {/* ojo, ceja y boca */}
           {disgusted ? (
             <>
