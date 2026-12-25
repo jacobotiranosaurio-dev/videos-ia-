@@ -139,6 +139,9 @@ export const PERSONAJES = {
     }),
   },
 
+  // el gato de Mina (cada talla es un dibujo distinto: así el motor lo puede "engordar")
+  gato: gatoDe(62, 'Gato'), gatoGordo: gatoDe(92, 'Gato gordo'), gatoGordisimo: gatoDe(116, 'Gato gordísimo'),
+
   // Mina de mayor (solo para historias en las que rejuvenece): con canas y arrugas, y sin canas pero con arrugas
   minaAbuela: { nombre: 'Mina (abuela)', cabeza: (c, x, y) => PERSONAJES.mina.cabeza(c, x, y, { canas: true, arrugas: true }), cuerpo: () => cuerpoMinaMayor() },
   minaArrugas: { nombre: 'Mina (sin canas)', cabeza: (c, x, y) => PERSONAJES.mina.cabeza(c, x, y, { arrugas: true }), cuerpo: () => cuerpoMinaMayor() },
@@ -187,6 +190,37 @@ export const PERSONAJES = {
     }),
   },
 };
+
+// ---------- el gato (naranja, con rayas). Tres tallas: flaco, gordo, gordísimo ----------
+function cabezaGato(cara, cx = 150, cy = 215) {
+  const C = '#f39c34', R = '#c8661a';
+  const oreja = l => `<path d="M${cx + l * 30} ${cy - 62} L${cx + l * 66} ${cy - 112} L${cx + l * 74} ${cy - 40} Z" fill="${C}" ${st()}/>
+    <path d="M${cx + l * 42} ${cy - 62} L${cx + l * 63} ${cy - 92} L${cx + l * 66} ${cy - 54} Z" fill="#f7b6c2"/>`;
+  const cabeza = `<ellipse cx="${cx}" cy="${cy}" rx="84" ry="72" fill="${C}" ${st()}/>`;
+  const rayas = `<path d="M${cx} ${cy - 72} l0 22 M${cx - 22} ${cy - 68} l4 18 M${cx + 22} ${cy - 68} l-4 18" stroke="${R}" stroke-width="7" stroke-linecap="round"/>`;
+  const hocico = `<ellipse cx="${cx}" cy="${cy + 30}" rx="36" ry="24" fill="#fde7c8"/>`;
+  const nariz = `<path d="M${cx - 10} ${cy + 16} L${cx + 10} ${cy + 16} L${cx} ${cy + 27} Z" fill="#e8738a" ${st(4)}/>`;
+  const bigotes = [-1, 1].map(l => `<path d="M${cx + l * 40} ${cy + 26} l${l * 52} -8 M${cx + l * 40} ${cy + 36} l${l * 54} 4" fill="none" ${st(4)}/>`).join('');
+  const my = cy + 30;
+  const b = {
+    feliz: `<path d="M${cx - 18} ${my} Q${cx} ${my + 26} ${cx + 18} ${my} Z" fill="#7b2430" ${st(5)}/>`,
+    sorpresa: `<ellipse cx="${cx}" cy="${my + 10}" rx="9" ry="12" fill="#7b2430" ${st(5)}/>`,
+    preocupado: `<path d="M${cx - 16} ${my + 14} q8 -8 16 0 q8 8 16 0" fill="none" ${st(5)}/>`,
+    picaro: `<path d="M${cx - 6} ${my + 4} q8 10 22 -6" fill="none" ${st(5)}/>`,
+  }[cara] || `<path d="M${cx - 16} ${my + 2} q8 10 16 0 q8 10 16 0" fill="none" ${st(5)}/>`;
+  return oreja(-1) + oreja(1) + cabeza + rayas + hocico + ojos(cx, cy, cara, 32, -8) + cejas(cx, cy, cara, 32, -34) + nariz + bigotes + b;
+}
+function cuerpoGato(ancho) {
+  const C = '#f39c34', R = '#c8661a', cy = 382, ry = 92, cx = 150, k = Math.min(ancho, 92);   // k: dónde nace la cola
+  const d = `M${cx + k - 20} ${cy + 60} C${cx + k + 50} ${cy + 50} ${cx + k + 40} ${cy - 40} ${cx + k + 10} ${cy - 70}`;
+  const cola = `<path d="${d}" fill="none" stroke="#151515" stroke-width="30" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C}" stroke-width="16" stroke-linecap="round"/>`;
+  const panza = `<ellipse cx="${cx}" cy="${cy}" rx="${ancho}" ry="${ry}" fill="${C}" ${st()}/>
+    <ellipse cx="${cx}" cy="${cy + 14}" rx="${ancho * 0.55}" ry="${ry * 0.62}" fill="#fde7c8"/>`;
+  const rayas = [-1, 1].map(l => `<path d="M${cx + l * ancho} ${cy - 20} q${-l * 20} 6 ${-l * 28} 0 M${cx + l * ancho * 0.97} ${cy + 22} q${-l * 20} 6 ${-l * 28} 0" fill="none" stroke="${R}" stroke-width="7" stroke-linecap="round"/>`).join('');
+  const patas = [-1, 1].map(l => `<ellipse cx="${cx + l * 32}" cy="${cy + ry - 6}" rx="26" ry="16" fill="${C}" ${st()}/>`).join('');
+  return cola + panza + rayas + patas;
+}
+function gatoDe(ancho, nombre) { return { nombre, idea: 'El gato de Mina', cabeza: (c) => cabezaGato(c), cuerpo: () => cuerpoGato(ancho) }; }
 
 // Mina de mayor: su mismo cuerpo amarillo con un chal lila por los hombros
 function cuerpoMinaMayor() {

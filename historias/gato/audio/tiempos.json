@@ -1,0 +1,758 @@
+[
+ {
+  "texto": "El",
+  "t": 0.08,
+  "hasta": 0.19,
+  "fuerte": false
+ },
+ {
+  "texto": "gato",
+  "t": 0.19,
+  "hasta": 0.56,
+  "fuerte": true
+ },
+ {
+  "texto": "de",
+  "t": 0.56,
+  "hasta": 0.75,
+  "fuerte": false
+ },
+ {
+  "texto": "Mina",
+  "t": 0.75,
+  "hasta": 1.13,
+  "fuerte": false
+ },
+ {
+  "texto": "sale",
+  "t": 1.13,
+  "hasta": 1.51,
+  "fuerte": false
+ },
+ {
+  "texto": "cada",
+  "t": 1.51,
+  "hasta": 1.81,
+  "fuerte": false
+ },
+ {
+  "texto": "noche",
+  "t": 1.88,
+  "hasta": 2.44,
+  "fuerte": false
+ },
+ {
+  "texto": "Y",
+  "t": 2.49,
+  "hasta": 2.52,
+  "fuerte": false
+ },
+ {
+  "texto": "cada",
+  "t": 2.52,
+  "hasta": 2.85,
+  "fuerte": false
+ },
+ {
+  "texto": "mañana",
+  "t": 2.85,
+  "hasta": 3.34,
+  "fuerte": false
+ },
+ {
+  "texto": "vuelve",
+  "t": 3.34,
+  "hasta": 3.83,
+  "fuerte": false
+ },
+ {
+  "texto": "un",
+  "t": 3.83,
+  "hasta": 3.98,
+  "fuerte": false
+ },
+ {
+  "texto": "poco",
+  "t": 3.98,
+  "hasta": 4.26,
+  "fuerte": false
+ },
+ {
+  "texto": "más",
+  "t": 4.33,
+  "hasta": 4.56,
+  "fuerte": false
+ },
+ {
+  "texto": "gordo",
+  "t": 4.56,
+  "hasta": 5.02,
+  "fuerte": true
+ },
+ {
+  "texto": "Mina",
+  "t": 5.4,
+  "hasta": 5.66,
+  "fuerte": false
+ },
+ {
+  "texto": "lo",
+  "t": 5.72,
+  "hasta": 5.9,
+  "fuerte": false
+ },
+ {
+  "texto": "puso",
+  "t": 5.9,
+  "hasta": 6.25,
+  "fuerte": false
+ },
+ {
+  "texto": "a",
+  "t": 6.27,
+  "hasta": 6.37,
+  "fuerte": false
+ },
+ {
+  "texto": "dieta",
+  "t": 6.37,
+  "hasta": 7.05,
+  "fuerte": false
+ },
+ {
+  "texto": "Nada",
+  "t": 7.05,
+  "hasta": 7.49,
+  "fuerte": false
+ },
+ {
+  "texto": "Le",
+  "t": 7.49,
+  "hasta": 7.82,
+  "fuerte": false
+ },
+ {
+  "texto": "escondió",
+  "t": 7.82,
+  "hasta": 8.32,
+  "fuerte": false
+ },
+ {
+  "texto": "la",
+  "t": 8.32,
+  "hasta": 8.45,
+  "fuerte": false
+ },
+ {
+  "texto": "comida",
+  "t": 8.45,
+  "hasta": 8.99,
+  "fuerte": false
+ },
+ {
+  "texto": "Más",
+  "t": 9,
+  "hasta": 9.31,
+  "fuerte": false
+ },
+ {
+  "texto": "gordo",
+  "t": 9.31,
+  "hasta": 10.16,
+  "fuerte": false
+ },
+ {
+  "texto": "Un",
+  "t": 10.28,
+  "hasta": 10.36,
+  "fuerte": false
+ },
+ {
+  "texto": "día",
+  "t": 10.36,
+  "hasta": 10.61,
+  "fuerte": false
+ },
+ {
+  "texto": "ya",
+  "t": 10.61,
+  "hasta": 10.77,
+  "fuerte": false
+ },
+ {
+  "texto": "no",
+  "t": 10.77,
+  "hasta": 10.93,
+  "fuerte": false
+ },
+ {
+  "texto": "cabía",
+  "t": 10.93,
+  "hasta": 11.34,
+  "fuerte": false
+ },
+ {
+  "texto": "por",
+  "t": 11.34,
+  "hasta": 11.51,
+  "fuerte": false
+ },
+ {
+  "texto": "la",
+  "t": 11.64,
+  "hasta": 11.75,
+  "fuerte": false
+ },
+ {
+  "texto": "gatera",
+  "t": 11.75,
+  "hasta": 12.28,
+  "fuerte": true
+ },
+ {
+  "texto": "Así",
+  "t": 12.28,
+  "hasta": 12.69,
+  "fuerte": false
+ },
+ {
+  "texto": "que",
+  "t": 12.69,
+  "hasta": 12.9,
+  "fuerte": false
+ },
+ {
+  "texto": "Quico",
+  "t": 12.9,
+  "hasta": 13.23,
+  "fuerte": false
+ },
+ {
+  "texto": "decidió",
+  "t": 13.23,
+  "hasta": 13.8,
+  "fuerte": false
+ },
+ {
+  "texto": "seguirlo",
+  "t": 13.8,
+  "hasta": 14.8,
+  "fuerte": false
+ },
+ {
+  "texto": "A",
+  "t": 14.8,
+  "hasta": 14.88,
+  "fuerte": false
+ },
+ {
+  "texto": "medianoche",
+  "t": 14.88,
+  "hasta": 15.79,
+  "fuerte": false
+ },
+ {
+  "texto": "el",
+  "t": 15.79,
+  "hasta": 15.94,
+  "fuerte": false
+ },
+ {
+  "texto": "gato",
+  "t": 15.94,
+  "hasta": 16.1,
+  "fuerte": false
+ },
+ {
+  "texto": "saltó",
+  "t": 16.24,
+  "hasta": 16.61,
+  "fuerte": false
+ },
+ {
+  "texto": "al",
+  "t": 16.61,
+  "hasta": 16.77,
+  "fuerte": false
+ },
+ {
+  "texto": "tejado",
+  "t": 16.77,
+  "hasta": 17.52,
+  "fuerte": false
+ },
+ {
+  "texto": "Primera",
+  "t": 17.6,
+  "hasta": 18.05,
+  "fuerte": false
+ },
+ {
+  "texto": "ventana",
+  "t": 18.05,
+  "hasta": 18.73,
+  "fuerte": false
+ },
+ {
+  "texto": "una",
+  "t": 18.73,
+  "hasta": 18.82,
+  "fuerte": false
+ },
+ {
+  "texto": "señora",
+  "t": 18.96,
+  "hasta": 19.42,
+  "fuerte": false
+ },
+ {
+  "texto": "le",
+  "t": 19.42,
+  "hasta": 19.55,
+  "fuerte": false
+ },
+ {
+  "texto": "dio",
+  "t": 19.55,
+  "hasta": 19.61,
+  "fuerte": false
+ },
+ {
+  "texto": "sardinas",
+  "t": 19.87,
+  "hasta": 20.44,
+  "fuerte": true
+ },
+ {
+  "texto": "Y",
+  "t": 20.44,
+  "hasta": 20.53,
+  "fuerte": false
+ },
+ {
+  "texto": "lo",
+  "t": 20.53,
+  "hasta": 20.72,
+  "fuerte": false
+ },
+ {
+  "texto": "llamó",
+  "t": 20.72,
+  "hasta": 21.19,
+  "fuerte": false
+ },
+ {
+  "texto": "Bigotes",
+  "t": 21.2,
+  "hasta": 22.2,
+  "fuerte": false
+ },
+ {
+  "texto": "Segunda",
+  "t": 22.28,
+  "hasta": 22.71,
+  "fuerte": false
+ },
+ {
+  "texto": "ventana",
+  "t": 22.71,
+  "hasta": 23.36,
+  "fuerte": false
+ },
+ {
+  "texto": "un",
+  "t": 23.36,
+  "hasta": 23.5,
+  "fuerte": false
+ },
+ {
+  "texto": "niño",
+  "t": 23.5,
+  "hasta": 23.78,
+  "fuerte": false
+ },
+ {
+  "texto": "le",
+  "t": 23.79,
+  "hasta": 23.93,
+  "fuerte": false
+ },
+ {
+  "texto": "dio",
+  "t": 23.93,
+  "hasta": 24.13,
+  "fuerte": false
+ },
+ {
+  "texto": "leche",
+  "t": 24.13,
+  "hasta": 24.8,
+  "fuerte": false
+ },
+ {
+  "texto": "Pelusa",
+  "t": 24.88,
+  "hasta": 25.86,
+  "fuerte": true
+ },
+ {
+  "texto": "Tercera",
+  "t": 25.86,
+  "hasta": 26.51,
+  "fuerte": false
+ },
+ {
+  "texto": "el",
+  "t": 26.51,
+  "hasta": 26.61,
+  "fuerte": false
+ },
+ {
+  "texto": "panadero",
+  "t": 26.68,
+  "hasta": 27.44,
+  "fuerte": false
+ },
+ {
+  "texto": "Un",
+  "t": 27.49,
+  "hasta": 27.58,
+  "fuerte": false
+ },
+ {
+  "texto": "cruasán",
+  "t": 27.63,
+  "hasta": 28.4,
+  "fuerte": false
+ },
+ {
+  "texto": "Comandante",
+  "t": 28.4,
+  "hasta": 29.52,
+  "fuerte": true
+ },
+ {
+  "texto": "Quico",
+  "t": 29.6,
+  "hasta": 29.86,
+  "fuerte": false
+ },
+ {
+  "texto": "contó",
+  "t": 29.92,
+  "hasta": 30.36,
+  "fuerte": false
+ },
+ {
+  "texto": "siete",
+  "t": 30.36,
+  "hasta": 30.82,
+  "fuerte": false
+ },
+ {
+  "texto": "casas",
+  "t": 30.96,
+  "hasta": 31.49,
+  "fuerte": false
+ },
+ {
+  "texto": "Siete",
+  "t": 31.5,
+  "hasta": 31.55,
+  "fuerte": false
+ },
+ {
+  "texto": "cenas",
+  "t": 32.02,
+  "hasta": 32.45,
+  "fuerte": false
+ },
+ {
+  "texto": "Y",
+  "t": 32.45,
+  "hasta": 32.54,
+  "fuerte": false
+ },
+ {
+  "texto": "siete",
+  "t": 32.54,
+  "hasta": 33.02,
+  "fuerte": false
+ },
+ {
+  "texto": "nombres",
+  "t": 33.02,
+  "hasta": 34.04,
+  "fuerte": true
+ },
+ {
+  "texto": "Al",
+  "t": 34.12,
+  "hasta": 34.2,
+  "fuerte": false
+ },
+ {
+  "texto": "amanecer",
+  "t": 34.2,
+  "hasta": 35,
+  "fuerte": false
+ },
+ {
+  "texto": "el",
+  "t": 35,
+  "hasta": 35.16,
+  "fuerte": false
+ },
+ {
+  "texto": "gato",
+  "t": 35.16,
+  "hasta": 35.35,
+  "fuerte": false
+ },
+ {
+  "texto": "volvió",
+  "t": 35.48,
+  "hasta": 35.96,
+  "fuerte": false
+ },
+ {
+  "texto": "con",
+  "t": 35.96,
+  "hasta": 36.12,
+  "fuerte": false
+ },
+ {
+  "texto": "Mina",
+  "t": 36.53,
+  "hasta": 36.56,
+  "fuerte": false
+ },
+ {
+  "texto": "y",
+  "t": 36.56,
+  "hasta": 36.64,
+  "fuerte": false
+ },
+ {
+  "texto": "se",
+  "t": 36.64,
+  "hasta": 36.8,
+  "fuerte": false
+ },
+ {
+  "texto": "durmió",
+  "t": 36.8,
+  "hasta": 37.28,
+  "fuerte": false
+ },
+ {
+  "texto": "en",
+  "t": 37.28,
+  "hasta": 37.44,
+  "fuerte": false
+ },
+ {
+  "texto": "sus",
+  "t": 37.44,
+  "hasta": 37.68,
+  "fuerte": false
+ },
+ {
+  "texto": "brazos",
+  "t": 37.68,
+  "hasta": 38.24,
+  "fuerte": false
+ },
+ {
+  "texto": "Porque",
+  "t": 38.32,
+  "hasta": 38.58,
+  "fuerte": false
+ },
+ {
+  "texto": "en",
+  "t": 38.64,
+  "hasta": 38.77,
+  "fuerte": false
+ },
+ {
+  "texto": "siete",
+  "t": 38.77,
+  "hasta": 39.11,
+  "fuerte": false
+ },
+ {
+  "texto": "casas",
+  "t": 39.11,
+  "hasta": 39.44,
+  "fuerte": false
+ },
+ {
+  "texto": "le",
+  "t": 39.44,
+  "hasta": 39.55,
+  "fuerte": false
+ },
+ {
+  "texto": "daban",
+  "t": 39.63,
+  "hasta": 39.9,
+  "fuerte": false
+ },
+ {
+  "texto": "de",
+  "t": 39.9,
+  "hasta": 40.02,
+  "fuerte": false
+ },
+ {
+  "texto": "comer",
+  "t": 40.02,
+  "hasta": 40.41,
+  "fuerte": true
+ },
+ {
+  "texto": "Pero",
+  "t": 40.73,
+  "hasta": 40.87,
+  "fuerte": false
+ },
+ {
+  "texto": "solo",
+  "t": 40.87,
+  "hasta": 41.18,
+  "fuerte": false
+ },
+ {
+  "texto": "en",
+  "t": 41.18,
+  "hasta": 41.33,
+  "fuerte": false
+ },
+ {
+  "texto": "una",
+  "t": 41.33,
+  "hasta": 41.56,
+  "fuerte": false
+ },
+ {
+  "texto": "le",
+  "t": 41.56,
+  "hasta": 41.71,
+  "fuerte": false
+ },
+ {
+  "texto": "daban",
+  "t": 41.71,
+  "hasta": 42.09,
+  "fuerte": false
+ },
+ {
+  "texto": "cariño",
+  "t": 42.09,
+  "hasta": 42.84,
+  "fuerte": true
+ },
+ {
+  "texto": "Desde",
+  "t": 42.92,
+  "hasta": 43.18,
+  "fuerte": false
+ },
+ {
+  "texto": "entonces",
+  "t": 43.24,
+  "hasta": 43.9,
+  "fuerte": false
+ },
+ {
+  "texto": "Quico",
+  "t": 43.9,
+  "hasta": 44.15,
+  "fuerte": false
+ },
+ {
+  "texto": "también",
+  "t": 44.28,
+  "hasta": 44.65,
+  "fuerte": false
+ },
+ {
+  "texto": "deja",
+  "t": 44.67,
+  "hasta": 44.87,
+  "fuerte": false
+ },
+ {
+  "texto": "un",
+  "t": 44.87,
+  "hasta": 45.01,
+  "fuerte": false
+ },
+ {
+  "texto": "plato",
+  "t": 45.24,
+  "hasta": 45.45,
+  "fuerte": false
+ },
+ {
+  "texto": "en",
+  "t": 45.45,
+  "hasta": 45.59,
+  "fuerte": false
+ },
+ {
+  "texto": "su",
+  "t": 45.59,
+  "hasta": 45.73,
+  "fuerte": false
+ },
+ {
+  "texto": "ventana",
+  "t": 45.73,
+  "hasta": 46.43,
+  "fuerte": false
+ },
+ {
+  "texto": "Y",
+  "t": 46.43,
+  "hasta": 46.5,
+  "fuerte": false
+ },
+ {
+  "texto": "el",
+  "t": 46.5,
+  "hasta": 46.65,
+  "fuerte": false
+ },
+ {
+  "texto": "gato",
+  "t": 46.65,
+  "hasta": 46.83,
+  "fuerte": false
+ },
+ {
+  "texto": "ya",
+  "t": 46.97,
+  "hasta": 47.1,
+  "fuerte": false
+ },
+ {
+  "texto": "tiene",
+  "t": 47.1,
+  "hasta": 47.48,
+  "fuerte": false
+ },
+ {
+  "texto": "ocho",
+  "t": 47.48,
+  "hasta": 47.78,
+  "fuerte": true
+ },
+ {
+  "texto": "nombres",
+  "t": 47.78,
+  "hasta": 48.6,
+  "fuerte": false
+ }
+]

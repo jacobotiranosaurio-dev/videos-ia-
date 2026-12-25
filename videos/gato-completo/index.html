@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Composición de HyperFrames: dibuja el mundo 3D del motor en cada fotograma.
+     Cambia data-duration (segundos) y data-width/height (1080x1920 final, 540x960 borrador). -->
+<html><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script type="importmap">{"imports":{"three":"./lib/three/three.module.js","three/addons/":"./lib/three/addons/"}}</script>
+<style>html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+#mundo,#letras-lienzo{position:absolute;inset:0;width:100%;height:100%}</style></head>
+<body>
+<div id="root" data-no-timeline data-composition-id="main" data-start="0" data-duration="49.1" data-width="1080" data-height="1920">
+  <canvas id="mundo"></canvas>
+  <canvas id="letras-lienzo"></canvas>
+  <!--EXTRA-->
+</div>
+<script type="module">
+import { crearMundo } from './lib/motor/mundo.js';
+import escena from './escena.js';
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+const raiz = document.getElementById('root');
+const ancho = +raiz.dataset.width, alto = +raiz.dataset.height;
+let mundo = null;
+const listo = crearMundo(document.getElementById('mundo'), escena, { ancho, alto, lienzoLetras: document.getElementById('letras-lienzo') }).then(m => {
+  mundo = m; window.__dibujar = t => m.dibujar(t); window.__mundo = m;
+  for (const a of m.revisar()) console.warn('aviso cámara:', a);
+  m.dibujar(0); window.__mundoListo = true;
+}).catch(e => { console.error('error del motor:', e.stack); window.__error = String(e.stack); throw e; });
+window.__hf.buildReady.mundo = listo;
+window.addEventListener('hf-seek', e => {
+  const t = e.detail.time;
+  if (mundo) mundo.dibujar(t); else e.detail.waitUntil(listo.then(() => mundo.dibujar(t)));
+});
+</script></body></html>
