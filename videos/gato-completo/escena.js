@@ -59,7 +59,10 @@ function sonido() {
   };
 }
 
-export default {
+// Planos menos apretados: los planos cercanos se abren un 40 % y la cámara se acerca menos en las pausas
+const abrir = plan => plan.map(p => ({ ...p, ...(p.llena && p.llena < 1.3 ? { llena: +Math.max(p.llena * 1.4, 0.85).toFixed(2) } : {}), acercar: Math.min(p.acercar ?? 0.12, 0.15) }));
+
+const escena = {
   duracion: +(fin + 0.5).toFixed(2),
   temblor: 1.8,
   letras,
@@ -140,7 +143,7 @@ export default {
         { t: c2, mira: 'quico', llena: 1.3, ang: 35, fov: 40, acercar: 0.3 },
         { t: T('casas', 30) - 0.1, mira: [-3.85, 1.55, -1.6], ang: 90, llena: 1.25, fov: 42, llegar: 0.4, acercar: 0.2 },
         { t: T('cenas') - 0.08, mira: [-3.85, 1.55, -1.25], ang: 80, llena: 0.85, fov: 40, llegar: 0.3, acercar: 0.2 },
-        { t: T('nombres', 32) - 0.08, mira: SITIOS_NOTAS[2], ang: 90, llena: 0.42, fov: 40, llegar: 0.3, acercar: 0.25 },   // COMANDANTE
+        { t: T('nombres', 32) - 0.08, mira: [SITIOS_NOTAS[2][0], SITIOS_NOTAS[2][1] - 0.2, SITIOS_NOTAS[2][2]], ang: 90, llena: 0.42, fov: 40, llegar: 0.3, acercar: 0.25 },   // COMANDANTE
       ],
       luz: [{ t: 0, ambiente: 'calma' }],
     },
@@ -197,3 +200,5 @@ export default {
     },
   ],
 };
+escena.tramos.forEach(tr => { tr.camara = abrir(tr.camara); });
+export default escena;
