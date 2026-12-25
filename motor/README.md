@@ -33,3 +33,21 @@ Ejemplo de escena: `videos/prueba-motor/escena.js`.
 - Biblioteca en `sonidos/` (música, efectos Kenney CC0 y efectos propios). Créditos y texto para la descripción: `sonidos/CREDITOS.md`.
 - En la escena, `sonido: { voz, musica, ambientes, efectos, viajes }` (ver la cabecera de `motor/mezclar.mjs`). Los "fiu" de los viajes de cámara se ponen solos.
 - `node motor/video.mjs videos/X borrador` ya mezcla el sonido al final. Para cambiar solo el sonido: `node motor/mezclar.mjs videos/X borrador` (segundos).
+
+## Planos abiertos (por defecto)
+
+La cámara abre sola los planos cercanos: cualquier parada con `llena` menor de 1,3 se abre un 40 %
+(nunca menos de 0,85 m) y el `acercar` de las pausas se limita al 15 %. Así lo que se enseña no llena
+toda la pantalla. Si un video necesita la cámara exactamente como dice su plan, pon en la escena
+`planosAbiertos: false`.
+
+## Personajes que cambian
+
+En el guion de un personaje:
+- `dibujos: [{ t, dibujo: 'minaAbuela' }]` cambia de dibujo (con un rebote), p. ej. para rejuvenecer o engordar.
+- `tamanos: [{ t, tam: 0.55, llegar: 0.5 }]` cambia de tamaño (1 = normal), de golpe o poco a poco.
+
+## Letras que evitan objetos
+
+Si los `extras` de un tramo devuelven `animar(t)`, se le puede poner `animar.evitar = t => [{ punto: [x, y, z], alto: 1 }]`
+y las letras grandes tampoco taparán esos puntos (bocadillos, carteles…).

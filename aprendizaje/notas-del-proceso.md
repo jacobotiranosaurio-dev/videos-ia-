@@ -51,3 +51,21 @@ Qué se corrigió y por qué:
 - Colores algo más suaves (saturación 0,68 frente a ~0,5 de los virales) y un desván menos naranja.
 - Escuchar con cascos el volumen de los efectos y decirme si alguno molesta.
 - Historias 2 (bombilla) y 3 (isla) de `historias/ronda-1.md`.
+
+## Videos 2, 3 y 4 (bombilla, reloj, gato) — lo que el dueño del canal pidió
+
+- **Historias que se entiendan solas.** En el reloj no le gustó que la historia dependiera de otro video
+  ("ahora el ladrón del pueblo es él"). Regla: cada video se entiende sin haber visto los demás.
+- **Le gustó la idea, no el desarrollo.** Del primer guion del reloj se quedó solo con la idea
+  (el reloj va hacia atrás y Mina rejuvenece) y pidió otra historia. Por qué: el desarrollo era lento y tierno;
+  la versión buena tiene misterio (la lupa, la huella) y un remate gracioso ("por tercera vez").
+- **Planos menos apretados.** En el gato dijo que a veces la cámara se acerca tanto que lo que se enseña
+  (el tablero, la cara de Quico…) llena la pantalla y no se aprecia. Por qué: en el móvil hace falta ver
+  la cosa entera y un poco de lo que la rodea para entenderla en un segundo.
+  Arreglo, ya en el motor (motor/camara.js, "abiertos"): los planos cercanos se abren un 40 %
+  (nunca menos de 0,85 m de alto) y en las pausas la cámara se acerca como mucho un 15 %.
+  Los videos anteriores llevan planosAbiertos: false para quedarse como se publicaron.
+- **Publicar:** quiere que se suban directamente cuando dice "ok", a la hora que diga o a la mejor hora
+  según Metricool (16:00 los martes y los domingos).
+- Cosas nuevas del motor en estos videos: un personaje puede cambiar de dibujo y de tamaño a mitad de escena
+  (Mina rejuvenece, el gato engorda) y las letras grandes evitan también los bocadillos (extras: animar.evitar).

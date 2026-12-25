@@ -45,6 +45,7 @@ function sonido() {
 export default {
   duracion: +(fin + 0.4).toFixed(2),
   temblor: 1.8,
+  planosAbiertos: false,   // este video se hizo antes: se queda como se publicó
   letras,
   sonido: sonido(),
   tramos: [

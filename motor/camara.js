@@ -14,9 +14,13 @@ import * as THREE from 'three';
 import { clamp, lerp, lerp3, curvas, ondas, dist3 } from './util.js';
 
 export class Camara {
-  constructor(lugar, plan, { ancho = 1080, alto = 1920, temblor = 1 } = {}) {
+  // abiertos = true (por defecto): los planos cercanos se abren un 40 % (nunca menos de 0,85 m de alto)
+  // y en las pausas la cámara se acerca como mucho un 15 %. Así lo que se enseña no llena tanto la pantalla
+  // y se aprecia mejor (lo pidió el dueño del canal). Con abiertos = false, la cámara hace justo lo que dice el plan.
+  constructor(lugar, plan, { ancho = 1080, alto = 1920, temblor = 1, abiertos = true } = {}) {
     this.lugar = lugar;
-    this.plan = [...plan].sort((a, b) => a.t - b.t);
+    const abrir = p => ({ ...p, ...(p.llena && p.llena < 1.3 ? { llena: +Math.max(p.llena * 1.4, 0.85).toFixed(2) } : {}), acercar: Math.min(p.acercar ?? 0.12, 0.15) });
+    this.plan = [...plan].map(p => (abiertos ? abrir(p) : p)).sort((a, b) => a.t - b.t);
     this.temblor = temblor;
     this.cam = new THREE.PerspectiveCamera(50, ancho / alto, 0.03, 200);
     this.rayo = new THREE.Raycaster();

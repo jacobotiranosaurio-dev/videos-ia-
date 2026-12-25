@@ -29,12 +29,12 @@ const Acabado = {
       c.rgb *= 1.0 - v * vineta; c.rgb += (h(vUv * 1000.0) - 0.5) * grano; gl_FragColor = c; }`,
 };
 
-async function crearTramo(renderer, def, { ancho, alto, temblor }) {
+async function crearTramo(renderer, def, { ancho, alto, temblor, abiertos }) {
   const s = new THREE.Scene();
   const lugar = def.lugar.crear(s);
   s.background = new THREE.Color(lugar.fondo); s.fog = lugar.niebla;
   const animarExtras = def.extras?.(s, lugar);              // objetos propios de esta historia (puede devolver animar(t))
-  const camara = new Camara(lugar, def.camara, { ancho, alto, temblor });
+  const camara = new Camara(lugar, def.camara, { ancho, alto, temblor, abiertos });
   const personajes = {};
   for (const [nombre, p] of Object.entries(def.personajes || {})) {
     const pj = await Personaje.crear(p.dibujo || nombre, p.guion, p.opciones);
@@ -54,7 +54,7 @@ export async function crearMundo(lienzo, escena, { ancho = 1080, alto = 1920, li
 
   const defs = escena.tramos || [{ desde: 0, lugar: escena.lugar, personajes: escena.personajes, camara: escena.camara, luz: escena.luz, extras: escena.extras }];
   const tramos = [];
-  for (const d of defs) tramos.push(await crearTramo(renderer, d, { ancho, alto, temblor: escena.temblor ?? 1 }));
+  for (const d of defs) tramos.push(await crearTramo(renderer, d, { ancho, alto, temblor: escena.temblor ?? 1, abiertos: escena.planosAbiertos ?? true }));
   tramos.sort((a, b) => a.desde - b.desde);
 
   const composer = new EffectComposer(renderer);

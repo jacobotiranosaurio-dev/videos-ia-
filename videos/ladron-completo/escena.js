@@ -64,6 +64,7 @@ function sonido() {
 export default {
   duracion: 54.8,
   temblor: 1.8,
+  planosAbiertos: false,   // este video se hizo antes: se queda como se publicó
   letras,
   sonido: sonido(),   // voz + música + efectos (se mezclan con motor/mezclar.mjs)
   tramos: [

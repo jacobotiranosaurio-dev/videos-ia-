@@ -59,9 +59,7 @@ function sonido() {
   };
 }
 
-// Planos menos apretados: los planos cercanos se abren un 40 % y la cámara se acerca menos en las pausas
-const abrir = plan => plan.map(p => ({ ...p, ...(p.llena && p.llena < 1.3 ? { llena: +Math.max(p.llena * 1.4, 0.85).toFixed(2) } : {}), acercar: Math.min(p.acercar ?? 0.12, 0.15) }));
-
+// Los planos cercanos se abren solos: lo hace el motor (ver motor/camara.js, "abiertos")
 const escena = {
   duracion: +(fin + 0.5).toFixed(2),
   temblor: 1.8,
@@ -200,5 +198,4 @@ const escena = {
     },
   ],
 };
-escena.tramos.forEach(tr => { tr.camara = abrir(tr.camara); });
 export default escena;

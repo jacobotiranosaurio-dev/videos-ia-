@@ -59,6 +59,7 @@ const reloj = (s, lugar) => relojAtras(s, lugar, { anos: T('años', 29) - 0.05, 
 export default {
   duracion: +(fin + 0.5).toFixed(2),
   temblor: 1.8,
+  planosAbiertos: false,   // este video se hizo antes: se queda como se publicó
   letras,
   sonido: sonido(),
   tramos: [
