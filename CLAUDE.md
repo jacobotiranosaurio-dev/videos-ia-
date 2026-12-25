@@ -42,4 +42,5 @@ Canal de YouTube Shorts "Ojo al Dato" (Metricool, marca 8232328, zona Europe/Mad
 - Vídeo 09: efectos realistas (cisterna) MUY bajos (~0,10–0,14); música un pelín más baja; personajes de cuerpo entero y bien dibujados (nada que asome bajo la ropa).
 - Vídeo 10: los subtítulos no pueden tapar personajes (bajar personajes/planetas); quitar carteles que duran muy poco (ej. "una bola gigante de gas"); si una palabra suena rara (ej. "spoiler"), el usuario genera SOLO esa palabra en ElevenLabs (~8 créditos) y yo la empalmo: igualar volumen, fundidos de 12 ms y re-transcribir con Scribe.
 - Al escribir guiones, poner palabras extranjeras como se pronuncian en español (ej. "espóiler") para que Dan no las diga raro.
+- Vídeo 15: los carteles NO repiten la frase de la voz (eso ya lo ponen los subtítulos): carteles cortos tipo título (2–3 palabras, p. ej. "🥇 LA PRIMERA", "⚠️ CAOS DE MULTAS") o un dato extra que no se diga.
 - Si el audio del usuario no trae CTA, añadir una tarjeta final corta sin voz con la pregunta + suscribirse (y avisarle).

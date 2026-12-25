@@ -19,6 +19,8 @@ Texto final: ver `voz.txt`. Audios originales en `dan/` (a1 = principal, a2 = fr
 | Nuevo formato | Coche nuevo "???? ???"; opciones 0000 BBBB / 00000 BBB; gana la letra; 1.600 MILLONES | 🆕 LOS NUEVOS: OTRO FORMATO → 🤔 ¿UNA LETRA O UN NÚMERO MÁS? → ✅ CON UNA LETRA MÁS… |
 | Cierre | 0000 BBB tachada → 0000 BBBB ✍️; amigo de cuerpo entero + coche + suscribirse | ✍️ SE ACABA LA FORMA DE ESCRIBIRLAS → 📤 ¡MÁNDASELO A TU AMIGO! |
 
+Carteles acortados a petición del usuario (títulos de 2–3 palabras, sin repetir la locución): LA ÚLTIMA → CUENTA ATRÁS · POR TURNOS · LA PRIMERA · SOLO 20 LETRAS · 20×20×20×10.000 · ¿INFINITAS? → VAMOS POR AQUÍ · CADUCIDAD · ¿RESET? → CAOS DE MULTAS · LA TUYA, A SALVO · FORMATO NUEVO → ¿LETRA O NÚMERO? → GANA LA LETRA · NUEVA FORMA → COMPÁRTELO.
+
 ## Fuentes
 - Motor16: https://www.motor16.com/mercado/matriculas-espanolas-se-agotan/ · https://www.motor16.com/matriculas-espana/
 - Autonoción: https://www.autonocion.com/matricula-9999-zzz-pasara/

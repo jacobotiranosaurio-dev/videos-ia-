@@ -167,8 +167,8 @@ const Hook: React.FC = () => {
         {at(540, 1020, <Plate text={text} w={900} glow={t >= land ? "rgba(255,210,63,0.8)" : undefined} />, `scale(${t < land ? 1 : 0.9 + 0.1 * hit}) rotate(${t < land ? Math.sin(t * 20) * 0.6 : -2}deg)`)}
         {at(540, 1560, <Car w={620} color="#2F6BFF" plate={text} />)}
         {clock && at(900, 1250, <div style={{ fontSize: 130, transform: `rotate(${Math.sin(t * 6) * 12}deg)` }}>⏳</div>, `scale(${pop(t, r("porque") - 0.3)})`)}
-        <Tag at={0} x={540} y={680} bg={clock ? "#fff" : C.yellow} size={50} rotate={-3}>
-          {clock ? "⏳ ESE DÍA LLEGARÁ… Y PRONTO" : "🚗 ¿Y CUANDO SALGA LA 9999 ZZZ?"}
+        <Tag at={0} x={540} y={680} bg={clock ? "#fff" : C.yellow} size={56} rotate={-3}>
+          {clock ? "⏳ CUENTA ATRÁS" : "🚗 LA ÚLTIMA"}
         </Tag>
       </Camera>
     </AbsoluteFill>
@@ -198,7 +198,7 @@ const Cola: React.FC = () => {
     <AbsoluteFill>
       <Night road={false} tint="#140A2A" />
       <Camera dur={4.4} zoom={[1, 1.07]} punchAt={times}>
-        <Tag at={0.1} x={540} y={680} bg={C.yellow} size={46} rotate={-2}>🎟️ COMO EL TURNO DE LA CARNICERÍA</Tag>
+        <Tag at={0.1} x={540} y={680} bg={C.yellow} size={56} rotate={-2}>🎟️ POR TURNOS</Tag>
         {at(270, 1290, <Ticket n={47 + n} />, `rotate(${Math.sin(t * 2) * 1.5}deg)`)}
         {[0, 1, 2].map((i) =>
           t > times[i] ? (
@@ -220,7 +220,7 @@ const Primera: React.FC = () => {
     <AbsoluteFill>
       <Night />
       <Camera dur={4.2} zoom={[1, 1.08]} punchAt={[0.1, p0, r("2000")]}>
-        <Tag at={0.1} x={540} y={680} bg={C.yellow} size={50} rotate={-3}>🥇 LA PRIMERA: AÑO 2000</Tag>
+        <Tag at={0.1} x={540} y={680} bg={C.yellow} size={56} rotate={-3}>🥇 LA PRIMERA</Tag>
         {t > p0 && at(540, 1000, <Plate text="0000 BBB" w={880} glow="rgba(127,211,255,0.8)" />, `scale(${pop(t, p0)}) rotate(-2deg)`)}
         {at(540, 1560, <Car w={600} color="#B8BCC8" plate={t > p0 ? "0000 BBB" : ""} />)}
         {at(880, 1250, <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 70, color: C.ink, background: "#fff", border: `7px solid ${C.ink}`, borderRadius: 20, padding: "4px 22px", boxShadow: `0 8px 0 ${C.ink}` }}>📅 2000</div>, `scale(${pop(t, 0.4)}) rotate(5deg)`)}
@@ -249,7 +249,7 @@ const Letras: React.FC = () => {
     <AbsoluteFill>
       <Night road={false} />
       <Camera dur={5.9} zoom={[1, 1.06]} punchAt={[0.1, tv, r("palabrotas"), tn, tq, r("confunden")]}>
-        <Tag at={0.1} x={540} y={680} bg="#fff" size={50} rotate={-2}>🚫 SIN VOCALES, NI Ñ, NI Q</Tag>
+        <Tag at={0.1} x={540} y={680} bg="#fff" size={56} rotate={-2}>🔠 SOLO 20 LETRAS</Tag>
         {!pairs ? (
           <>
             {ALL.map((ch, i) => {
@@ -333,8 +333,8 @@ const Mitad: React.FC = () => {
     <AbsoluteFill>
       <Night road={false} />
       <Camera dur={6.6} zoom={[1, 1.06]} punchAt={[0.1, r("infinitas"), r("mitad"), r("26")]}>
-        <Tag at={0.1} x={540} y={680} bg={half ? C.yellow : "#fff"} size={50} rotate={-3}>
-          {half ? "🔠 ¡YA VAMOS POR LA N!" : "♾️ PARECEN INFINITAS…"}
+        <Tag at={0.1} x={540} y={680} bg={half ? C.yellow : "#fff"} size={56} rotate={-3}>
+          {half ? "📍 VAMOS POR AQUÍ" : "♾️ ¿INFINITAS?"}
         </Tag>
         {t < r("pero") && at(540, 1250, <Big size={300} color="#fff" stroke={16}>∞</Big>, `scale(${pop(t, 0.2)}) rotate(${Math.sin(t * 3) * 6}deg)`)}
         {t >= r("pero") &&
@@ -367,7 +367,7 @@ const Ritmo: React.FC = () => {
     <AbsoluteFill>
       <Night speed={2.4} />
       <Camera dur={4.2} zoom={[1, 1.08]} punchAt={[0.1, y50, r("2060")]}>
-        <Tag at={0.1} x={540} y={680} bg="#fff" size={48} rotate={-2}>📅 A ESTE RITMO, SE ACABAN…</Tag>
+        <Tag at={0.1} x={540} y={680} bg="#fff" size={56} rotate={-2}>📅 CADUCIDAD</Tag>
         {/* barrera final con la 9999 ZZZ, se acerca */}
         {at(540, 1180 + barrier * 40, (
           <div style={{ textAlign: "center" }}>
@@ -396,8 +396,8 @@ const Empezar: React.FC = () => {
     <AbsoluteFill>
       <Night road={false} tint="#1A0A20" />
       <Camera dur={7.4} zoom={[1, 1.07]} punchAt={[0.1, r("volver"), no, r("misma"), r("multa"), r("otro")]}>
-        <Tag at={0.1} x={540} y={680} bg={two ? C.yellow : "#fff"} size={two ? 44 : 50} rotate={-2}>
-          {two ? "👯 DOS COCHES, LA MISMA MATRÍCULA" : "🔁 ¿VOLVER A EMPEZAR?"}
+        <Tag at={0.1} x={540} y={680} bg={two ? C.yellow : "#fff"} size={56} rotate={-2}>
+          {two ? "⚠️ CAOS DE MULTAS" : "🔁 ¿RESET?"}
         </Tag>
         {!two ? (
           <>
@@ -435,7 +435,7 @@ const Tranquilo: React.FC = () => {
     <AbsoluteFill>
       <Night />
       <Camera dur={5} zoom={[1.02, 1.1]} punchAt={[0.1, r("cambia"), r("quedan")]}>
-        <Tag at={0.1} x={540} y={680} bg={C.mint} size={50} rotate={-3}>😌 TU MATRÍCULA NO CAMBIA</Tag>
+        <Tag at={0.1} x={540} y={680} bg={C.mint} size={56} rotate={-3}>🔒 LA TUYA, A SALVO</Tag>
         {at(540, 1000, <Plate text="4821 KLM" w={820} glow={ok ? "rgba(61,220,151,0.8)" : undefined} />, `scale(${pop(t, 0.2)}) rotate(-2deg)`)}
         {ok && at(900, 900, <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 130, color: C.mint, WebkitTextStroke: `10px ${C.ink}`, paintOrder: "stroke fill" }}>✓</div>, `scale(${pop(t, r("cambia") - 0.3)})`)}
         {at(540, 1560, <Car w={620} color="#E63946" plate="4821 KLM" />)}
@@ -453,12 +453,12 @@ const Formato: React.FC = () => {
   const pick = t > r("letra", 2) - 0.3;
   const c0 = r("1.600") - 0.3;
   const v = interpolate(t, [c0, c0 + 0.9], [80, 1600], clamp);
-  const label = pick ? "✅ CON UNA LETRA MÁS…" : opts ? "🤔 ¿UNA LETRA O UN NÚMERO MÁS?" : "🆕 LOS NUEVOS: OTRO FORMATO";
+  const label = pick ? "🏆 GANA LA LETRA" : opts ? "🤔 ¿LETRA O NÚMERO?" : "🆕 FORMATO NUEVO";
   return (
     <AbsoluteFill>
       <Night road={!opts} />
       <Camera dur={9} zoom={[1, 1.06]} punchAt={[0.1, r("suena"), r("letra", 1), r("número", 2), r("letra", 2), r("1.600")]}>
-        <Tag at={0.1} x={540} y={680} bg={pick ? C.mint : C.yellow} size={label.length > 26 ? 42 : 48} rotate={-2}>{label}</Tag>
+        <Tag at={0.1} x={540} y={680} bg={pick ? C.mint : C.yellow} size={56} rotate={-2}>{label}</Tag>
         {!opts ? (
           <>
             {at(540, 1000, <Plate text="???? ???" w={800} glow="rgba(255,210,63,0.7)" />, `scale(${pop(t, 0.2)}) rotate(${Math.sin(t * 4) * 2}deg)`)}
@@ -503,8 +503,8 @@ const Cierre: React.FC = () => {
     <AbsoluteFill>
       <Night />
       <Camera dur={8} zoom={[1, 1.06]} punchAt={[0.1, r("acaban", 2), r("forma"), r("mándaselo"), r("coches", 4)]}>
-        <Tag at={0.1} x={540} y={680} bg={share ? C.yellow : "#fff"} size={share ? 50 : 42} rotate={-2}>
-          {share ? "📤 ¡MÁNDASELO A TU AMIGO!" : "✍️ SE ACABA LA FORMA DE ESCRIBIRLAS"}
+        <Tag at={0.1} x={540} y={680} bg={share ? C.yellow : "#fff"} size={56} rotate={-2}>
+          {share ? "📤 COMPÁRTELO" : "✍️ NUEVA FORMA"}
         </Tag>
         {!share ? (
           <>
