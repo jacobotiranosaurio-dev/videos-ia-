@@ -103,7 +103,9 @@ export const PERSONAJES = {
     idea: 'La lista que siempre hace la pregunta rara',
     unico: 'Solo ella: un rizo que cambia de forma (?, !, corazón)',
     fondo: '#fdf0d5',
-    cabeza(cara, cx = 150, cy = 140) {
+    // op.canas = pelo blanco; op.arrugas = arrugas de abuela (para historias en las que Mina es mayor)
+    cabeza(cara, cx = 150, cy = 140, op = {}) {
+      const P = op.canas ? '#d9d6e0' : '#2b1d3a';   // color del pelo
       const t = cy - 86; // punto donde nace el rizo
       const rizos = {
         normal: `M${cx} ${t} C${cx - 6} ${t - 40} ${cx + 36} ${t - 48} ${cx + 28} ${t - 22} C${cx + 22} ${t - 8} ${cx + 6} ${t - 18} ${cx + 14} ${t - 28}`,
@@ -115,13 +117,18 @@ export const PERSONAJES = {
       };
       const r = rizos[cara] || rizos.normal;
       const rizo = `<path d="${r}" fill="none" stroke="${L}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="${r}" fill="none" stroke="#2b1d3a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-        ${cara === 'sorpresa' ? `<circle cx="${cx}" cy="${t - 72}" r="8" fill="#2b1d3a" ${st(5)}/>` : ''}`;
-      const peloAtras = `<path d="M${cx - 90} ${cy + 60} Q${cx - 100} ${cy - 92} ${cx} ${cy - 92} Q${cx + 100} ${cy - 92} ${cx + 90} ${cy + 60} Z" fill="#2b1d3a" ${st()}/>`;
+        <path d="${r}" fill="none" stroke="${P}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+        ${cara === 'sorpresa' ? `<circle cx="${cx}" cy="${t - 72}" r="8" fill="${P}" ${st(5)}/>` : ''}`;
+      const peloAtras = `<path d="M${cx - 90} ${cy + 60} Q${cx - 100} ${cy - 92} ${cx} ${cy - 92} Q${cx + 100} ${cy - 92} ${cx + 90} ${cy + 60} Z" fill="${P}" ${st()}/>`;
       const cabeza = `<circle cx="${cx}" cy="${cy}" r="80" fill="#c98f65" ${st()}/>`;
-      const flequillo = `<path d="M${cx - 80} ${cy - 6} C${cx - 76} ${cy - 92} ${cx + 76} ${cy - 92} ${cx + 80} ${cy - 6} C${cx + 50} ${cy - 40} ${cx + 10} ${cy - 30} ${cx} ${cy - 46} C${cx - 14} ${cy - 30} ${cx - 50} ${cy - 40} ${cx - 80} ${cy - 6} Z" fill="#2b1d3a" ${st()}/>`;
+      const flequillo = `<path d="M${cx - 80} ${cy - 6} C${cx - 76} ${cy - 92} ${cx + 76} ${cy - 92} ${cx + 80} ${cy - 6} C${cx + 50} ${cy - 40} ${cx + 10} ${cy - 30} ${cx} ${cy - 46} C${cx - 14} ${cy - 30} ${cx - 50} ${cy - 40} ${cx - 80} ${cy - 6} Z" fill="${P}" ${st()}/>`;
       const mejillas = cara === 'feliz' ? `<ellipse cx="${cx - 48}" cy="${cy + 30}" rx="12" ry="7" fill="#e36d6d" opacity="0.7"/><ellipse cx="${cx + 48}" cy="${cy + 30}" rx="12" ry="7" fill="#e36d6d" opacity="0.7"/>` : '';
-      return rizo + peloAtras + cabeza + flequillo + mejillas + ojos(cx, cy, cara, 28, 10) + cejas(cx, cy, cara, 28, -14)
+      const arrugas = !op.arrugas ? '' : [-1, 1].map(l => `
+        <path d="M${cx + l * 58} ${cy + 2} l${l * 12} -6 M${cx + l * 60} ${cy + 12} l${l * 13} 0 M${cx + l * 58} ${cy + 22} l${l * 12} 6" fill="none" ${st(4)}/>
+        <path d="M${cx + l * 40} ${cy + 24} q${l * -8} 6 ${l * -16} 2" fill="none" ${st(4)}/>
+        <path d="M${cx + l * 26} ${cy + 34} q${l * 10} 14 ${l * 4} 28" fill="none" ${st(4)}/>`).join('')
+        + `<path d="M${cx - 22} ${cy - 22} q22 -6 44 0" fill="none" ${st(4)}/>`;
+      return rizo + peloAtras + cabeza + flequillo + mejillas + arrugas + ojos(cx, cy, cara, 28, 10) + cejas(cx, cy, cara, 28, -14)
         + boca(cx, cy, cara, 46) + (cara === 'preocupado' ? gota(cx + 62, cy - 20) : '');
     },
     cuerpo: () => cuerpo({
@@ -131,6 +138,10 @@ export const PERSONAJES = {
         <path d="M100 236 Q150 262 200 236" fill="none" ${st(5)}/>`,
     }),
   },
+
+  // Mina de mayor (solo para historias en las que rejuvenece): con canas y arrugas, y sin canas pero con arrugas
+  minaAbuela: { nombre: 'Mina (abuela)', cabeza: (c, x, y) => PERSONAJES.mina.cabeza(c, x, y, { canas: true, arrugas: true }), cuerpo: () => cuerpoMinaMayor() },
+  minaArrugas: { nombre: 'Mina (sin canas)', cabeza: (c, x, y) => PERSONAJES.mina.cabeza(c, x, y, { arrugas: true }), cuerpo: () => cuerpoMinaMayor() },
 
   tacho: {
     nombre: 'Don Tacho',
@@ -176,6 +187,12 @@ export const PERSONAJES = {
     }),
   },
 };
+
+// Mina de mayor: su mismo cuerpo amarillo con un chal lila por los hombros
+function cuerpoMinaMayor() {
+  return PERSONAJES.mina.cuerpo() + `<path d="M96 240 Q150 300 204 240 L196 286 Q150 318 104 286 Z" fill="#9b7fc4" ${st(5)}/>
+    <path d="M118 286 l-6 26 M150 304 l0 26 M182 286 l6 26" ${st(4)}/>`;
+}
 
 // Personaje entero (cuerpo + cabeza) en un <g>, dentro de una caja de 300 x 520.
 export function personajeSVG(id, cara = 'normal') {

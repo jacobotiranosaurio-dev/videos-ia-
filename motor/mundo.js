@@ -79,7 +79,7 @@ export async function crearMundo(lienzo, escena, { ancho = 1080, alto = 1920, li
     composer.render();
     if (letras) {
       // las letras evitan las caras que se ven en pantalla
-      const caras = Object.values(tr.personajes).map(p => enPantalla(tr, p.cabeza(t), p.alto)).filter(c => c.delante);
+      const caras = Object.values(tr.personajes).map(p => enPantalla(tr, p.cabeza(t), p.alto * (p.tamano?.(t) ?? 1))).filter(c => c.delante);
       letras.dibujar(t, caras);
     }
   }
