@@ -138,11 +138,11 @@ const SeCongela: React.FC<{ dur: number }> = ({ dur }) => {
   const { E } = useVoz();
   const encuadre = (g: number): EncuadreCuadro => {
     const t = suave(g, 0, dur, lineal);
-    return { x: 0.5, y: 0.56, zoom: 1.25 + t * 0.25 };
+    return { x: 0.5, y: 0.56, zoom: 1.25 + t * 0.12 };
   };
   const pro = useProyeccion(encuadre, 0.7);
   const titulo = pro(0.5, 0.33, 0.1);
-  const rana = pro(0.5, 0.89, 0.8);
+  const rana = pro(0.5, 0.88, 0.78);
   const kR = escalaDe(rana, 0.12, 160);
   const cong = E("congela") - 4;
   const hielo = suave(f, cong, cong + 14, Easing.inOut(Easing.cubic));
@@ -243,15 +243,15 @@ const Meses: React.FC<{ dur: number }> = ({ dur }) => {
   const { E } = useVoz();
   const encuadre = (g: number): EncuadreCuadro => {
     const t = suave(g, 0, dur, lineal);
-    return { x: 0.5, y: 0.56, zoom: 1.25 + t * 0.2 };
+    return { x: 0.5, y: 0.56, zoom: 1.25 + t * 0.12 };
   };
   const pro = useProyeccion(encuadre, 0.7);
-  const rana = pro(0.44, 0.89, 0.8);
+  const rana = pro(0.44, 0.88, 0.78);
   const kR = escalaDe(rana, 0.11, 160);
   const mes = Math.max(1, Math.round(interpolate(f, [E("Aguanta"), E("meses")], [1, 7], { extrapolateLeft: "clamp", extrapolateRight: "clamp" })));
   const rotulo = pro(0.5, 0.36, 0.2);
   const kT = rebote(f, E("dieciocho") - 2, 10);
-  const term = pro(0.68, 0.89, 0.8);
+  const term = pro(0.68, 0.88, 0.78);
   const rT = pro(0.5, 0.43, 0.3);
   return (
     <>
