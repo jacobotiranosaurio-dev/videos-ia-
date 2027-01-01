@@ -76,7 +76,7 @@
 | 25 dic 15:50 | Quico y Mina: el reloj que va hacia atrás (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/1ODjUy_kHg0) | canal: 1.196 views ese día (Navidad) | tercer episodio de la serie de Quico |
 | 26 dic 15:50 | ¿Por qué los curas no pueden tener mujer? (creado fuera de esta sesión) | ya no aparece en Metricool | — | retirado o movido por el usuario |
 | 26 dic 17:25 | Rana de Alaska que se congela y revive (creado fuera de esta sesión) | ❌ ERROR: «You have reached your Metricool account limit» | — | límite del plan de Metricool alcanzado; no se puede reprogramar desde Metricool hasta que se renueve el cupo |
-| 1 ene 15:50 | ¿Qué pasará con la matrícula 9999 ZZZ? (creado fuera de esta sesión) | programado | — | categoría Motor |
+| 1 ene 15:50 | ¿Qué pasará con la matrícula 9999 ZZZ? (creado fuera de esta sesión) | ✅ [publicado](https://www.youtube.com/shorts/QWeU4BS_MYE) | — | categoría Motor; primer vídeo tras 6 días parados; confirma que el cupo de Metricool se renovó |
 | 2 ene 15:50 | Quico y Mina: el gato que vuelve más gordo (creado fuera de esta sesión; movido desde el 27 dic) | programado | — | cuarto episodio de Quico |
 | 3 ene 15:50 | ¿Por qué los curas no pueden tener mujer? (creado fuera de esta sesión; movido desde el 26 dic) | programado | — | tema religioso, cuidar tono neutral |
 
@@ -120,3 +120,4 @@
 - **29 dic:** **74 suscriptores** (sin cambios desde el 26). Visualizaciones 26 dic: **76** (primer día sin vídeo por el límite de Metricool: de 1.196 a 76) → **70.891 en 38 días**. Sin publicaciones del 26 al 29 dic. Programado: matrícula (1 ene), gato de Quico (2 ene), curas (3 ene). Mejor hora miércoles 30: **16:00** (15:00 casi igual).
 - **30 dic:** **74 suscriptores** (sin cambios). Visualizaciones 27 dic: **19** → **70.910 en 39 días**. Sin publicaciones desde el 25 dic (límite de Metricool). Programado y pendiente: matrícula (1 ene), gato de Quico (2 ene), curas (3 ene). Mejor hora jueves 31 (Nochevieja): 16:00, aunque por la noche la actividad bajará mucho.
 - **31 dic:** **74 suscriptores** (sin cambios desde el 26). Visualizaciones 28 dic: **18** → **70.928 en 40 días**. Seis días sin publicar (límite de Metricool). Mañana 1 ene 15:50 sale la matrícula 9999 ZZZ: será la prueba de si el cupo de Metricool se ha renovado. Mejor hora viernes 1 ene: 16:00 (las 10:00 casi igual); la hora programada (15:50) es buena.
+- **1 ene:** ✅ **La matrícula 9999 ZZZ se publicó** (QWeU4BS_MYE) → el cupo de Metricool se ha renovado. **74 suscriptores**. Visualizaciones 29 dic: **5** (mínimo histórico, 4.º día sin vídeo) → **70.933 en 41 días**. Programado: gato de Quico (2 ene), curas (3 ene); nada desde el 4 ene. Mejor hora sábado 2: 16:00.
